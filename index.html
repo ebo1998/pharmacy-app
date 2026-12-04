@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>صيدليتي — نظام الحاسبة والمبيعات والمشتريات والديون</title>
+    <title>صيدليتي — نظام الحاسبة والمبيعات والأرشفة والباركود</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -66,7 +66,7 @@
         }
 
         .head-row {
-            max-width: 1320px;
+            max-width: 1360px;
             margin: 0 auto 10px;
             display: flex;
             justify-content: space-between;
@@ -86,7 +86,7 @@
         }
 
         .nav-tabs {
-            max-width: 1320px;
+            max-width: 1360px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
@@ -111,7 +111,7 @@
         }
 
         .container {
-            max-width: 1320px;
+            max-width: 1360px;
             margin: 14px auto;
             padding: 0 10px;
         }
@@ -147,7 +147,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
             gap: 10px;
             align-items: end;
         }
@@ -221,7 +221,7 @@
             width: 100%;
             border-collapse: collapse;
             text-align: right;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
         }
 
         th {
@@ -291,14 +291,6 @@
         .pill-red { background: #fee2e2; color: #991b1b; }
         .pill-green { background: #dcfce7; color: #166534; }
 
-        .ref-img {
-            margin-top: 10px;
-            max-width: 340px;
-            border-radius: 9px;
-            border: 1px solid var(--border);
-            display: none;
-        }
-
         footer {
             text-align: center;
             padding: 16px 10px;
@@ -333,8 +325,8 @@
 <header class="no-print">
     <div class="head-row">
         <div class="head-title">
-            <h1>صيدليتي — حاسبة الصيدلية والمبيعات والمشتريات والديون</h1>
-            <p>إدارة الأسعار المحددة، المبيعات بالتاريخ والوقت، المشتريات والبونص، والديون (أ - ي)</p>
+            <h1>صيدليتي — حاسبة الصيدلية والمبيعات والأرشفة والباركود</h1>
+            <p>ربط مباشر بين سعر البيع والبيع والباركود والمذخر وتواريخ الصنع والانتهاء</p>
         </div>
         <div style="display:flex; gap:6px;">
             <button class="btn btn-top" onclick="window.print()">طباعة</button>
@@ -343,60 +335,65 @@
     </div>
 
     <nav class="nav-tabs">
-        <button class="tab-btn active" onclick="showSec('s-home', this)">1. الرئيسية (الحاسبة والبيع)</button>
-        <button class="tab-btn" onclick="showSec('s-sales', this)">2. قائمة المبيعات</button>
-        <button class="tab-btn" onclick="showSec('s-purchases', this)">3. قائمة المشتريات</button>
-        <button class="tab-btn" onclick="showSec('s-debts', this)">4. قائمة الديون (أ - ي)</button>
-        <button class="tab-btn" onclick="showSec('s-lists', this)">5. القوائم والأرشيف</button>
-        <button class="tab-btn" onclick="showSec('s-style', this)">6. المظهر</button>
+        <button class="tab-btn active" onclick="showSec('s-home', this)">1. الرئيسية والبيع والباركود</button>
+        <button class="tab-btn" onclick="showSec('s-sales', this)">2. سجل المبيعات</button>
+        <button class="tab-btn" onclick="showSec('s-archive', this)">3. الأرشفة والمواد</button>
+        <button class="tab-btn" onclick="showSec('s-sell-price', this)">4. تحديد وربط سعر البيع</button>
+        <button class="tab-btn" onclick="showSec('s-debts', this)">5. الديون (أ - ي)</button>
+        <button class="tab-btn" onclick="showSec('s-lists', this)">6. القوائم</button>
     </nav>
 </header>
 
 <div class="container">
 
-    <!-- 1. الرئيسية: إدخال علاج ويظهر السعر المحدد + البيع -->
+    <!-- 1. الرئيسية: إدخال العلاج أو الباركود ليظهر العلاج وسعر البيع المرتبط + البيع -->
     <section id="s-home" class="section active">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">حاسبة الصيدلية — اكتب العلاج ليظهر سعرك المحدد</span>
-                <button class="btn btn-ghost" onclick="clearHomeInputs()">تفريغ</button>
+                <span class="card-title">قسم البيع والباركود — اكتب الباركود أو اسم العلاج ليظهر لك فوراً</span>
+                <button class="btn btn-ghost" onclick="clearHomeSale()">تفريغ</button>
             </div>
 
             <div class="grid">
-                <div class="field" style="grid-column: span 2;">
-                    <label>اسم العلاج (اختر أو اكتب الاسم)</label>
-                    <input type="text" id="homeDrug" list="drugList" placeholder="اكتب اسم العلاج..." oninput="onDrugInput(this.value)">
-                    <datalist id="drugList"></datalist>
+                <div class="field">
+                    <label>الباركود (أدخل الباركود ليظهر العلاج وسعره)</label>
+                    <input type="text" id="homeBarcode" list="barcodeDatalist" placeholder="اكتب الباركود..." oninput="onBarcodeLookup(this.value)">
+                    <datalist id="barcodeDatalist"></datalist>
                 </div>
                 <div class="field">
-                    <label>سعر البيع المحدد (د.ع)</label>
-                    <input type="number" id="homePrice" min="0" value="0" oninput="calcHomeLine()">
+                    <label>اسم العلاج</label>
+                    <input type="text" id="homeDrug" list="drugDatalist" placeholder="اكتب اسم العلاج..." oninput="onDrugLookup(this.value)">
+                    <datalist id="drugDatalist"></datalist>
+                </div>
+                <div class="field">
+                    <label>سعر البيع المرتبط (د.ع)</label>
+                    <input type="number" id="homeSellPrice" min="0" value="0" oninput="calcHomeSale()">
                 </div>
                 <div class="field">
                     <label>العدد</label>
-                    <input type="number" id="homeQty" min="1" value="1" oninput="calcHomeLine()">
+                    <input type="number" id="homeQty" min="1" value="1" oninput="calcHomeSale()">
                 </div>
                 <div class="field">
                     <label>إضافة للبيع</label>
-                    <button class="btn btn-ok" style="width:100%;" onclick="addBasketItem()">إضافة للسلة</button>
+                    <button class="btn btn-ok" style="width:100%;" onclick="addToBasket()">إضافة للبيع</button>
                 </div>
             </div>
 
             <div class="summary-strip">
                 <div>
-                    <span style="font-size:0.8rem; color:var(--muted);">سعر العلاج المحدد:</span>
-                    <div class="big-num" id="homePriceOut">0 د.ع</div>
+                    <span style="font-size:0.8rem; color:var(--muted);">سعر البيع للعلاج:</span>
+                    <div class="big-num" id="homePriceDisplay">0 د.ع</div>
                 </div>
                 <div>
-                    <span style="font-size:0.8rem; color:var(--muted);">مجموع المادة:</span>
-                    <div class="big-num" id="homeTotalOut" style="color:var(--accent);">0 د.ع</div>
+                    <span style="font-size:0.8rem; color:var(--muted);">مجموع هذه المادة:</span>
+                    <div class="big-num" id="homeTotalDisplay" style="color:var(--accent);">0 د.ع</div>
                 </div>
             </div>
         </div>
 
         <div class="card">
             <div class="card-head">
-                <span class="card-title">سلة البيع الحالية</span>
+                <span class="card-title">سلة البيع الحالية (مرتبطة بسعر البيع المحدد)</span>
                 <button class="btn btn-bad" onclick="clearBasket()">مسح السلة</button>
             </div>
 
@@ -405,64 +402,45 @@
                     <thead>
                         <tr>
                             <th>#</th>
+                            <th>الباركود</th>
                             <th>العلاج</th>
-                            <th>السعر (د.ع)</th>
+                            <th>سعر البيع (د.ع)</th>
                             <th>العدد</th>
                             <th>المجموع (د.ع)</th>
                             <th>حذف</th>
                         </tr>
                     </thead>
-                    <tbody id="basketTbody">
-                        <tr><td colspan="6" style="text-align:center; color:var(--muted);">أضف علاجاً من الأعلى لبدء البيع</td></tr>
+                    <tbody id="basketBody">
+                        <tr><td colspan="7" style="text-align:center; color:var(--muted);">أضف علاجاً من الأعلى لبدء البيع</td></tr>
                     </tbody>
                 </table>
             </div>
 
             <div class="summary-strip" style="margin-top:12px;">
                 <div>
-                    <span style="font-size:0.82rem; color:var(--muted);">المجموع الكلي:</span>
-                    <div class="big-num" id="basketGrandOut">0 د.ع</div>
+                    <span style="font-size:0.82rem; color:var(--muted);">المجموع الكلي للبيع:</span>
+                    <div class="big-num" id="basketGrandTotal">0 د.ع</div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                    <select id="payKind" onchange="toggleDebtorBox()" style="max-width:125px; font-weight:700;">
+                    <select id="payMode" onchange="toggleDebtorInput()" style="max-width:125px; font-weight:700;">
                         <option value="cash">نقد</option>
                         <option value="debt">دين</option>
                     </select>
-                    <input type="text" id="debtorPick" list="debtorList" placeholder="اسم المديون..." style="display:none; max-width:190px;">
-                    <datalist id="debtorList"></datalist>
-                    <button class="btn btn-accent" onclick="finishSale()">إتمام البيع</button>
+                    <input type="text" id="debtorInput" list="debtorDatalist" placeholder="اسم المديون..." style="display:none; max-width:190px;">
+                    <datalist id="debtorDatalist"></datalist>
+                    <button class="btn btn-accent" onclick="completeSale()">إتمام البيع</button>
                 </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-head">
-                <span class="card-title">أسعار العلاجات المحددة في الصيدلية</span>
-                <input type="text" id="priceFilter" placeholder="بحث عن علاج..." style="max-width:220px;" oninput="renderCatalog()">
-            </div>
-            <div class="table-box">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>العلاج</th>
-                            <th>السعر المحدد (د.ع)</th>
-                            <th>تعديل السعر</th>
-                        </tr>
-                    </thead>
-                    <tbody id="catalogTbody"></tbody>
-                </table>
             </div>
         </div>
     </section>
 
-    <!-- 2. قائمة المبيعات بالتاريخ والوقت -->
+    <!-- 2. سجل المبيعات بالتاريخ والوقت -->
     <section id="s-sales" class="section">
         <div class="card">
             <div class="card-head">
                 <span class="card-title">قائمة المبيعات (التاريخ والوقت والعلاج والسعر)</span>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <input type="text" id="salesFilter" placeholder="بحث باسم العلاج أو التاريخ..." style="max-width:220px;" oninput="renderSales()">
+                    <input type="text" id="salesFilter" placeholder="بحث باسم العلاج أو الباركود أو التاريخ..." style="max-width:240px;" oninput="renderSales()">
                     <button class="btn btn-bad" onclick="clearSales()">مسح سجل المبيعات</button>
                 </div>
             </div>
@@ -473,6 +451,7 @@
                             <th>#</th>
                             <th>التاريخ</th>
                             <th>الوقت</th>
+                            <th>الباركود</th>
                             <th>العلاج</th>
                             <th>العدد</th>
                             <th>السعر (د.ع)</th>
@@ -480,76 +459,143 @@
                             <th>الدفع</th>
                         </tr>
                     </thead>
-                    <tbody id="salesTbody"></tbody>
+                    <tbody id="salesBody"></tbody>
                 </table>
             </div>
         </div>
     </section>
 
-    <!-- 3. قائمة المشتريات -->
-    <section id="s-purchases" class="section">
+    <!-- 3. الأرشفة: اسم العلاج، الشركة، المذخر، تاريخ الصنع، تاريخ الانتهاء، السعر المفرد، العدد، المجموع، سعر البيع -->
+    <section id="s-archive" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">إضافة مادة إلى قائمة المشتريات</span>
+                <span class="card-title">إضافة علاج إلى الأرشفة (تواريخ الصنع والانتهاء، المذخر، السعر المفرد، العدد، والمجموع)</span>
             </div>
-            <form class="grid" onsubmit="addPurchase(event)">
-                <div class="field">
-                    <label>اسم المذخر / القائمة</label>
-                    <input type="text" id="pListName" required placeholder="اسم المذخر">
-                </div>
-                <div class="field">
-                    <label>التاريخ</label>
-                    <input type="date" id="pDate">
-                </div>
+            <form class="grid" onsubmit="addArchiveDrug(event)">
                 <div class="field">
                     <label>اسم العلاج</label>
-                    <input type="text" id="pDrugName" required placeholder="اسم العلاج">
+                    <input type="text" id="arName" required placeholder="اسم العلاج">
                 </div>
                 <div class="field">
-                    <label>العدد</label>
-                    <input type="number" id="pQty" min="1" value="1" required>
+                    <label>الباركود</label>
+                    <input type="text" id="arBarcode" placeholder="باركود العلاج">
                 </div>
                 <div class="field">
-                    <label>السعر (د.ع)</label>
-                    <input type="number" id="pPrice" min="0" value="0" required>
+                    <label>الشركة</label>
+                    <input type="text" id="arCompany" placeholder="اسم الشركة">
                 </div>
                 <div class="field">
-                    <label>نسبة البونص (1% - 100%)</label>
-                    <input type="number" id="pBonusPct" min="0" max="100" value="0">
+                    <label>المذخر (مكان التسوق)</label>
+                    <input type="text" id="arStore" placeholder="اسم المذخر">
                 </div>
                 <div class="field">
-                    <button type="submit" class="btn btn-ok" style="width:100%;">حفظ بالمشتريات</button>
+                    <label>تاريخ الصنع (من يمتى)</label>
+                    <input type="date" id="arMfgDate">
+                </div>
+                <div class="field">
+                    <label>انتهاء الصلاحية (إلى يمتى)</label>
+                    <input type="date" id="arExpDate">
+                </div>
+                <div class="field">
+                    <label>السعر المفرد (الجايبه من المذخر)</label>
+                    <input type="number" id="arUnitCost" min="0" value="0" oninput="syncArchiveFormCalc()">
+                </div>
+                <div class="field">
+                    <label>العدد (مثلاً 30)</label>
+                    <input type="number" id="arQty" min="1" value="1" oninput="syncArchiveFormCalc()">
+                </div>
+                <div class="field">
+                    <label>المجموع (العدد × السعر المفرد)</label>
+                    <input type="number" id="arTotalCost" min="0" value="0" readonly style="font-weight:800; color:var(--accent);">
+                </div>
+                <div class="field">
+                    <label>سعر العلاج للبيع (مرتبط بالبيع)</label>
+                    <input type="number" id="arSellPrice" min="0" value="0">
+                </div>
+                <div class="field">
+                    <button type="submit" class="btn btn-ok" style="width:100%;">حفظ في الأرشفة</button>
                 </div>
             </form>
         </div>
 
         <div class="card">
             <div class="card-head">
-                <span class="card-title">سجل المشتريات</span>
-                <input type="text" id="purFilter" placeholder="بحث بالمشتريات..." style="max-width:220px;" oninput="renderPurchases()">
+                <span class="card-title">جدول الأرشفة المرتب</span>
+                <input type="text" id="arFilter" placeholder="بحث باسم العلاج أو الشركة أو المذخر..." style="max-width:250px;" oninput="renderArchive()">
             </div>
             <div class="table-box">
                 <table>
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th>القائمة / المذخر</th>
-                            <th>التاريخ</th>
-                            <th>العلاج</th>
+                            <th>اسم العلاج</th>
+                            <th>الباركود</th>
+                            <th>الشركة</th>
+                            <th>المذخر</th>
+                            <th>تاريخ الصنع</th>
+                            <th>انتهاء الصلاحية</th>
+                            <th>السعر المفرد</th>
                             <th>العدد</th>
-                            <th>السعر</th>
                             <th>المجموع</th>
-                            <th>البونص</th>
+                            <th>سعر البيع</th>
                             <th>حذف</th>
                         </tr>
                     </thead>
-                    <tbody id="purTbody"></tbody>
+                    <tbody id="archiveBody"></tbody>
                 </table>
             </div>
         </div>
     </section>
 
-    <!-- 4. قائمة الديون من الألف إلى الياء -->
+    <!-- 4. خانة خاصة بسعر البيع مرتبطة مباشرة بقسم البيع -->
+    <section id="s-sell-price" class="section">
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">قسم تحديد سعر البيع (مرتبط مباشرة بقسم البيع الأول)</span>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>الباركود</label>
+                    <input type="text" id="spBarcode" list="barcodeDatalist" placeholder="باركود العلاج..." oninput="onSellPriceBarcode(this.value)">
+                </div>
+                <div class="field">
+                    <label>اسم العلاج</label>
+                    <input type="text" id="spName" list="drugDatalist" placeholder="اسم العلاج..." oninput="onSellPriceName(this.value)">
+                </div>
+                <div class="field">
+                    <label>سعر البيع المحدد (د.ع)</label>
+                    <input type="number" id="spPrice" min="0" value="0">
+                </div>
+                <div class="field">
+                    <button class="btn btn-accent" style="width:100%;" onclick="saveSellPriceLink()">حفظ وربط مع قسم البيع</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">جدول أسعار البيع المرتبطة بالبيع</span>
+                <input type="text" id="spFilter" placeholder="بحث عن علاج أو باركود..." style="max-width:230px;" oninput="renderSellPricesTable()">
+            </div>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>الباركود</th>
+                            <th>اسم العلاج</th>
+                            <th>سعر البيع المرتبط (د.ع)</th>
+                            <th>تحديث فوري</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sellPricesBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قائمة الديون من الألف إلى الياء -->
     <section id="s-debts" class="section">
         <div class="card">
             <div class="card-head">
@@ -558,11 +604,11 @@
             <form class="grid" onsubmit="addDebtForm(event)">
                 <div class="field">
                     <label>اسم المديون أو القروب</label>
-                    <input type="text" id="dPersonName" required placeholder="الاسم أو القروب">
+                    <input type="text" id="dName" required placeholder="الاسم أو القروب">
                 </div>
                 <div class="field">
                     <label>الحرف (أ - ي)</label>
-                    <select id="dLetterPick"></select>
+                    <select id="dLetter"></select>
                 </div>
                 <div class="field">
                     <label>التفاصيل</label>
@@ -573,7 +619,7 @@
                     <input type="number" id="dAmt" min="0" value="0" required>
                 </div>
                 <div class="field">
-                    <button type="submit" class="btn btn-accent" style="width:100%;">حفظ على الحرف</button>
+                    <button type="submit" class="btn btn-ok" style="width:100%;">حفظ على الحرف</button>
                 </div>
             </form>
         </div>
@@ -588,147 +634,37 @@
         </div>
     </section>
 
-    <!-- 5. القوائم والأرشيف (ترتيب دقيق للسطور والأسماء العربية بدون تقطيع) -->
+    <!-- 6. القوائم وإضافة العلاج مع الباركود -->
     <section id="s-lists" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">إضافة وترتيب القوائم كجدول منتظم وحفظها في الأرشيف</span>
+                <span class="card-title">إضافة علاج مع الباركود وسعر البيع والمذخر</span>
             </div>
-
-            <div class="grid">
+            <form class="grid" onsubmit="addBarcodeDrug(event)">
                 <div class="field">
-                    <label>اسم القائمة / المذخر</label>
-                    <input type="text" id="lTitle" placeholder="مثال: قائمة مذخر الشفاء">
-                </div>
-                <div class="field">
-                    <label>تاريخ القائمة</label>
-                    <input type="date" id="lDate">
+                    <label>اسم العلاج</label>
+                    <input type="text" id="bDrugName" required placeholder="اسم العلاج">
                 </div>
                 <div class="field">
-                    <label>نسبة البونص (1% - 100%)</label>
-                    <select id="lBonusPct" onchange="applyListBonus(this.value)">
-                        <option value="0">0% (بدون نسبة)</option>
-                    </select>
+                    <label>الباركود</label>
+                    <input type="text" id="bDrugCode" required placeholder="رقم الباركود">
                 </div>
                 <div class="field">
-                    <label>معاينة صورة القائمة (للمرجع بجانبك)</label>
-                    <input type="file" accept="image/*" onchange="previewRefImage(event)">
-                </div>
-            </div>
-
-            <img id="refImg" class="ref-img" alt="صورة القائمة المرجعية">
-
-            <div class="field" style="margin-top:12px;">
-                <label>الصق أو اكتب سطور القائمة هنا (كل سطر مادة واحدة، مع وصل الحروف العربية تلقائياً وترتيبها بجدول منتظم)</label>
-                <textarea id="lRawText" rows="5" placeholder="مثال:&#10;باراسيتامول 500 | 10 | 2500 | 25000 | 2027-06&#10;أموكسيل 500 | 5 | 3000 | 15000 | 2027-08" oninput="parseListText(this.value)"></textarea>
-            </div>
-
-            <div class="summary-strip" style="margin-top:12px;">
-                <div>
-                    <span style="font-size:0.8rem; color:var(--muted);">عدد المواد:</span>
-                    <strong id="lCountOut">0</strong>
-                </div>
-                <div>
-                    <span style="font-size:0.8rem; color:var(--muted);">إجمالي البونص:</span>
-                    <strong id="lBonusOut" style="color:var(--ok);">0</strong>
-                </div>
-                <div>
-                    <span style="font-size:0.8rem; color:var(--muted);">المجموع الكلي:</span>
-                    <strong id="lTotalOut" style="color:var(--accent);">0 د.ع</strong>
-                </div>
-            </div>
-
-            <div style="margin-top:12px;">
-                <div class="card-head" style="margin-bottom:8px;">
-                    <span class="card-title">الجدول المنتظم للقائمة</span>
-                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                        <button class="btn btn-blue" onclick="addListRow()">إضافة سطر</button>
-                        <button class="btn btn-bad" onclick="clearListRows()">تفريغ الجدول</button>
-                        <button class="btn btn-ok" onclick="saveListArchive()">حفظ في أرشيف القوائم</button>
-                    </div>
-                </div>
-
-                <div class="table-box">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>#</th>
-                                <th>اسم المادة</th>
-                                <th>العدد</th>
-                                <th>السعر</th>
-                                <th>المجموع</th>
-                                <th>التاريخ / الإكسباير</th>
-                                <th>نسبة البونص %</th>
-                                <th>البونص</th>
-                                <th>حذف</th>
-                            </tr>
-                        </thead>
-                        <tbody id="lRowsTbody"></tbody>
-                    </table>
-                </div>
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="card-head">
-                <span class="card-title">أرشيف القوائم المحفوظة</span>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <select id="archSelect" onchange="renderArchive()" style="max-width:210px;">
-                        <option value="ALL">كل القوائم</option>
-                    </select>
-                    <input type="text" id="archSearch" placeholder="بحث في الأرشيف..." style="max-width:210px;" oninput="renderArchive()">
-                </div>
-            </div>
-            <div class="table-box">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>القائمة</th>
-                            <th>التاريخ</th>
-                            <th>اسم المادة</th>
-                            <th>العدد</th>
-                            <th>السعر</th>
-                            <th>المجموع</th>
-                            <th>البونص</th>
-                            <th>حذف</th>
-                        </tr>
-                    </thead>
-                    <tbody id="archTbody"></tbody>
-                </table>
-            </div>
-        </div>
-    </section>
-
-    <!-- 6. المظهر -->
-    <section id="s-style" class="section">
-        <div class="card">
-            <div class="card-head">
-                <span class="card-title">تخصيص الخط والحجم واللون</span>
-            </div>
-            <div class="grid">
-                <div class="field">
-                    <label>الخط</label>
-                    <select id="stFont" onchange="applyStyle()">
-                        <option value="'Cairo', sans-serif">Cairo</option>
-                        <option value="'Tajawal', sans-serif">Tajawal</option>
-                        <option value="'Almarai', sans-serif">Almarai</option>
-                    </select>
+                    <label>الشركة</label>
+                    <input type="text" id="bDrugCompany" placeholder="الشركة">
                 </div>
                 <div class="field">
-                    <label>حجم الخط (<span id="stSizeLbl">14</span>px)</label>
-                    <input type="range" id="stSize" min="12" max="18" step="0.5" value="14" oninput="applyStyle()">
+                    <label>المذخر</label>
+                    <input type="text" id="bDrugStore" placeholder="المذخر">
                 </div>
                 <div class="field">
-                    <label>اللون الأساسي</label>
-                    <select id="stColor" onchange="applyStyle()">
-                        <option value="#0d9488">أخضر زمردي</option>
-                        <option value="#0284c7">أزرق</option>
-                        <option value="#4338ca">نيلي</option>
-                        <option value="#be123c">عنابي</option>
-                    </select>
+                    <label>سعر البيع (د.ع)</label>
+                    <input type="number" id="bDrugSell" min="0" value="0" required>
                 </div>
-            </div>
+                <div class="field">
+                    <button type="submit" class="btn btn-blue" style="width:100%;">حفظ وربط بالبيع</button>
+                </div>
+            </form>
         </div>
     </section>
 
@@ -738,21 +674,18 @@
 <div id="toast" class="toast"></div>
 
 <script>
-    const KEY = 'ibrahim_pharmacy_clean_stable_v5';
+    const KEY = 'ibrahim_pharmacy_linked_v6';
     const LETTERS = ["الكل", "أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
 
     let app = JSON.parse(localStorage.getItem(KEY)) || {
-        catalog: [],
+        items: [],
         sales: [],
-        purchases: [],
-        archive: [],
         debts: [],
-        style: { font: "'Cairo', sans-serif", fs: "14", color: "#0d9488", theme: "light" }
+        theme: 'light'
     };
 
     let basket = [];
     let activeLetter = 'الكل';
-    let listRows = [];
 
     function toast(msg) {
         const el = document.getElementById('toast');
@@ -778,26 +711,8 @@
         return isNaN(x) ? 0 : x;
     }
 
-    function pct100(v) {
-        const x = Math.round(num(v));
-        if (x < 0) return 0;
-        if (x > 100) return 100;
-        return x;
-    }
-
-    function bonusQty(qty, pct) {
-        const q = Math.max(0, num(qty));
-        const p = pct100(pct);
-        return p > 0 ? Math.round((q * p) / 100) : 0;
-    }
-
-    /* جمع الحروف العربية المنفصلة داخل الكلمة الواحدة دون تقطيع */
-    function joinArabic(text) {
-        let s = fixDigits(text).replace(/\s+/g, ' ').trim();
-        s = s.replace(/(?:^|\s)((?:[\u0621-\u064A]\s+){1,14}[\u0621-\u064A])(?=\s|$)/g, (m, seq) => {
-            return (m.startsWith(' ') ? ' ' : '') + seq.replace(/\s+/g, '');
-        });
-        return s.replace(/\s+/g, ' ').trim();
+    function cleanText(t) {
+        return fixDigits(t).replace(/\s+/g, ' ').trim();
     }
 
     function showSec(id, btn) {
@@ -809,80 +724,119 @@
     }
 
     function toggleTheme() {
-        app.style.theme = app.style.theme === 'dark' ? 'light' : 'dark';
-        applyStyle();
+        app.theme = app.theme === 'dark' ? 'light' : 'dark';
+        document.body.setAttribute('data-theme', app.theme);
+        persist();
     }
 
-    function applyStyle() {
-        const font = document.getElementById('stFont').value;
-        const fs = document.getElementById('stSize').value;
-        const color = document.getElementById('stColor').value;
+    /* ربط المادة بالاسم أو الباركود وتحديث سعر البيع في كل الأقسام */
+    function upsertLinkedDrug(data) {
+        const name = cleanText(data.name);
+        const barcode = cleanText(data.barcode);
+        if (!name && !barcode) return;
 
-        app.style.font = font;
-        app.style.fs = fs;
-        app.style.color = color;
+        let idx = -1;
+        if (barcode) idx = app.items.findIndex(x => cleanText(x.barcode) === barcode);
+        if (idx < 0 && name) idx = app.items.findIndex(x => cleanText(x.name).toLowerCase() === name.toLowerCase());
 
-        document.documentElement.style.setProperty('--font', font);
-        document.documentElement.style.setProperty('--fs', fs + 'px');
-        document.documentElement.style.setProperty('--accent', color);
-        document.body.setAttribute('data-theme', app.style.theme || 'light');
-        document.getElementById('stSizeLbl').textContent = fs;
-        localStorage.setItem(KEY, JSON.stringify(app));
-    }
-
-    function initBonusDropdown() {
-        const sel = document.getElementById('lBonusPct');
-        let html = '<option value="0">0% (بدون نسبة)</option>';
-        for (let i = 1; i <= 100; i++) {
-            html += `<option value="${i}">${i}% بونص</option>`;
+        if (idx >= 0) {
+            const cur = app.items[idx];
+            app.items[idx] = {
+                ...cur,
+                name: name || cur.name,
+                barcode: barcode || cur.barcode || '',
+                company: data.company !== undefined && data.company !== '' ? cleanText(data.company) : cur.company,
+                store: data.store !== undefined && data.store !== '' ? cleanText(data.store) : cur.store,
+                mfgDate: data.mfgDate || cur.mfgDate || '',
+                expDate: data.expDate || cur.expDate || '',
+                unitCost: data.unitCost !== undefined && data.unitCost > 0 ? num(data.unitCost) : cur.unitCost,
+                qty: data.qty !== undefined && data.qty > 0 ? num(data.qty) : cur.qty,
+                sellPrice: data.sellPrice !== undefined && data.sellPrice > 0 ? num(data.sellPrice) : cur.sellPrice
+            };
+            app.items[idx].totalCost = num(app.items[idx].unitCost) * Math.max(1, num(app.items[idx].qty));
+        } else {
+            const uCost = num(data.unitCost);
+            const q = Math.max(1, num(data.qty) || 1);
+            app.items.unshift({
+                id: Date.now() + Math.random(),
+                name: name || barcode,
+                barcode: barcode || '',
+                company: cleanText(data.company || ''),
+                store: cleanText(data.store || ''),
+                mfgDate: data.mfgDate || '',
+                expDate: data.expDate || '',
+                unitCost: uCost,
+                qty: q,
+                totalCost: uCost * q,
+                sellPrice: num(data.sellPrice)
+            });
         }
-        sel.innerHTML = html;
     }
 
-    /* 1. الرئيسية والأسعار المحددة */
-    function onDrugInput(val) {
-        const found = app.catalog.find(c => c.name.toLowerCase() === val.trim().toLowerCase());
-        if (found) document.getElementById('homePrice').value = num(found.price);
-        calcHomeLine();
+    /* 1. البيع والباركود */
+    function onBarcodeLookup(val) {
+        const code = cleanText(val);
+        if (!code) return;
+        const found = app.items.find(x => cleanText(x.barcode) === code);
+        if (found) {
+            document.getElementById('homeDrug').value = found.name;
+            document.getElementById('homeSellPrice').value = num(found.sellPrice);
+            calcHomeSale();
+        }
     }
 
-    function calcHomeLine() {
-        const p = num(document.getElementById('homePrice').value);
+    function onDrugLookup(val) {
+        const nm = cleanText(val).toLowerCase();
+        if (!nm) return;
+        const found = app.items.find(x => cleanText(x.name).toLowerCase() === nm);
+        if (found) {
+            if (found.barcode) document.getElementById('homeBarcode').value = found.barcode;
+            document.getElementById('homeSellPrice').value = num(found.sellPrice);
+            calcHomeSale();
+        }
+    }
+
+    function calcHomeSale() {
+        const p = num(document.getElementById('homeSellPrice').value);
         const q = Math.max(1, num(document.getElementById('homeQty').value));
-        document.getElementById('homePriceOut').textContent = p.toLocaleString() + ' د.ع';
-        document.getElementById('homeTotalOut').textContent = (p * q).toLocaleString() + ' د.ع';
+        document.getElementById('homePriceDisplay').textContent = p.toLocaleString() + ' د.ع';
+        document.getElementById('homeTotalDisplay').textContent = (p * q).toLocaleString() + ' د.ع';
     }
 
-    function clearHomeInputs() {
+    function clearHomeSale() {
+        document.getElementById('homeBarcode').value = '';
         document.getElementById('homeDrug').value = '';
-        document.getElementById('homePrice').value = 0;
+        document.getElementById('homeSellPrice').value = 0;
         document.getElementById('homeQty').value = 1;
-        calcHomeLine();
+        calcHomeSale();
     }
 
-    function setCatalogPrice(name, price) {
-        const clean = joinArabic(name);
-        if (!clean) return;
-        const p = num(price);
-        const idx = app.catalog.findIndex(c => c.name.toLowerCase() === clean.toLowerCase());
-        if (idx >= 0) app.catalog[idx].price = p;
-        else app.catalog.unshift({ id: Date.now() + Math.random(), name: clean, price: p });
-    }
-
-    function addBasketItem() {
-        const name = joinArabic(document.getElementById('homeDrug').value);
-        const price = num(document.getElementById('homePrice').value);
+    function addToBasket() {
+        const barcode = cleanText(document.getElementById('homeBarcode').value);
+        const name = cleanText(document.getElementById('homeDrug').value);
+        const sellPrice = num(document.getElementById('homeSellPrice').value);
         const qty = Math.max(1, num(document.getElementById('homeQty').value));
-        if (!name) {
-            toast('اكتب اسم العلاج أولاً');
+
+        if (!name && !barcode) {
+            toast('اكتب اسم العلاج أو الباركود أولاً');
             return;
         }
-        setCatalogPrice(name, price);
-        basket.push({ id: Date.now() + Math.random(), name, price, qty, total: price * qty });
+
+        const finalName = name || barcode;
+        upsertLinkedDrug({ name: finalName, barcode, sellPrice });
+        basket.push({
+            id: Date.now() + Math.random(),
+            barcode,
+            name: finalName,
+            sellPrice,
+            qty,
+            total: sellPrice * qty
+        });
+
         persist();
         renderBasket();
-        clearHomeInputs();
-        toast('تمت الإضافة للسلة');
+        clearHomeSale();
+        toast('تمت الإضافة إلى سلة البيع');
     }
 
     function removeBasketItem(id) {
@@ -896,10 +850,10 @@
     }
 
     function renderBasket() {
-        const body = document.getElementById('basketTbody');
+        const body = document.getElementById('basketBody');
         if (!basket.length) {
-            body.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">أضف علاجاً من الأعلى لبدء البيع</td></tr>';
-            document.getElementById('basketGrandOut').textContent = '0 د.ع';
+            body.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted);">أضف علاجاً من الأعلى لبدء البيع</td></tr>';
+            document.getElementById('basketGrandTotal').textContent = '0 د.ع';
             return;
         }
         let sum = 0;
@@ -908,23 +862,24 @@
             return `
                 <tr>
                     <td>${i + 1}</td>
+                    <td>${it.barcode || '—'}</td>
                     <td><strong>${it.name}</strong></td>
-                    <td>${it.price.toLocaleString()}</td>
+                    <td>${it.sellPrice.toLocaleString()}</td>
                     <td>${it.qty}</td>
                     <td><strong>${it.total.toLocaleString()}</strong></td>
                     <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="removeBasketItem(${it.id})">✕</button></td>
                 </tr>
             `;
         }).join('');
-        document.getElementById('basketGrandOut').textContent = sum.toLocaleString() + ' د.ع';
+        document.getElementById('basketGrandTotal').textContent = sum.toLocaleString() + ' د.ع';
     }
 
-    function toggleDebtorBox() {
-        const isDebt = document.getElementById('payKind').value === 'debt';
-        document.getElementById('debtorPick').style.display = isDebt ? 'inline-block' : 'none';
+    function toggleDebtorInput() {
+        const isDebt = document.getElementById('payMode').value === 'debt';
+        document.getElementById('debtorInput').style.display = isDebt ? 'inline-block' : 'none';
     }
 
-    function finishSale() {
+    function completeSale() {
         if (!basket.length) {
             toast('سلة البيع فارغة');
             return;
@@ -932,75 +887,48 @@
         const now = new Date();
         const dateStr = now.toISOString().slice(0, 10);
         const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        const kind = document.getElementById('payKind').value;
-        const debName = joinArabic(document.getElementById('debtorPick').value);
+        const mode = document.getElementById('payMode').value;
+        const debName = cleanText(document.getElementById('debtorInput').value);
 
-        if (kind === 'debt' && !debName) {
+        if (mode === 'debt' && !debName) {
             toast('اكتب اسم المديون');
             return;
         }
 
-        let totalBill = 0;
+        let billSum = 0;
         basket.forEach(it => {
-            totalBill += it.total;
+            billSum += it.total;
             app.sales.unshift({
                 id: Date.now() + Math.random(),
                 date: dateStr,
                 time: timeStr,
+                barcode: it.barcode || '—',
                 name: it.name,
                 qty: it.qty,
-                price: it.price,
+                price: it.sellPrice,
                 total: it.total,
-                payText: kind === 'debt' ? `دين (${debName})` : 'نقد'
+                payLabel: mode === 'debt' ? `دين (${debName})` : 'نقد'
             });
         });
 
-        if (kind === 'debt') {
-            addDebt(debName, basket.map(x => `${x.name} (${x.qty})`).join(' + '), totalBill);
-            document.getElementById('debtorPick').value = '';
+        if (mode === 'debt') {
+            addDebt(debName, basket.map(x => `${x.name} (${x.qty})`).join(' + '), billSum);
+            document.getElementById('debtorInput').value = '';
         }
 
         basket = [];
         persist();
         renderBasket();
-        toast(`تم تسجيل البيع (${totalBill.toLocaleString()} د.ع)`);
+        toast(`تم إتمام البيع (${billSum.toLocaleString()} د.ع)`);
     }
 
-    function editCatalogPrice(id, val) {
-        const item = app.catalog.find(c => String(c.id) === String(id));
-        if (!item) return;
-        item.price = num(val);
-        persist();
-        toast('تم تحديث السعر');
-    }
-
-    function renderCatalog() {
-        const q = (document.getElementById('priceFilter').value || '').trim().toLowerCase();
-        const rows = app.catalog.filter(c => !q || c.name.toLowerCase().includes(q));
-        const body = document.getElementById('catalogTbody');
-        document.getElementById('drugList').innerHTML = app.catalog.map(c => `<option value="${c.name}">`).join('');
-
-        if (!rows.length) {
-            body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">لم تُحدد أسعار علاجات بعد</td></tr>';
-            return;
-        }
-        body.innerHTML = rows.map((c, i) => `
-            <tr>
-                <td>${i + 1}</td>
-                <td><strong>${c.name}</strong></td>
-                <td><strong style="color:var(--ok);">${num(c.price).toLocaleString()} د.ع</strong></td>
-                <td><input type="number" value="${num(c.price)}" min="0" style="max-width:120px;" onchange="editCatalogPrice('${c.id}', this.value)"></td>
-            </tr>
-        `).join('');
-    }
-
-    /* 2. المبيعات */
+    /* 2. سجل المبيعات */
     function renderSales() {
         const q = (document.getElementById('salesFilter').value || '').trim().toLowerCase();
-        const rows = app.sales.filter(s => !q || s.name.toLowerCase().includes(q) || s.date.includes(q));
-        const body = document.getElementById('salesTbody');
+        const rows = app.sales.filter(s => !q || s.name.toLowerCase().includes(q) || String(s.barcode).toLowerCase().includes(q) || s.date.includes(q));
+        const body = document.getElementById('salesBody');
         if (!rows.length) {
-            body.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة</td></tr>';
+            body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة</td></tr>';
             return;
         }
         body.innerHTML = rows.map((s, i) => `
@@ -1008,11 +936,12 @@
                 <td>${i + 1}</td>
                 <td>${s.date}</td>
                 <td>${s.time}</td>
+                <td>${s.barcode || '—'}</td>
                 <td><strong>${s.name}</strong></td>
                 <td>${s.qty}</td>
                 <td>${num(s.price).toLocaleString()}</td>
                 <td><strong>${num(s.total).toLocaleString()}</strong></td>
-                <td>${s.payText}</td>
+                <td>${s.payLabel}</td>
             </tr>
         `).join('');
     }
@@ -1024,74 +953,151 @@
         persist();
     }
 
-    /* 3. المشتريات */
-    function addPurchase(e) {
+    /* 3. الأرشفة */
+    function syncArchiveFormCalc() {
+        const u = num(document.getElementById('arUnitCost').value);
+        const q = Math.max(1, num(document.getElementById('arQty').value));
+        document.getElementById('arTotalCost').value = u * q;
+    }
+
+    function addArchiveDrug(e) {
         e.preventDefault();
-        const listName = joinArabic(document.getElementById('pListName').value);
-        const date = document.getElementById('pDate').value || new Date().toISOString().slice(0, 10);
-        const name = joinArabic(document.getElementById('pDrugName').value);
-        const qty = Math.max(1, num(document.getElementById('pQty').value));
-        const price = num(document.getElementById('pPrice').value);
-        const pct = pct100(document.getElementById('pBonusPct').value);
-        const b = bonusQty(qty, pct);
+        const name = cleanText(document.getElementById('arName').value);
+        const barcode = cleanText(document.getElementById('arBarcode').value);
+        const company = cleanText(document.getElementById('arCompany').value);
+        const store = cleanText(document.getElementById('arStore').value);
+        const mfgDate = document.getElementById('arMfgDate').value;
+        const expDate = document.getElementById('arExpDate').value;
+        const unitCost = num(document.getElementById('arUnitCost').value);
+        const qty = Math.max(1, num(document.getElementById('arQty').value));
+        const sellPrice = num(document.getElementById('arSellPrice').value);
 
-        const item = {
+        app.items.unshift({
             id: Date.now() + Math.random(),
-            list: listName,
-            date,
             name,
+            barcode,
+            company,
+            store,
+            mfgDate,
+            expDate,
+            unitCost,
             qty,
-            price,
-            total: qty * price,
-            bonus: b > 0 ? `${b} (${pct}%)` : '0'
-        };
+            totalCost: unitCost * qty,
+            sellPrice
+        });
 
-        app.purchases.unshift(item);
-        app.archive.unshift(item);
-        if (price > 0) setCatalogPrice(name, price);
         persist();
         e.target.reset();
-        toast('تمت الإضافة للمشتريات والأرشيف');
+        syncArchiveFormCalc();
+        toast('تمت إضافة العلاج إلى الأرشفة');
     }
 
-    function deletePurchase(id) {
-        app.purchases = app.purchases.filter(p => String(p.id) !== String(id));
+    function deleteArchiveItem(id) {
+        app.items = app.items.filter(x => String(x.id) !== String(id));
         persist();
     }
 
-    function renderPurchases() {
-        const q = (document.getElementById('purFilter').value || '').trim().toLowerCase();
-        const rows = app.purchases.filter(p => !q || p.name.toLowerCase().includes(q) || p.list.toLowerCase().includes(q));
-        const body = document.getElementById('purTbody');
+    function renderArchive() {
+        const q = (document.getElementById('arFilter').value || '').trim().toLowerCase();
+        const rows = app.items.filter(x =>
+            !q ||
+            x.name.toLowerCase().includes(q) ||
+            String(x.company).toLowerCase().includes(q) ||
+            String(x.store).toLowerCase().includes(q) ||
+            String(x.barcode).toLowerCase().includes(q)
+        );
+
+        const body = document.getElementById('archiveBody');
         if (!rows.length) {
-            body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">لا توجد مشتريات مسجلة</td></tr>';
+            body.innerHTML = '<tr><td colspan="12" style="text-align:center; color:var(--muted);">لا توجد مواد في الأرشفة</td></tr>';
             return;
         }
-        body.innerHTML = rows.map((p, i) => `
+
+        body.innerHTML = rows.map((x, i) => `
             <tr>
                 <td>${i + 1}</td>
-                <td><strong>${p.list}</strong></td>
-                <td>${p.date || '—'}</td>
-                <td>${p.name}</td>
-                <td>${p.qty}</td>
-                <td>${num(p.price).toLocaleString()}</td>
-                <td><strong>${num(p.total).toLocaleString()}</strong></td>
-                <td>${p.bonus || '0'}</td>
-                <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="deletePurchase('${p.id}')">✕</button></td>
+                <td><strong>${x.name}</strong></td>
+                <td>${x.barcode || '—'}</td>
+                <td>${x.company || '—'}</td>
+                <td>${x.store || '—'}</td>
+                <td>${x.mfgDate || '—'}</td>
+                <td>${x.expDate || '—'}</td>
+                <td>${num(x.unitCost).toLocaleString()}</td>
+                <td>${num(x.qty)}</td>
+                <td><strong>${num(x.totalCost).toLocaleString()}</strong></td>
+                <td><strong style="color:var(--ok);">${num(x.sellPrice).toLocaleString()}</strong></td>
+                <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="deleteArchiveItem('${x.id}')">✕</button></td>
             </tr>
         `).join('');
     }
 
-    /* 4. الديون من الألف إلى الياء */
+    /* 4. خانة تحديد سعر البيع المرتبطة بالبيع */
+    function onSellPriceBarcode(val) {
+        const found = app.items.find(x => cleanText(x.barcode) === cleanText(val));
+        if (found) {
+            document.getElementById('spName').value = found.name;
+            document.getElementById('spPrice').value = num(found.sellPrice);
+        }
+    }
+
+    function onSellPriceName(val) {
+        const found = app.items.find(x => cleanText(x.name).toLowerCase() === cleanText(val).toLowerCase());
+        if (found) {
+            document.getElementById('spBarcode').value = found.barcode || '';
+            document.getElementById('spPrice').value = num(found.sellPrice);
+        }
+    }
+
+    function saveSellPriceLink() {
+        const barcode = cleanText(document.getElementById('spBarcode').value);
+        const name = cleanText(document.getElementById('spName').value);
+        const sellPrice = num(document.getElementById('spPrice').value);
+        if (!name && !barcode) {
+            toast('اكتب اسم العلاج أو الباركود');
+            return;
+        }
+        upsertLinkedDrug({ name: name || barcode, barcode, sellPrice });
+        persist();
+        toast('تم حفظ سعر البيع وربطه مع قسم البيع');
+    }
+
+    function updateDirectSellPrice(id, val) {
+        const item = app.items.find(x => String(x.id) === String(id));
+        if (!item) return;
+        item.sellPrice = num(val);
+        persist();
+        toast('تم تحديث سعر البيع في قسم البيع');
+    }
+
+    function renderSellPricesTable() {
+        const q = (document.getElementById('spFilter').value || '').trim().toLowerCase();
+        const rows = app.items.filter(x => !q || x.name.toLowerCase().includes(q) || String(x.barcode).toLowerCase().includes(q));
+        const body = document.getElementById('sellPricesBody');
+        if (!rows.length) {
+            body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد أسعار بيع مسجلة</td></tr>';
+            return;
+        }
+        body.innerHTML = rows.map((x, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${x.barcode || '—'}</td>
+                <td><strong>${x.name}</strong></td>
+                <td><strong style="color:var(--ok);">${num(x.sellPrice).toLocaleString()} د.ع</strong></td>
+                <td><input type="number" value="${num(x.sellPrice)}" min="0" style="max-width:120px;" onchange="updateDirectSellPrice('${x.id}', this.value)"></td>
+            </tr>
+        `).join('');
+    }
+
+    /* 5. الديون من الألف إلى الياء */
     function guessLetter(name) {
-        const ch = (name || '').trim().charAt(0);
+        const ch = cleanText(name).charAt(0);
         if (['أ', 'إ', 'آ', 'ا'].includes(ch)) return 'أ';
         if (ch === 'ه') return 'هـ';
         return LETTERS.includes(ch) ? ch : 'أ';
     }
 
     function initLetters() {
-        document.getElementById('dLetterPick').innerHTML = LETTERS.filter(l => l !== 'الكل')
+        document.getElementById('dLetter').innerHTML = LETTERS.filter(l => l !== 'الكل')
             .map(l => `<option value="${l}">حرف (${l})</option>`).join('');
         document.getElementById('alphaBar').innerHTML = LETTERS.map(l => `
             <button class="alpha-btn ${activeLetter === l ? 'active' : ''}" onclick="pickLetter('${l}')">${l}</button>
@@ -1105,7 +1111,7 @@
     }
 
     function addDebt(name, note, amount, forcedLetter = null) {
-        const clean = joinArabic(name);
+        const clean = cleanText(name);
         if (!clean) return;
         const letter = forcedLetter || guessLetter(clean);
         let person = app.debts.find(d => d.name.toLowerCase() === clean.toLowerCase());
@@ -1116,7 +1122,7 @@
         person.logs.unshift({
             id: Date.now() + Math.random(),
             date: new Date().toISOString().slice(0, 10),
-            note: joinArabic(note) || 'دين',
+            note: cleanText(note) || 'دين',
             amount: num(amount)
         });
         app.debts.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
@@ -1125,10 +1131,10 @@
     function addDebtForm(e) {
         e.preventDefault();
         addDebt(
-            document.getElementById('dPersonName').value,
+            document.getElementById('dName').value,
             document.getElementById('dNote').value,
             document.getElementById('dAmt').value,
-            document.getElementById('dLetterPick').value
+            document.getElementById('dLetter').value
         );
         persist();
         e.target.reset();
@@ -1155,7 +1161,7 @@
     function renderDebts() {
         const q = (document.getElementById('dSearch').value || '').trim().toLowerCase();
         const area = document.getElementById('debtsArea');
-        document.getElementById('debtorList').innerHTML = app.debts.map(d => `<option value="${d.name}">`).join('');
+        document.getElementById('debtorDatalist').innerHTML = app.debts.map(d => `<option value="${d.name}">`).join('');
 
         const list = app.debts.filter(d => {
             const mLet = activeLetter === 'الكل' || d.letter === activeLetter || guessLetter(d.name) === activeLetter;
@@ -1193,241 +1199,33 @@
         }).join('');
     }
 
-    /* 5. القوائم والأرشيف */
-    function previewRefImage(ev) {
-        const f = ev.target.files[0];
-        if (!f) return;
-        const img = document.getElementById('refImg');
-        img.src = URL.createObjectURL(f);
-        img.style.display = 'block';
-    }
-
-    function parseSingleRow(raw, pct) {
-        const clean = joinArabic(raw);
-        if (!clean || clean.length < 2) return null;
-
-        let exp = '';
-        let work = clean;
-        const dMatch = work.match(/\b(20\d{2}[-/.]\d{1,2}(?:[-/.]\d{1,2})?|\d{1,2}[-/.]20\d{2})\b/);
-        if (dMatch) {
-            exp = dMatch[0];
-            work = work.replace(dMatch[0], ' ');
-        }
-
-        if (work.includes('|')) {
-            const cols = work.split('|').map(c => joinArabic(c)).filter(Boolean);
-            const name = cols.find(c => !/^\d[\d,]*$/.test(c)) || cols[0] || '';
-            const nums = cols.filter(c => /^\d[\d,]*$/.test(c)).map(c => parseInt(c.replace(/,/g, ''), 10));
-            const qty = nums.length >= 1 ? Math.max(1, nums[0]) : 1;
-            const price = nums.length >= 2 ? nums[1] : 0;
-            const total = nums.length >= 3 ? nums[2] : (qty * price);
-            if (!name) return null;
-            return { id: Date.now() + Math.random(), name, qty, price, total, date: exp, pct };
-        }
-
-        work = work.replace(/^\d{1,3}\s+/, ' ');
-        const nTokens = work.match(/\b\d{1,3}(?:,\d{3})+|\b\d+\b/g) || [];
-        const nums = nTokens.map(t => parseInt(t.replace(/,/g, ''), 10)).filter(v => !isNaN(v));
-
-        let qty = 1, price = 0, total = 0;
-        if (nums.length >= 3) {
-            qty = Math.max(1, nums[0]);
-            price = nums[1];
-            total = nums[2];
-        } else if (nums.length === 2) {
-            const desc = [...nums].sort((a, b) => b - a);
-            total = desc[0];
-            price = desc[1] >= 250 ? desc[1] : desc[0];
-            qty = price > 0 ? Math.max(1, Math.round(total / price)) : 1;
-        } else if (nums.length === 1) {
-            if (nums[0] >= 250) { price = nums[0]; total = nums[0]; }
-            else { qty = Math.max(1, nums[0]); }
-        }
-
-        const name = joinArabic(
-            work.replace(/\b\d{1,3}(?:,\d{3})+\b/g, ' ')
-                .replace(/(?<![A-Za-z\u0600-\u06FF])\b\d+\b(?![A-Za-z\u0600-\u06FF%])/g, ' ')
-        );
-
-        if (name.length < 2) return null;
-        return { id: Date.now() + Math.random(), name, qty, price, total, date: exp, pct };
-    }
-
-    function parseListText(text) {
-        const raw = (text || '').trim();
-        if (!raw) return;
-        const pct = pct100(document.getElementById('lBonusPct').value);
-        const out = [];
-        raw.split(/\n+/).forEach(line => {
-            const r = parseSingleRow(line, pct);
-            if (r) out.push(r);
+    /* 6. إضافة علاج مع الباركود */
+    function addBarcodeDrug(e) {
+        e.preventDefault();
+        upsertLinkedDrug({
+            name: document.getElementById('bDrugName').value,
+            barcode: document.getElementById('bDrugCode').value,
+            company: document.getElementById('bDrugCompany').value,
+            store: document.getElementById('bDrugStore').value,
+            sellPrice: document.getElementById('bDrugSell').value
         });
-        if (out.length) {
-            listRows = out;
-            renderListRows();
-        }
-    }
-
-    function applyListBonus(val) {
-        const p = pct100(val);
-        listRows.forEach(r => { r.pct = p; });
-        renderListRows();
-    }
-
-    function addListRow() {
-        const pct = pct100(document.getElementById('lBonusPct').value);
-        listRows.push({ id: Date.now() + Math.random(), name: '', qty: 1, price: 0, total: 0, date: '', pct });
-        renderListRows();
-    }
-
-    function editListRow(idx, field, val) {
-        if (!listRows[idx]) return;
-        if (field === 'name') listRows[idx].name = joinArabic(val);
-        else if (field === 'qty' || field === 'price') {
-            listRows[idx][field] = num(val);
-            listRows[idx].total = listRows[idx].qty * listRows[idx].price;
-        } else if (field === 'total') listRows[idx].total = num(val);
-        else if (field === 'pct') listRows[idx].pct = pct100(val);
-        else listRows[idx][field] = val;
-        renderListRows();
-    }
-
-    function removeListRow(idx) {
-        listRows.splice(idx, 1);
-        renderListRows();
-    }
-
-    function clearListRows() {
-        listRows = [];
-        renderListRows();
-    }
-
-    function renderListRows() {
-        const body = document.getElementById('lRowsTbody');
-        let sBon = 0, sTot = 0;
-
-        if (!listRows.length) {
-            body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">أضف سطوراً أو الصق القائمة أعلاه</td></tr>';
-            document.getElementById('lCountOut').textContent = '0';
-            document.getElementById('lBonusOut').textContent = '0';
-            document.getElementById('lTotalOut').textContent = '0 د.ع';
-            return;
-        }
-
-        body.innerHTML = listRows.map((r, i) => {
-            const b = bonusQty(r.qty, r.pct);
-            const tot = num(r.total) || (num(r.qty) * num(r.price));
-            sBon += b;
-            sTot += tot;
-            return `
-                <tr>
-                    <td>${i + 1}</td>
-                    <td><input value="${r.name}" onchange="editListRow(${i}, 'name', this.value)" style="min-width:185px; font-weight:700;"></td>
-                    <td><input type="number" value="${r.qty}" min="0" onchange="editListRow(${i}, 'qty', this.value)" style="max-width:75px;"></td>
-                    <td><input type="number" value="${r.price}" min="0" onchange="editListRow(${i}, 'price', this.value)" style="max-width:100px;"></td>
-                    <td><input type="number" value="${tot}" min="0" onchange="editListRow(${i}, 'total', this.value)" style="max-width:110px; font-weight:700;"></td>
-                    <td><input value="${r.date}" onchange="editListRow(${i}, 'date', this.value)" style="max-width:105px;"></td>
-                    <td><input type="number" value="${r.pct}" min="0" max="100" onchange="editListRow(${i}, 'pct', this.value)" style="max-width:75px;"></td>
-                    <td><strong style="color:var(--ok);">${b}</strong></td>
-                    <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="removeListRow(${i})">✕</button></td>
-                </tr>
-            `;
-        }).join('');
-
-        document.getElementById('lCountOut').textContent = String(listRows.length);
-        document.getElementById('lBonusOut').textContent = String(sBon);
-        document.getElementById('lTotalOut').textContent = sTot.toLocaleString() + ' د.ع';
-    }
-
-    function saveListArchive() {
-        const valid = listRows.filter(r => r.name.trim().length > 0);
-        if (!valid.length) {
-            toast('أضف مادة واحدة على الأقل');
-            return;
-        }
-        const title = joinArabic(document.getElementById('lTitle').value) || 'قائمة صيدلية';
-        const date = document.getElementById('lDate').value || new Date().toISOString().slice(0, 10);
-
-        valid.forEach(r => {
-            const name = joinArabic(r.name);
-            const qty = Math.max(1, num(r.qty));
-            const price = num(r.price);
-            const total = num(r.total) || (qty * price);
-            const b = bonusQty(qty, r.pct);
-
-            const rec = {
-                id: Date.now() + Math.random(),
-                list: title,
-                date: r.date || date,
-                name,
-                qty,
-                price,
-                total,
-                bonus: b > 0 ? `${b} (${r.pct}%)` : '0'
-            };
-
-            app.archive.unshift(rec);
-            app.purchases.unshift(rec);
-            if (price > 0) setCatalogPrice(name, price);
-        });
-
         persist();
-        toast(`تم حفظ (${title}) في الأرشيف والمشتريات`);
-    }
-
-    function renderArchive() {
-        const sel = document.getElementById('archSelect');
-        const prev = sel.value;
-        const names = [...new Set(app.archive.map(x => x.list))];
-        sel.innerHTML = '<option value="ALL">كل القوائم</option>' + names.map(nm => `<option value="${nm}">${nm}</option>`).join('');
-        sel.value = names.includes(prev) ? prev : 'ALL';
-
-        const q = (document.getElementById('archSearch').value || '').trim().toLowerCase();
-        const f = sel.value;
-        const rows = app.archive.filter(x => (f === 'ALL' || x.list === f) && (!q || x.name.toLowerCase().includes(q) || x.list.toLowerCase().includes(q)));
-
-        const body = document.getElementById('archTbody');
-        if (!rows.length) {
-            body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">أرشيف القوائم فارغ</td></tr>';
-            return;
-        }
-
-        body.innerHTML = rows.map((x, i) => `
-            <tr>
-                <td>${i + 1}</td>
-                <td><strong>${x.list}</strong></td>
-                <td>${x.date || '—'}</td>
-                <td><strong>${x.name}</strong></td>
-                <td>${x.qty}</td>
-                <td>${num(x.price).toLocaleString()}</td>
-                <td><strong>${num(x.total).toLocaleString()}</strong></td>
-                <td>${x.bonus}</td>
-                <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="deleteArchItem('${x.id}')">✕</button></td>
-            </tr>
-        `).join('');
-    }
-
-    function deleteArchItem(id) {
-        app.archive = app.archive.filter(x => String(x.id) !== String(id));
-        persist();
+        e.target.reset();
+        toast('تم حفظ العلاج والباركود وربطه بقسم البيع');
     }
 
     function renderAll() {
-        renderCatalog();
-        renderSales();
-        renderPurchases();
-        renderDebts();
-        renderListRows();
+        document.getElementById('barcodeDatalist').innerHTML = app.items.filter(x => x.barcode).map(x => `<option value="${x.barcode}">${x.name}</option>`).join('');
+        document.getElementById('drugDatalist').innerHTML = app.items.map(x => `<option value="${x.name}">${x.barcode || ''}</option>`).join('');
         renderArchive();
+        renderSellPricesTable();
+        renderSales();
+        renderDebts();
     }
 
-    initBonusDropdown();
+    document.body.setAttribute('data-theme', app.theme || 'light');
     initLetters();
-    document.getElementById('stFont').value = app.style?.font || "'Cairo', sans-serif";
-    document.getElementById('stSize').value = app.style?.fs || "14";
-    document.getElementById('stColor').value = app.style?.color || "#0d9488";
-    applyStyle();
-    calcHomeLine();
+    calcHomeSale();
     renderBasket();
     renderAll();
 </script>
