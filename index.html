@@ -66,7 +66,7 @@
         }
 
         .head-row {
-            max-width: 1360px;
+            max-width: 1380px;
             margin: 0 auto 10px;
             display: flex;
             justify-content: space-between;
@@ -86,7 +86,7 @@
         }
 
         .nav-tabs {
-            max-width: 1360px;
+            max-width: 1380px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
@@ -111,7 +111,7 @@
         }
 
         .container {
-            max-width: 1360px;
+            max-width: 1380px;
             margin: 14px auto;
             padding: 0 10px;
         }
@@ -147,7 +147,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
             gap: 10px;
             align-items: end;
         }
@@ -252,7 +252,7 @@
             border: 1px solid var(--border);
             background: var(--card-2);
             color: var(--ink);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -336,7 +336,7 @@
     <div class="head-row">
         <div class="head-title">
             <h1>صيدليتي — حاسبة الصيدلية والمبيعات والأرشفة والباركود</h1>
-            <p>إيميل للمزامنة، دليل العلاجات وجرعاتها، وربط مباشر بين سعر البيع والبيع والباركود</p>
+            <p>شركات الأدوية في العراق، موسوعة العلاجات وجرعاتها، كتابة التواريخ مباشرة، وربط الإيميل</p>
         </div>
         <div style="display:flex; gap:6px;">
             <button class="btn btn-top" onclick="window.print()">طباعة</button>
@@ -366,7 +366,7 @@
 
             <div class="grid">
                 <div class="field">
-                    <label>الباركود (أدخل الباركود ليظهر العلاج وسعره)</label>
+                    <label>الباركود</label>
                     <input type="text" id="homeBarcode" list="barcodeDatalist" placeholder="اكتب الباركود..." oninput="onBarcodeLookup(this.value)">
                     <datalist id="barcodeDatalist"></datalist>
                 </div>
@@ -403,7 +403,7 @@
 
         <div class="card">
             <div class="card-head">
-                <span class="card-title">سلة البيع الحالية (مرتبطة بسعر البيع المحدد)</span>
+                <span class="card-title">سلة البيع الحالية</span>
                 <button class="btn btn-bad" onclick="clearBasket()">مسح السلة</button>
             </div>
 
@@ -475,37 +475,38 @@
         </div>
     </section>
 
-    <!-- 3. الأرشفة: اسم العلاج + أمثلة العلاجات وجرعاتها + الشركة + المذخر + تاريخ الصنع + الانتهاء + السعر المفرد + العدد + المجموع + سعر البيع -->
+    <!-- 3. الأرشفة -->
     <section id="s-archive" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">إضافة علاج إلى الأرشفة (مع أمثلة جاهزة للعلاجات وجرعاتها)</span>
+                <span class="card-title">إضافة علاج إلى الأرشفة (كتابة التواريخ مباشرة، كل العلاجات وجرعاتها، وشركات الأدوية في العراق)</span>
             </div>
             <form class="grid" onsubmit="addArchiveDrug(event)">
                 <div class="field" style="grid-column: span 2;">
-                    <label>اسم العلاج والجرعة (اكتب أو اختر من الأمثلة الجاهزة)</label>
-                    <input type="text" id="arName" list="presetDrugsDatalist" required placeholder="مثال: أتروفاستاتين 10 ملغ / 20 ملغ / 40 ملغ أو كونكور 5 ملغ..." oninput="onPresetDrugPick(this.value)">
-                    <datalist id="presetDrugsDatalist"></datalist>
+                    <label>اسم العلاج والجرعة (اكتب أو اختر من كل العلاجات وجرعاتها)</label>
+                    <input type="text" id="arName" list="allDrugsCatalogDatalist" required placeholder="مثال: أتروفاستاتين 10 ملغ / 20 ملغ / 40 ملغ / 80 ملغ...">
+                    <datalist id="allDrugsCatalogDatalist"></datalist>
                 </div>
                 <div class="field">
                     <label>الباركود</label>
                     <input type="text" id="arBarcode" placeholder="باركود العلاج">
                 </div>
                 <div class="field">
-                    <label>الشركة</label>
-                    <input type="text" id="arCompany" placeholder="اسم الشركة">
+                    <label>الشركة (شركات الأدوية في العراق)</label>
+                    <input type="text" id="arCompany" list="iraqCompaniesDatalist" placeholder="اختر أو اكتب الشركة...">
+                    <datalist id="iraqCompaniesDatalist"></datalist>
                 </div>
                 <div class="field">
                     <label>المذخر (مكان التسوق)</label>
                     <input type="text" id="arStore" placeholder="اسم المذخر">
                 </div>
                 <div class="field">
-                    <label>تاريخ الصنع (من يمتى)</label>
-                    <input type="date" id="arMfgDate">
+                    <label>تاريخ الصنع (اكتبه مباشرة: مثلاً 2025-05)</label>
+                    <input type="text" id="arMfgDate" placeholder="مثال: 2025-05 أو 05/2025">
                 </div>
                 <div class="field">
-                    <label>انتهاء الصلاحية (إلى يمتى)</label>
-                    <input type="date" id="arExpDate">
+                    <label>انتهاء الصلاحية (اكتبه مباشرة: مثلاً 2027-05)</label>
+                    <input type="text" id="arExpDate" placeholder="مثال: 2027-05 أو 05/2027">
                 </div>
                 <div class="field">
                     <label>السعر المفرد (الجايبه من المذخر)</label>
@@ -529,8 +530,10 @@
             </form>
 
             <div class="hint-box">
-                <strong>أمثلة سريعة للاختيار الفوري:</strong>
-                <span id="quickDrugChips" style="display:inline-flex; flex-wrap:wrap; gap:5px; margin-top:4px;"></span>
+                <strong>اختيار سريع لعلاجات وجرعات:</strong>
+                <div id="drugQuickBar" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;"></div>
+                <strong style="display:block; margin-top:8px;">اختيار سريع لشركات الأدوية في العراق:</strong>
+                <div id="companyQuickBar" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;"></div>
             </div>
         </div>
 
@@ -692,63 +695,164 @@
 <div id="toast" class="toast"></div>
 
 <script>
-    const KEY = 'ibrahim_pharmacy_linked_v7';
-    const EMAIL_VAULT_KEY = 'ibrahim_pharmacy_email_vault_v1';
+    const KEY = 'ibrahim_pharmacy_linked_v8';
+    const EMAIL_VAULT_KEY = 'ibrahim_pharmacy_email_vault_v2';
     const LETTERS = ["الكل", "أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
 
-    /* دليل العلاجات والجرعات الشائعة في الصيدلية (مزمنة، قلب وضغط، سكر، التهابات، مسكنات ومعدة وتنفس) */
-    const PRESET_DRUGS = [
-        // كارديو فاسكولار وضغط ودهون
-        { name: "أتروفاستاتين 10 ملغ (Atorvastatin 10mg)", company: "Pfizer / شركة أدوية" },
-        { name: "أتروفاستاتين 20 ملغ (Atorvastatin 20mg)", company: "Pfizer / شركة أدوية" },
-        { name: "أتروفاستاتين 40 ملغ (Atorvastatin 40mg)", company: "Pfizer / شركة أدوية" },
-        { name: "أتروفاستاتين 80 ملغ (Atorvastatin 80mg)", company: "Pfizer / شركة أدوية" },
-        { name: "كونكور / بيسوبرولول 2.5 ملغ (Concor 2.5mg)", company: "Merck / شركة أدوية" },
-        { name: "كونكور / بيسوبرولول 5 ملغ (Concor 5mg)", company: "Merck / شركة أدوية" },
-        { name: "كونكور / بيسوبرولول 10 ملغ (Concor 10mg)", company: "Merck / شركة أدوية" },
-        { name: "ليسينوبريل 5 ملغ (Lisinopril 5mg)", company: "شركة أدوية" },
-        { name: "ليسينوبريل 10 ملغ (Lisinopril 10mg)", company: "شركة أدوية" },
-        { name: "ليسينوبريل 20 ملغ (Lisinopril 20mg)", company: "شركة أدوية" },
-        { name: "فالسارتان 80 ملغ (Valsartan 80mg)", company: "Novartis / شركة أدوية" },
-        { name: "فالسارتان 160 ملغ (Valsartan 160mg)", company: "Novartis / شركة أدوية" },
-        { name: "أملوديبين 5 ملغ (Amlodipine 5mg)", company: "Pfizer / شركة أدوية" },
-        { name: "أملوديبين 10 ملغ (Amlodipine 10mg)", company: "Pfizer / شركة أدوية" },
-        { name: "كلوبيدوغريل 75 ملغ (Clopidogrel 75mg)", company: "Sanofi / شركة أدوية" },
-        // علاجات السكر (Diabetic)
-        { name: "ميتفورمين 500 ملغ (Metformin 500mg)", company: "Merck / شركة أدوية" },
-        { name: "ميتفورمين 850 ملغ (Metformin 850mg)", company: "Merck / شركة أدوية" },
-        { name: "ميتفورمين 1000 ملغ (Metformin 1000mg)", company: "Merck / شركة أدوية" },
-        { name: "غليمايبرايد 1 ملغ (Glimepiride 1mg)", company: "Sanofi / شركة أدوية" },
-        { name: "غليمايبرايد 2 ملغ (Glimepiride 2mg)", company: "Sanofi / شركة أدوية" },
-        { name: "غليمايبرايد 3 ملغ (Glimepiride 3mg)", company: "Sanofi / شركة أدوية" },
-        { name: "غليمايبرايد 4 ملغ (Glimepiride 4mg)", company: "Sanofi / شركة أدوية" },
-        { name: "إمباغليفلوزين 10 ملغ (Empagliflozin 10mg)", company: "Boehringer / شركة أدوية" },
-        { name: "إمباغليفلوزين 25 ملغ (Empagliflozin 25mg)", company: "Boehringer / شركة أدوية" },
-        { name: "سيتاغليبتين 50 ملغ (Sitagliptin 50mg)", company: "MSD / شركة أدوية" },
-        { name: "سيتاغليبتين 100 ملغ (Sitagliptin 100mg)", company: "MSD / شركة أدوية" },
-        // التهابات ومضادات حيوية وجيوب
-        { name: "أموكسيسيلين 500 ملغ (Amoxicillin 500mg)", company: "GSK / شركة أدوية" },
-        { name: "أوغمنتين 625 ملغ (Augmentin 625mg)", company: "GSK / شركة أدوية" },
-        { name: "أوغمنتين 1000 ملغ (Augmentin 1000mg)", company: "GSK / شركة أدوية" },
-        { name: "أزيثروميسين 250 ملغ (Azithromycin 250mg)", company: "Pfizer / شركة أدوية" },
-        { name: "أزيثروميسين 500 ملغ (Azithromycin 500mg)", company: "Pfizer / شركة أدوية" },
-        { name: "سيفيكسيم 200 ملغ (Cefixime 200mg)", company: "شركة أدوية" },
-        { name: "سيفيكسيم 400 ملغ (Cefixime 400mg)", company: "شركة أدوية" },
-        { name: "سيبروفلوكساسين 500 ملغ (Ciprofloxacin 500mg)", company: "Bayer / شركة أدوية" },
-        { name: "سيبروفلوكساسين 750 ملغ (Ciprofloxacin 750mg)", company: "Bayer / شركة أدوية" },
-        // مسكنات ومعدة وتنفس وحساسية
-        { name: "باراسيتامول / بنادول 500 ملغ (Paracetamol 500mg)", company: "GSK / شركة أدوية" },
-        { name: "باراسيتامول 1000 ملغ (Paracetamol 1000mg)", company: "شركة أدوية" },
-        { name: "إيبوبروفين 400 ملغ (Ibuprofen 400mg)", company: "Abbott / شركة أدوية" },
-        { name: "إيبوبروفين 600 ملغ (Ibuprofen 600mg)", company: "Abbott / شركة أدوية" },
-        { name: "أوميبرازول 20 ملغ (Omeprazole 20mg)", company: "AstraZeneca / شركة أدوية" },
-        { name: "أوميبرازول 40 ملغ (Omeprazole 40mg)", company: "AstraZeneca / شركة أدوية" },
-        { name: "إيزوميبرازول 20 ملغ (Esomeprazole 20mg)", company: "AstraZeneca / شركة أدوية" },
-        { name: "إيزوميبرازول 40 ملغ (Esomeprazole 40mg)", company: "AstraZeneca / شركة أدوية" },
-        { name: "مونتيلوكاست 5 ملغ (Montelukast 5mg)", company: "MSD / شركة أدوية" },
-        { name: "مونتيلوكاست 10 ملغ (Montelukast 10mg)", company: "MSD / شركة أدوية" },
-        { name: "سيتريزين 10 ملغ (Cetirizine 10mg)", company: "UCB / شركة أدوية" },
-        { name: "لوراتادين 10 ملغ (Loratadine 10mg)", company: "Bayer / شركة أدوية" }
+    /* شركات الأدوية المحلية والعالمية والإقليمية الموجودة في العراق */
+    const IRAQ_DRUG_COMPANIES = [
+        "شركة سامراء للأدوية (SDI)",
+        "شركة بايونير للأدوية (Pioneer Pharma)",
+        "الشركة العراقية للصناعات الدوائية",
+        "أربيل للأدوية (Erbil Pharma)",
+        "بغداد للأدوية",
+        "الموصل للأدوية",
+        "كركوك للأدوية",
+        "الفرات للأدوية",
+        "Pfizer",
+        "GSK",
+        "Sanofi",
+        "Novartis",
+        "AstraZeneca",
+        "Merck",
+        "Boehringer Ingelheim",
+        "MSD",
+        "Bayer",
+        "Abbott",
+        "Hikma (حكمة)",
+        "Tabuk Pharmaceuticals (تبوك)",
+        "Julphar (جلفار)",
+        "SPIMACO",
+        "Servier",
+        "Roche",
+        "Eli Lilly",
+        "Novo Nordisk",
+        "Takeda",
+        "Menarini",
+        "Alcon",
+        "Bausch + Lomb",
+        "Sandoz",
+        "Teva"
+    ];
+
+    /* قائمة موسعة للعلاجات وجرعاتها في الصيدلية */
+    const ALL_DRUGS_AND_DOSES = [
+        // قلب وضغط ودهون
+        "أتروفاستاتين 10 ملغ (Atorvastatin 10mg)",
+        "أتروفاستاتين 20 ملغ (Atorvastatin 20mg)",
+        "أتروفاستاتين 40 ملغ (Atorvastatin 40mg)",
+        "أتروفاستاتين 80 ملغ (Atorvastatin 80mg)",
+        "روسوفاستاتين 5 ملغ (Rosuvastatin 5mg)",
+        "روسوفاستاتين 10 ملغ (Rosuvastatin 10mg)",
+        "روسوفاستاتين 20 ملغ (Rosuvastatin 20mg)",
+        "روسوفاستاتين 40 ملغ (Rosuvastatin 40mg)",
+        "كونكور / بيسوبرولول 2.5 ملغ (Bisoprolol 2.5mg)",
+        "كونكور / بيسوبرولول 5 ملغ (Bisoprolol 5mg)",
+        "كونكور / بيسوبرولول 10 ملغ (Bisoprolol 10mg)",
+        "ليسينوبريل 5 ملغ (Lisinopril 5mg)",
+        "ليسينوبريل 10 ملغ (Lisinopril 10mg)",
+        "ليسينوبريل 20 ملغ (Lisinopril 20mg)",
+        "راميبريل 2.5 ملغ (Ramipril 2.5mg)",
+        "راميبريل 5 ملغ (Ramipril 5mg)",
+        "راميبريل 10 ملغ (Ramipril 10mg)",
+        "فالسارتان 80 ملغ (Valsartan 80mg)",
+        "فالسارتان 160 ملغ (Valsartan 160mg)",
+        "فالسارتان 320 ملغ (Valsartan 320mg)",
+        "كانديزارتان 8 ملغ (Candesartan 8mg)",
+        "كانديزارتان 16 ملغ (Candesartan 16mg)",
+        "تلميسارتان 40 ملغ (Telmisartan 40mg)",
+        "تلميسارتان 80 ملغ (Telmisartan 80mg)",
+        "أملوديبين 5 ملغ (Amlodipine 5mg)",
+        "أملوديبين 10 ملغ (Amlodipine 10mg)",
+        "كلوبيدوغريل 75 ملغ (Clopidogrel 75mg)",
+        "أسبرين 75 ملغ (Aspirin 75mg)",
+        "أسبرين 100 ملغ (Aspirin 100mg)",
+        "فوروسيميد 40 ملغ (Furosemide 40mg)",
+        "سبيرونولاكتون 25 ملغ (Spironolactone 25mg)",
+        "سبيرونولاكتون 100 ملغ (Spironolactone 100mg)",
+        // السكر (Diabetic)
+        "ميتفورمين 500 ملغ (Metformin 500mg)",
+        "ميتفورمين 850 ملغ (Metformin 850mg)",
+        "ميتفورمين 1000 ملغ (Metformin 1000mg)",
+        "غليمايبرايد 1 ملغ (Glimepiride 1mg)",
+        "غليمايبرايد 2 ملغ (Glimepiride 2mg)",
+        "غليمايبرايد 3 ملغ (Glimepiride 3mg)",
+        "غليمايبرايد 4 ملغ (Glimepiride 4mg)",
+        "غليكلازيد 30 ملغ MR (Gliclazide 30mg)",
+        "غليكلازيد 60 ملغ MR (Gliclazide 60mg)",
+        "إمباغليفلوزين 10 ملغ (Empagliflozin 10mg)",
+        "إمباغليفلوزين 25 ملغ (Empagliflozin 25mg)",
+        "داباغليفلوزين 10 ملغ (Dapagliflozin 10mg)",
+        "سيتاغليبتين 50 ملغ (Sitagliptin 50mg)",
+        "سيتاغليبتين 100 ملغ (Sitagliptin 100mg)",
+        "فيلداغليبتين 50 ملغ (Vildagliptin 50mg)",
+        // مضادات حيوية والتهابات وجيوب
+        "أموكسيسيلين 250 ملغ (Amoxicillin 250mg)",
+        "أموكسيسيلين 500 ملغ (Amoxicillin 500mg)",
+        "أوغمنتين 375 ملغ (Augmentin 375mg)",
+        "أوغمنتين 625 ملغ (Augmentin 625mg)",
+        "أوغمنتين 1000 ملغ (Augmentin 1000mg)",
+        "أزيثروميسين 250 ملغ (Azithromycin 250mg)",
+        "أزيثروميسين 500 ملغ (Azithromycin 500mg)",
+        "كلاريثرومايسين 250 ملغ (Clarithromycin 250mg)",
+        "كلاريثرومايسين 500 ملغ (Clarithromycin 500mg)",
+        "سيفيكسيم 200 ملغ (Cefixime 200mg)",
+        "سيفيكسيم 400 ملغ (Cefixime 400mg)",
+        "سيفوروكسيم 250 ملغ (Cefuroxime 250mg)",
+        "سيفوروكسيم 500 ملغ (Cefuroxime 500mg)",
+        "سيفاليكسين 250 ملغ (Cephalexin 250mg)",
+        "سيفاليكسين 500 ملغ (Cephalexin 500mg)",
+        "سيبروفلوكساسين 250 ملغ (Ciprofloxacin 250mg)",
+        "سيبروفلوكساسين 500 ملغ (Ciprofloxacin 500mg)",
+        "سيبروفلوكساسين 750 ملغ (Ciprofloxacin 750mg)",
+        "ليفوفلوكساسين 500 ملغ (Levofloxacin 500mg)",
+        "ليفوفلوكساسين 750 ملغ (Levofloxacin 750mg)",
+        "ميترونيدازول 250 ملغ (Metronidazole 250mg)",
+        "ميترونيدازول 500 ملغ (Metronidazole 500mg)",
+        "دوكسيسايكلين 100 ملغ (Doxycycline 100mg)",
+        // مسكنات وخافضات حرارة ومضادات التهاب
+        "باراسيتامول 500 ملغ (Paracetamol 500mg)",
+        "باراسيتامول 1000 ملغ (Paracetamol 1000mg)",
+        "إيبوبروفين 200 ملغ (Ibuprofen 200mg)",
+        "إيبوبروفين 400 ملغ (Ibuprofen 400mg)",
+        "إيبوبروفين 600 ملغ (Ibuprofen 600mg)",
+        "ديكلوفيناك صوديوم 50 ملغ (Diclofenac Na 50mg)",
+        "ديكلوفيناك بوتاسيوم 50 ملغ (Diclofenac K 50mg)",
+        "ميلوكسيكام 7.5 ملغ (Meloxicam 7.5mg)",
+        "ميلوكسيكام 15 ملغ (Meloxicam 15mg)",
+        "سيليكوكسيب 100 ملغ (Celecoxib 100mg)",
+        "سيليكوكسيب 200 ملغ (Celecoxib 200mg)",
+        // المعدة والقولون
+        "أوميبرازول 20 ملغ (Omeprazole 20mg)",
+        "أوميبرازول 40 ملغ (Omeprazole 40mg)",
+        "إيزوميبرازول 20 ملغ (Esomeprazole 20mg)",
+        "إيزوميبرازول 40 ملغ (Esomeprazole 40mg)",
+        "بانتوبرازول 20 ملغ (Pantoprazole 20mg)",
+        "بانتوبرازول 40 ملغ (Pantoprazole 40mg)",
+        "لانسوبرازول 15 ملغ (Lansoprazole 15mg)",
+        "لانسوبرازول 30 ملغ (Lansoprazole 30mg)",
+        "دومبيريدون 10 ملغ (Domperidone 10mg)",
+        "ميبفرين 135 ملغ (Mebeverine 135mg)",
+        "ميبفرين 200 ملغ SR (Mebeverine 200mg)",
+        // التنفس والحساسية والجيوب
+        "مونتيلوكاست 4 ملغ (Montelukast 4mg)",
+        "مونتيلوكاست 5 ملغ (Montelukast 5mg)",
+        "مونتيلوكاست 10 ملغ (Montelukast 10mg)",
+        "سيتريزين 10 ملغ (Cetirizine 10mg)",
+        "ليفوسيتريزين 5 ملغ (Levocetirizine 5mg)",
+        "لوراتادين 10 ملغ (Loratadine 10mg)",
+        "ديسلوراتادين 5 ملغ (Desloratadine 5mg)",
+        "فيكسوفينادين 120 ملغ (Fexofenadine 120mg)",
+        "فيكسوفينادين 180 ملغ (Fexofenadine 180mg)",
+        // الأعصاب والفيتامينات
+        "بريغابالين 75 ملغ (Pregabalin 75mg)",
+        "بريغابالين 150 ملغ (Pregabalin 150mg)",
+        "غابابنتين 100 ملغ (Gabapentin 100mg)",
+        "غابابنتين 300 ملغ (Gabapentin 300mg)",
+        "فيتامين D3 1000 IU",
+        "فيتامين D3 5000 IU",
+        "فيتامين B12 1000 ميكروغرام",
+        "حمض الفوليك 5 ملغ (Folic Acid 5mg)"
     ];
 
     let app = JSON.parse(localStorage.getItem(KEY)) || {
@@ -792,7 +896,7 @@
     function fixDigits(str) {
         return String(str ?? '')
             .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-            .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶٧٨٩".indexOf(d));
+            .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵٦٧٨٩".indexOf(d));
     }
 
     function num(v) {
@@ -818,44 +922,47 @@
         persist();
     }
 
-    /* أمثلة العلاجات وجرعاتها في الأرشفة */
-    function initPresetDrugsUI() {
-        document.getElementById('presetDrugsDatalist').innerHTML =
-            PRESET_DRUGS.map(p => `<option value="${p.name}">${p.company}</option>`).join('');
+    function initCatalogAndCompanies() {
+        document.getElementById('allDrugsCatalogDatalist').innerHTML =
+            ALL_DRUGS_AND_DOSES.map(d => `<option value="${d}">`).join('');
 
-        const samples = [
+        document.getElementById('iraqCompaniesDatalist').innerHTML =
+            IRAQ_DRUG_COMPANIES.map(c => `<option value="${c}">`).join('');
+
+        const topDrugs = [
             "أتروفاستاتين 10 ملغ (Atorvastatin 10mg)",
             "أتروفاستاتين 20 ملغ (Atorvastatin 20mg)",
             "أتروفاستاتين 40 ملغ (Atorvastatin 40mg)",
-            "كونكور / بيسوبرولول 2.5 ملغ (Concor 2.5mg)",
-            "كونكور / بيسوبرولول 5 ملغ (Concor 5mg)",
-            "كونكور / بيسوبرولول 10 ملغ (Concor 10mg)",
+            "كونكور / بيسوبرولول 2.5 ملغ (Bisoprolol 2.5mg)",
+            "كونكور / بيسوبرولول 5 ملغ (Bisoprolol 5mg)",
+            "كونكور / بيسوبرولول 10 ملغ (Bisoprolol 10mg)",
             "ليسينوبريل 5 ملغ (Lisinopril 5mg)",
             "ليسينوبريل 10 ملغ (Lisinopril 10mg)",
             "ميتفورمين 500 ملغ (Metformin 500mg)",
+            "إمباغليفلوزين 10 ملغ (Empagliflozin 10mg)",
             "أوغمنتين 1000 ملغ (Augmentin 1000mg)",
             "أزيثروميسين 500 ملغ (Azithromycin 500mg)",
-            "باراسيتامول / بنادول 500 ملغ (Paracetamol 500mg)"
+            "أوميبرازول 20 ملغ (Omeprazole 20mg)",
+            "مونتيلوكاست 10 ملغ (Montelukast 10mg)"
         ];
 
-        document.getElementById('quickDrugChips').innerHTML = samples.map(s =>
-            `<button type="button" class="alpha-btn" onclick="selectPresetChip('${s.replace(/'/g, "\\'")}')">${s}</button>`
+        document.getElementById('drugQuickBar').innerHTML = topDrugs.map(d =>
+            `<button type="button" class="alpha-btn" onclick="pickQuickDrug('${d.replace(/'/g, "\\'")}')">${d}</button>`
+        ).join('');
+
+        document.getElementById('companyQuickBar').innerHTML = IRAQ_DRUG_COMPANIES.map(c =>
+            `<button type="button" class="alpha-btn" onclick="pickQuickCompany('${c.replace(/'/g, "\\'")}')">${c}</button>`
         ).join('');
     }
 
-    function selectPresetChip(name) {
-        document.getElementById('arName').value = name;
-        onPresetDrugPick(name);
+    function pickQuickDrug(d) {
+        document.getElementById('arName').value = d;
     }
 
-    function onPresetDrugPick(val) {
-        const hit = PRESET_DRUGS.find(p => p.name.toLowerCase() === cleanText(val).toLowerCase());
-        if (hit && !document.getElementById('arCompany').value.trim()) {
-            document.getElementById('arCompany').value = hit.company;
-        }
+    function pickQuickCompany(c) {
+        document.getElementById('arCompany').value = c;
     }
 
-    /* ربط المادة بالاسم أو الباركود وتحديث سعر البيع في كل الأقسام */
     function upsertLinkedDrug(data) {
         const name = cleanText(data.name);
         const barcode = cleanText(data.barcode);
@@ -889,8 +996,8 @@
                 barcode: barcode || '',
                 company: cleanText(data.company || ''),
                 store: cleanText(data.store || ''),
-                mfgDate: data.mfgDate || '',
-                expDate: data.expDate || '',
+                mfgDate: cleanText(data.mfgDate || ''),
+                expDate: cleanText(data.expDate || ''),
                 unitCost: uCost,
                 qty: q,
                 totalCost: uCost * q,
@@ -1092,8 +1199,8 @@
         const barcode = cleanText(document.getElementById('arBarcode').value);
         const company = cleanText(document.getElementById('arCompany').value);
         const store = cleanText(document.getElementById('arStore').value);
-        const mfgDate = document.getElementById('arMfgDate').value;
-        const expDate = document.getElementById('arExpDate').value;
+        const mfgDate = cleanText(document.getElementById('arMfgDate').value);
+        const expDate = cleanText(document.getElementById('arExpDate').value);
         const unitCost = num(document.getElementById('arUnitCost').value);
         const qty = Math.max(1, num(document.getElementById('arQty').value));
         const sellPrice = num(document.getElementById('arSellPrice').value);
@@ -1409,7 +1516,7 @@
     }
 
     document.body.setAttribute('data-theme', app.theme || 'light');
-    initPresetDrugsUI();
+    initCatalogAndCompanies();
     initLetters();
     calcHomeSale();
     renderBasket();
