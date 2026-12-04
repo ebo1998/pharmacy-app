@@ -3,19 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>صيدليتي — حاسبة ومبيعات ومشتريات وديون وأرشيف قوائم</title>
-    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <title>صيدليتي — نظام الحاسبة والمبيعات والمشتريات والديون</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #f1f5f9;
+            --bg: #eef2f6;
             --card: #ffffff;
             --card-2: #f8fafc;
             --ink: #0f172a;
             --muted: #64748b;
-            --main: #0f766e;
-            --main-dark: #115e59;
-            --sub: #0284c7;
+            --accent: #0d9488;
+            --accent-dark: #115e59;
+            --blue: #0284c7;
             --border: #cbd5e1;
             --ok: #15803d;
             --warn: #b45309;
@@ -27,10 +26,10 @@
         [data-theme="dark"] {
             --bg: #0b1120;
             --card: #131c31;
-            --card-2: #1b2742;
+            --card-2: #1a2642;
             --ink: #f8fafc;
             --muted: #94a3b8;
-            --border: #293859;
+            --border: #283858;
         }
 
         * {
@@ -52,54 +51,63 @@
             color: var(--ink);
             overflow-x: hidden;
             touch-action: pan-y;
-            padding-bottom: 56px;
+            padding-bottom: 54px;
+            line-height: 1.55;
         }
 
         header {
-            background: linear-gradient(135deg, var(--main-dark), var(--main));
+            background: linear-gradient(125deg, #0f172a, var(--accent-dark), var(--accent));
             color: #fff;
-            padding: 12px 14px;
+            padding: 13px 14px;
             position: sticky;
             top: 0;
-            z-index: 300;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+            z-index: 250;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
         }
 
-        .head-top {
+        .head-row {
+            max-width: 1320px;
+            margin: 0 auto 10px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
-            margin-bottom: 10px;
         }
 
-        .head-top h1 {
-            font-size: 1.04rem;
+        .head-title h1 {
+            font-size: 1.06rem;
             font-weight: 800;
         }
 
-        .nav-bar {
+        .head-title p {
+            font-size: 0.76rem;
+            opacity: 0.85;
+        }
+
+        .nav-tabs {
+            max-width: 1320px;
+            margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
         }
 
-        .nav-btn {
-            background: rgba(255, 255, 255, 0.14);
+        .tab-btn {
+            background: rgba(255, 255, 255, 0.12);
             color: #fff;
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 6px 10px;
-            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            padding: 6px 11px;
+            border-radius: 9px;
             font-size: 0.8rem;
             font-weight: 700;
             cursor: pointer;
         }
 
-        .nav-btn.active {
-            background: #fff;
-            color: var(--main-dark);
-            border-color: #fff;
+        .tab-btn.active {
+            background: #ffffff;
+            color: #0f172a;
+            border-color: #ffffff;
         }
 
         .container {
@@ -108,28 +116,33 @@
             padding: 0 10px;
         }
 
-        .page { display: none; }
-        .page.active { display: block; }
+        .section { display: none; }
+        .section.active { display: block; }
 
         .card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 12px;
+            border-radius: 13px;
             padding: 14px;
             margin-bottom: 14px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.15);
         }
 
-        .card-title {
-            font-size: 0.96rem;
-            font-weight: 800;
-            color: var(--main);
-            margin-bottom: 12px;
+        .card-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
             gap: 8px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-title {
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: var(--accent);
         }
 
         .grid {
@@ -150,7 +163,7 @@
         input, select, textarea {
             width: 100%;
             padding: 8px 10px;
-            border-radius: 8px;
+            border-radius: 9px;
             border: 1px solid var(--border);
             background: var(--card-2);
             color: var(--ink);
@@ -160,7 +173,7 @@
         .btn {
             padding: 7px 12px;
             border: none;
-            border-radius: 8px;
+            border-radius: 9px;
             font-size: 0.82rem;
             font-weight: 700;
             cursor: pointer;
@@ -170,18 +183,18 @@
             gap: 5px;
         }
 
-        .btn-main { background: var(--main); color: #fff; }
-        .btn-sub { background: var(--sub); color: #fff; }
+        .btn-accent { background: var(--accent); color: #fff; }
+        .btn-blue { background: var(--blue); color: #fff; }
         .btn-ok { background: var(--ok); color: #fff; }
         .btn-warn { background: var(--warn); color: #fff; }
         .btn-bad { background: var(--bad); color: #fff; }
-        .btn-light { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.28); }
         .btn-ghost { background: var(--card-2); color: var(--ink); border: 1px solid var(--border); }
+        .btn-top { background: rgba(255, 255, 255, 0.15); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
 
-        .price-box {
+        .summary-strip {
             background: var(--card-2);
-            border: 1.5px solid var(--main);
-            border-radius: 10px;
+            border: 1.5px solid var(--accent);
+            border-radius: 11px;
             padding: 10px 14px;
             margin-top: 10px;
             display: flex;
@@ -191,28 +204,17 @@
             gap: 10px;
         }
 
-        .price-tag {
+        .big-num {
             font-size: 1.15rem;
             font-weight: 800;
             color: var(--ok);
         }
 
-        .status-box {
-            margin-top: 10px;
-            padding: 10px 12px;
-            border-radius: 9px;
-            background: var(--card-2);
-            border: 1px solid var(--sub);
-            color: var(--sub);
-            font-size: 0.83rem;
-            font-weight: 700;
-        }
-
-        .table-wrap {
+        .table-box {
             width: 100%;
             overflow-x: auto;
             border: 1px solid var(--border);
-            border-radius: 9px;
+            border-radius: 10px;
         }
 
         table {
@@ -223,9 +225,11 @@
         }
 
         th {
-            background: var(--main);
-            color: #fff;
+            background: var(--card-2);
+            color: var(--muted);
+            font-weight: 800;
             padding: 9px 10px;
+            border-bottom: 1.5px solid var(--border);
             white-space: nowrap;
         }
 
@@ -235,7 +239,7 @@
             white-space: nowrap;
         }
 
-        .alpha-bar {
+        .alpha-row {
             display: flex;
             flex-wrap: wrap;
             gap: 4px;
@@ -244,7 +248,7 @@
 
         .alpha-btn {
             padding: 4px 8px;
-            border-radius: 6px;
+            border-radius: 7px;
             border: 1px solid var(--border);
             background: var(--card-2);
             color: var(--ink);
@@ -254,21 +258,21 @@
         }
 
         .alpha-btn.active {
-            background: var(--main);
+            background: var(--accent);
             color: #fff;
-            border-color: var(--main);
+            border-color: var(--accent);
         }
 
-        .debtor-card {
+        .debt-card {
             background: var(--card-2);
             border: 1px solid var(--border);
             border-right: 4px solid var(--warn);
-            border-radius: 9px;
+            border-radius: 10px;
             padding: 11px;
             margin-bottom: 10px;
         }
 
-        .debtor-head {
+        .debt-top {
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -277,20 +281,20 @@
             margin-bottom: 6px;
         }
 
-        .badge {
+        .pill {
             padding: 2px 8px;
             border-radius: 99px;
             font-size: 0.75rem;
             font-weight: 700;
         }
 
-        .b-red { background: #fee2e2; color: #991b1b; }
-        .b-green { background: #dcfce7; color: #166534; }
+        .pill-red { background: #fee2e2; color: #991b1b; }
+        .pill-green { background: #dcfce7; color: #166534; }
 
-        .img-preview {
+        .ref-img {
             margin-top: 10px;
             max-width: 340px;
-            border-radius: 8px;
+            border-radius: 9px;
             border: 1px solid var(--border);
             display: none;
         }
@@ -320,32 +324,1112 @@
 
         @media print {
             header, .no-print, .toast { display: none !important; }
-            .page { display: block !important; }
+            .section { display: block !important; }
         }
     </style>
 </head>
 <body>
 
 <header class="no-print">
-    <div class="head-top">
-        <h1>💊 صيدليتي — حاسبة ومبيعات ومشتريات وديون وأرشيف قوائم</h1>
+    <div class="head-row">
+        <div class="head-title">
+            <h1>صيدليتي — حاسبة الصيدلية والمبيعات والمشتريات والديون</h1>
+            <p>إدارة الأسعار المحددة، المبيعات بالتاريخ والوقت، المشتريات والبونص، والديون (أ - ي)</p>
+        </div>
         <div style="display:flex; gap:6px;">
-            <button class="btn btn-light" onclick="window.print()">🖨️ طباعة</button>
-            <button class="btn btn-light" onclick="toggleTheme()">🌓 ليلي / نهاري</button>
+            <button class="btn btn-top" onclick="window.print()">طباعة</button>
+            <button class="btn btn-top" onclick="toggleTheme()">ليلي / نهاري</button>
         </div>
     </div>
 
-    <nav class="nav-bar">
-        <button class="nav-btn active" onclick="openPage('p-home', this)">1️⃣ الرئيسية (الحاسبة والبيع)</button>
-        <button class="nav-btn" onclick="openPage('p-sales', this)">2️⃣ قائمة المبيعات</button>
-        <button class="nav-btn" onclick="openPage('p-purchases', this)">3️⃣ قائمة المشتريات</button>
-        <button class="nav-btn" onclick="openPage('p-debts', this)">4️⃣ قائمة الديون (أ - ي)</button>
-        <button class="nav-btn" onclick="openPage('p-lists', this)">5️⃣ القوائم وأرشيف القوائم</button>
-        <button class="nav-btn" onclick="openPage('p-style', this)">6️⃣ المظهر</button>
+    <nav class="nav-tabs">
+        <button class="tab-btn active" onclick="showSec('s-home', this)">1. الرئيسية (الحاسبة والبيع)</button>
+        <button class="tab-btn" onclick="showSec('s-sales', this)">2. قائمة المبيعات</button>
+        <button class="tab-btn" onclick="showSec('s-purchases', this)">3. قائمة المشتريات</button>
+        <button class="tab-btn" onclick="showSec('s-debts', this)">4. قائمة الديون (أ - ي)</button>
+        <button class="tab-btn" onclick="showSec('s-lists', this)">5. القوائم والأرشيف</button>
+        <button class="tab-btn" onclick="showSec('s-style', this)">6. المظهر</button>
     </nav>
 </header>
 
 <div class="container">
 
-    <!-- 1. الصفحة الرئيسية -->
-    <div id="p-home" class="page active
+    <!-- 1. الرئيسية: إدخال علاج ويظهر السعر المحدد + البيع -->
+    <section id="s-home" class="section active">
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">حاسبة الصيدلية — اكتب العلاج ليظهر سعرك المحدد</span>
+                <button class="btn btn-ghost" onclick="clearHomeInputs()">تفريغ</button>
+            </div>
+
+            <div class="grid">
+                <div class="field" style="grid-column: span 2;">
+                    <label>اسم العلاج (اختر أو اكتب الاسم)</label>
+                    <input type="text" id="homeDrug" list="drugList" placeholder="اكتب اسم العلاج..." oninput="onDrugInput(this.value)">
+                    <datalist id="drugList"></datalist>
+                </div>
+                <div class="field">
+                    <label>سعر البيع المحدد (د.ع)</label>
+                    <input type="number" id="homePrice" min="0" value="0" oninput="calcHomeLine()">
+                </div>
+                <div class="field">
+                    <label>العدد</label>
+                    <input type="number" id="homeQty" min="1" value="1" oninput="calcHomeLine()">
+                </div>
+                <div class="field">
+                    <label>إضافة للبيع</label>
+                    <button class="btn btn-ok" style="width:100%;" onclick="addBasketItem()">إضافة للسلة</button>
+                </div>
+            </div>
+
+            <div class="summary-strip">
+                <div>
+                    <span style="font-size:0.8rem; color:var(--muted);">سعر العلاج المحدد:</span>
+                    <div class="big-num" id="homePriceOut">0 د.ع</div>
+                </div>
+                <div>
+                    <span style="font-size:0.8rem; color:var(--muted);">مجموع المادة:</span>
+                    <div class="big-num" id="homeTotalOut" style="color:var(--accent);">0 د.ع</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">سلة البيع الحالية</span>
+                <button class="btn btn-bad" onclick="clearBasket()">مسح السلة</button>
+            </div>
+
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>العلاج</th>
+                            <th>السعر (د.ع)</th>
+                            <th>العدد</th>
+                            <th>المجموع (د.ع)</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="basketTbody">
+                        <tr><td colspan="6" style="text-align:center; color:var(--muted);">أضف علاجاً من الأعلى لبدء البيع</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="summary-strip" style="margin-top:12px;">
+                <div>
+                    <span style="font-size:0.82rem; color:var(--muted);">المجموع الكلي:</span>
+                    <div class="big-num" id="basketGrandOut">0 د.ع</div>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                    <select id="payKind" onchange="toggleDebtorBox()" style="max-width:125px; font-weight:700;">
+                        <option value="cash">نقد</option>
+                        <option value="debt">دين</option>
+                    </select>
+                    <input type="text" id="debtorPick" list="debtorList" placeholder="اسم المديون..." style="display:none; max-width:190px;">
+                    <datalist id="debtorList"></datalist>
+                    <button class="btn btn-accent" onclick="finishSale()">إتمام البيع</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">أسعار العلاجات المحددة في الصيدلية</span>
+                <input type="text" id="priceFilter" placeholder="بحث عن علاج..." style="max-width:220px;" oninput="renderCatalog()">
+            </div>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>العلاج</th>
+                            <th>السعر المحدد (د.ع)</th>
+                            <th>تعديل السعر</th>
+                        </tr>
+                    </thead>
+                    <tbody id="catalogTbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. قائمة المبيعات بالتاريخ والوقت -->
+    <section id="s-sales" class="section">
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">قائمة المبيعات (التاريخ والوقت والعلاج والسعر)</span>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <input type="text" id="salesFilter" placeholder="بحث باسم العلاج أو التاريخ..." style="max-width:220px;" oninput="renderSales()">
+                    <button class="btn btn-bad" onclick="clearSales()">مسح سجل المبيعات</button>
+                </div>
+            </div>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>التاريخ</th>
+                            <th>الوقت</th>
+                            <th>العلاج</th>
+                            <th>العدد</th>
+                            <th>السعر (د.ع)</th>
+                            <th>المجموع (د.ع)</th>
+                            <th>الدفع</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. قائمة المشتريات -->
+    <section id="s-purchases" class="section">
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">إضافة مادة إلى قائمة المشتريات</span>
+            </div>
+            <form class="grid" onsubmit="addPurchase(event)">
+                <div class="field">
+                    <label>اسم المذخر / القائمة</label>
+                    <input type="text" id="pListName" required placeholder="اسم المذخر">
+                </div>
+                <div class="field">
+                    <label>التاريخ</label>
+                    <input type="date" id="pDate">
+                </div>
+                <div class="field">
+                    <label>اسم العلاج</label>
+                    <input type="text" id="pDrugName" required placeholder="اسم العلاج">
+                </div>
+                <div class="field">
+                    <label>العدد</label>
+                    <input type="number" id="pQty" min="1" value="1" required>
+                </div>
+                <div class="field">
+                    <label>السعر (د.ع)</label>
+                    <input type="number" id="pPrice" min="0" value="0" required>
+                </div>
+                <div class="field">
+                    <label>نسبة البونص (1% - 100%)</label>
+                    <input type="number" id="pBonusPct" min="0" max="100" value="0">
+                </div>
+                <div class="field">
+                    <button type="submit" class="btn btn-ok" style="width:100%;">حفظ بالمشتريات</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">سجل المشتريات</span>
+                <input type="text" id="purFilter" placeholder="بحث بالمشتريات..." style="max-width:220px;" oninput="renderPurchases()">
+            </div>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>القائمة / المذخر</th>
+                            <th>التاريخ</th>
+                            <th>العلاج</th>
+                            <th>العدد</th>
+                            <th>السعر</th>
+                            <th>المجموع</th>
+                            <th>البونص</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purTbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قائمة الديون من الألف إلى الياء -->
+    <section id="s-debts" class="section">
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">إضافة مديون أو قروب على الحروف (أ - ي)</span>
+            </div>
+            <form class="grid" onsubmit="addDebtForm(event)">
+                <div class="field">
+                    <label>اسم المديون أو القروب</label>
+                    <input type="text" id="dPersonName" required placeholder="الاسم أو القروب">
+                </div>
+                <div class="field">
+                    <label>الحرف (أ - ي)</label>
+                    <select id="dLetterPick"></select>
+                </div>
+                <div class="field">
+                    <label>التفاصيل</label>
+                    <input type="text" id="dNote" placeholder="علاجات أو دين">
+                </div>
+                <div class="field">
+                    <label>المبلغ (د.ع)</label>
+                    <input type="number" id="dAmt" min="0" value="0" required>
+                </div>
+                <div class="field">
+                    <button type="submit" class="btn btn-accent" style="width:100%;">حفظ على الحرف</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">حروف الديون من الألف إلى الياء</span>
+                <input type="text" id="dSearch" placeholder="بحث عن اسم أو قروب..." style="max-width:220px;" oninput="renderDebts()">
+            </div>
+            <div class="alpha-row" id="alphaBar"></div>
+            <div id="debtsArea"></div>
+        </div>
+    </section>
+
+    <!-- 5. القوائم والأرشيف (ترتيب دقيق للسطور والأسماء العربية بدون تقطيع) -->
+    <section id="s-lists" class="section">
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">إضافة وترتيب القوائم كجدول منتظم وحفظها في الأرشيف</span>
+            </div>
+
+            <div class="grid">
+                <div class="field">
+                    <label>اسم القائمة / المذخر</label>
+                    <input type="text" id="lTitle" placeholder="مثال: قائمة مذخر الشفاء">
+                </div>
+                <div class="field">
+                    <label>تاريخ القائمة</label>
+                    <input type="date" id="lDate">
+                </div>
+                <div class="field">
+                    <label>نسبة البونص (1% - 100%)</label>
+                    <select id="lBonusPct" onchange="applyListBonus(this.value)">
+                        <option value="0">0% (بدون نسبة)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>معاينة صورة القائمة (للمرجع بجانبك)</label>
+                    <input type="file" accept="image/*" onchange="previewRefImage(event)">
+                </div>
+            </div>
+
+            <img id="refImg" class="ref-img" alt="صورة القائمة المرجعية">
+
+            <div class="field" style="margin-top:12px;">
+                <label>الصق أو اكتب سطور القائمة هنا (كل سطر مادة واحدة، مع وصل الحروف العربية تلقائياً وترتيبها بجدول منتظم)</label>
+                <textarea id="lRawText" rows="5" placeholder="مثال:&#10;باراسيتامول 500 | 10 | 2500 | 25000 | 2027-06&#10;أموكسيل 500 | 5 | 3000 | 15000 | 2027-08" oninput="parseListText(this.value)"></textarea>
+            </div>
+
+            <div class="summary-strip" style="margin-top:12px;">
+                <div>
+                    <span style="font-size:0.8rem; color:var(--muted);">عدد المواد:</span>
+                    <strong id="lCountOut">0</strong>
+                </div>
+                <div>
+                    <span style="font-size:0.8rem; color:var(--muted);">إجمالي البونص:</span>
+                    <strong id="lBonusOut" style="color:var(--ok);">0</strong>
+                </div>
+                <div>
+                    <span style="font-size:0.8rem; color:var(--muted);">المجموع الكلي:</span>
+                    <strong id="lTotalOut" style="color:var(--accent);">0 د.ع</strong>
+                </div>
+            </div>
+
+            <div style="margin-top:12px;">
+                <div class="card-head" style="margin-bottom:8px;">
+                    <span class="card-title">الجدول المنتظم للقائمة</span>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        <button class="btn btn-blue" onclick="addListRow()">إضافة سطر</button>
+                        <button class="btn btn-bad" onclick="clearListRows()">تفريغ الجدول</button>
+                        <button class="btn btn-ok" onclick="saveListArchive()">حفظ في أرشيف القوائم</button>
+                    </div>
+                </div>
+
+                <div class="table-box">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>اسم المادة</th>
+                                <th>العدد</th>
+                                <th>السعر</th>
+                                <th>المجموع</th>
+                                <th>التاريخ / الإكسباير</th>
+                                <th>نسبة البونص %</th>
+                                <th>البونص</th>
+                                <th>حذف</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lRowsTbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">أرشيف القوائم المحفوظة</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="archSelect" onchange="renderArchive()" style="max-width:210px;">
+                        <option value="ALL">كل القوائم</option>
+                    </select>
+                    <input type="text" id="archSearch" placeholder="بحث في الأرشيف..." style="max-width:210px;" oninput="renderArchive()">
+                </div>
+            </div>
+            <div class="table-box">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>القائمة</th>
+                            <th>التاريخ</th>
+                            <th>اسم المادة</th>
+                            <th>العدد</th>
+                            <th>السعر</th>
+                            <th>المجموع</th>
+                            <th>البونص</th>
+                            <th>حذف</th>
+                        </tr>
+                    </thead>
+                    <tbody id="archTbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. المظهر -->
+    <section id="s-style" class="section">
+        <div class="card">
+            <div class="card-head">
+                <span class="card-title">تخصيص الخط والحجم واللون</span>
+            </div>
+            <div class="grid">
+                <div class="field">
+                    <label>الخط</label>
+                    <select id="stFont" onchange="applyStyle()">
+                        <option value="'Cairo', sans-serif">Cairo</option>
+                        <option value="'Tajawal', sans-serif">Tajawal</option>
+                        <option value="'Almarai', sans-serif">Almarai</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>حجم الخط (<span id="stSizeLbl">14</span>px)</label>
+                    <input type="range" id="stSize" min="12" max="18" step="0.5" value="14" oninput="applyStyle()">
+                </div>
+                <div class="field">
+                    <label>اللون الأساسي</label>
+                    <select id="stColor" onchange="applyStyle()">
+                        <option value="#0d9488">أخضر زمردي</option>
+                        <option value="#0284c7">أزرق</option>
+                        <option value="#4338ca">نيلي</option>
+                        <option value="#be123c">عنابي</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer>صنع من قبل إبراهيم إسماعيل</footer>
+<div id="toast" class="toast"></div>
+
+<script>
+    const KEY = 'ibrahim_pharmacy_clean_stable_v5';
+    const LETTERS = ["الكل", "أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
+
+    let app = JSON.parse(localStorage.getItem(KEY)) || {
+        catalog: [],
+        sales: [],
+        purchases: [],
+        archive: [],
+        debts: [],
+        style: { font: "'Cairo', sans-serif", fs: "14", color: "#0d9488", theme: "light" }
+    };
+
+    let basket = [];
+    let activeLetter = 'الكل';
+    let listRows = [];
+
+    function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.style.display = 'block';
+        clearTimeout(el._t);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
+    }
+
+    function persist() {
+        localStorage.setItem(KEY, JSON.stringify(app));
+        renderAll();
+    }
+
+    function fixDigits(str) {
+        return String(str ?? '')
+            .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
+            .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+    }
+
+    function num(v) {
+        const x = parseFloat(fixDigits(v).replace(/[^\d.-]/g, ''));
+        return isNaN(x) ? 0 : x;
+    }
+
+    function pct100(v) {
+        const x = Math.round(num(v));
+        if (x < 0) return 0;
+        if (x > 100) return 100;
+        return x;
+    }
+
+    function bonusQty(qty, pct) {
+        const q = Math.max(0, num(qty));
+        const p = pct100(pct);
+        return p > 0 ? Math.round((q * p) / 100) : 0;
+    }
+
+    /* جمع الحروف العربية المنفصلة داخل الكلمة الواحدة دون تقطيع */
+    function joinArabic(text) {
+        let s = fixDigits(text).replace(/\s+/g, ' ').trim();
+        s = s.replace(/(?:^|\s)((?:[\u0621-\u064A]\s+){1,14}[\u0621-\u064A])(?=\s|$)/g, (m, seq) => {
+            return (m.startsWith(' ') ? ' ' : '') + seq.replace(/\s+/g, '');
+        });
+        return s.replace(/\s+/g, ' ').trim();
+    }
+
+    function showSec(id, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if (btn) btn.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleTheme() {
+        app.style.theme = app.style.theme === 'dark' ? 'light' : 'dark';
+        applyStyle();
+    }
+
+    function applyStyle() {
+        const font = document.getElementById('stFont').value;
+        const fs = document.getElementById('stSize').value;
+        const color = document.getElementById('stColor').value;
+
+        app.style.font = font;
+        app.style.fs = fs;
+        app.style.color = color;
+
+        document.documentElement.style.setProperty('--font', font);
+        document.documentElement.style.setProperty('--fs', fs + 'px');
+        document.documentElement.style.setProperty('--accent', color);
+        document.body.setAttribute('data-theme', app.style.theme || 'light');
+        document.getElementById('stSizeLbl').textContent = fs;
+        localStorage.setItem(KEY, JSON.stringify(app));
+    }
+
+    function initBonusDropdown() {
+        const sel = document.getElementById('lBonusPct');
+        let html = '<option value="0">0% (بدون نسبة)</option>';
+        for (let i = 1; i <= 100; i++) {
+            html += `<option value="${i}">${i}% بونص</option>`;
+        }
+        sel.innerHTML = html;
+    }
+
+    /* 1. الرئيسية والأسعار المحددة */
+    function onDrugInput(val) {
+        const found = app.catalog.find(c => c.name.toLowerCase() === val.trim().toLowerCase());
+        if (found) document.getElementById('homePrice').value = num(found.price);
+        calcHomeLine();
+    }
+
+    function calcHomeLine() {
+        const p = num(document.getElementById('homePrice').value);
+        const q = Math.max(1, num(document.getElementById('homeQty').value));
+        document.getElementById('homePriceOut').textContent = p.toLocaleString() + ' د.ع';
+        document.getElementById('homeTotalOut').textContent = (p * q).toLocaleString() + ' د.ع';
+    }
+
+    function clearHomeInputs() {
+        document.getElementById('homeDrug').value = '';
+        document.getElementById('homePrice').value = 0;
+        document.getElementById('homeQty').value = 1;
+        calcHomeLine();
+    }
+
+    function setCatalogPrice(name, price) {
+        const clean = joinArabic(name);
+        if (!clean) return;
+        const p = num(price);
+        const idx = app.catalog.findIndex(c => c.name.toLowerCase() === clean.toLowerCase());
+        if (idx >= 0) app.catalog[idx].price = p;
+        else app.catalog.unshift({ id: Date.now() + Math.random(), name: clean, price: p });
+    }
+
+    function addBasketItem() {
+        const name = joinArabic(document.getElementById('homeDrug').value);
+        const price = num(document.getElementById('homePrice').value);
+        const qty = Math.max(1, num(document.getElementById('homeQty').value));
+        if (!name) {
+            toast('اكتب اسم العلاج أولاً');
+            return;
+        }
+        setCatalogPrice(name, price);
+        basket.push({ id: Date.now() + Math.random(), name, price, qty, total: price * qty });
+        persist();
+        renderBasket();
+        clearHomeInputs();
+        toast('تمت الإضافة للسلة');
+    }
+
+    function removeBasketItem(id) {
+        basket = basket.filter(x => x.id !== id);
+        renderBasket();
+    }
+
+    function clearBasket() {
+        basket = [];
+        renderBasket();
+    }
+
+    function renderBasket() {
+        const body = document.getElementById('basketTbody');
+        if (!basket.length) {
+            body.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--muted);">أضف علاجاً من الأعلى لبدء البيع</td></tr>';
+            document.getElementById('basketGrandOut').textContent = '0 د.ع';
+            return;
+        }
+        let sum = 0;
+        body.innerHTML = basket.map((it, i) => {
+            sum += it.total;
+            return `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${it.name}</strong></td>
+                    <td>${it.price.toLocaleString()}</td>
+                    <td>${it.qty}</td>
+                    <td><strong>${it.total.toLocaleString()}</strong></td>
+                    <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="removeBasketItem(${it.id})">✕</button></td>
+                </tr>
+            `;
+        }).join('');
+        document.getElementById('basketGrandOut').textContent = sum.toLocaleString() + ' د.ع';
+    }
+
+    function toggleDebtorBox() {
+        const isDebt = document.getElementById('payKind').value === 'debt';
+        document.getElementById('debtorPick').style.display = isDebt ? 'inline-block' : 'none';
+    }
+
+    function finishSale() {
+        if (!basket.length) {
+            toast('سلة البيع فارغة');
+            return;
+        }
+        const now = new Date();
+        const dateStr = now.toISOString().slice(0, 10);
+        const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const kind = document.getElementById('payKind').value;
+        const debName = joinArabic(document.getElementById('debtorPick').value);
+
+        if (kind === 'debt' && !debName) {
+            toast('اكتب اسم المديون');
+            return;
+        }
+
+        let totalBill = 0;
+        basket.forEach(it => {
+            totalBill += it.total;
+            app.sales.unshift({
+                id: Date.now() + Math.random(),
+                date: dateStr,
+                time: timeStr,
+                name: it.name,
+                qty: it.qty,
+                price: it.price,
+                total: it.total,
+                payText: kind === 'debt' ? `دين (${debName})` : 'نقد'
+            });
+        });
+
+        if (kind === 'debt') {
+            addDebt(debName, basket.map(x => `${x.name} (${x.qty})`).join(' + '), totalBill);
+            document.getElementById('debtorPick').value = '';
+        }
+
+        basket = [];
+        persist();
+        renderBasket();
+        toast(`تم تسجيل البيع (${totalBill.toLocaleString()} د.ع)`);
+    }
+
+    function editCatalogPrice(id, val) {
+        const item = app.catalog.find(c => String(c.id) === String(id));
+        if (!item) return;
+        item.price = num(val);
+        persist();
+        toast('تم تحديث السعر');
+    }
+
+    function renderCatalog() {
+        const q = (document.getElementById('priceFilter').value || '').trim().toLowerCase();
+        const rows = app.catalog.filter(c => !q || c.name.toLowerCase().includes(q));
+        const body = document.getElementById('catalogTbody');
+        document.getElementById('drugList').innerHTML = app.catalog.map(c => `<option value="${c.name}">`).join('');
+
+        if (!rows.length) {
+            body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">لم تُحدد أسعار علاجات بعد</td></tr>';
+            return;
+        }
+        body.innerHTML = rows.map((c, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td><strong>${c.name}</strong></td>
+                <td><strong style="color:var(--ok);">${num(c.price).toLocaleString()} د.ع</strong></td>
+                <td><input type="number" value="${num(c.price)}" min="0" style="max-width:120px;" onchange="editCatalogPrice('${c.id}', this.value)"></td>
+            </tr>
+        `).join('');
+    }
+
+    /* 2. المبيعات */
+    function renderSales() {
+        const q = (document.getElementById('salesFilter').value || '').trim().toLowerCase();
+        const rows = app.sales.filter(s => !q || s.name.toLowerCase().includes(q) || s.date.includes(q));
+        const body = document.getElementById('salesTbody');
+        if (!rows.length) {
+            body.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة</td></tr>';
+            return;
+        }
+        body.innerHTML = rows.map((s, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td>${s.date}</td>
+                <td>${s.time}</td>
+                <td><strong>${s.name}</strong></td>
+                <td>${s.qty}</td>
+                <td>${num(s.price).toLocaleString()}</td>
+                <td><strong>${num(s.total).toLocaleString()}</strong></td>
+                <td>${s.payText}</td>
+            </tr>
+        `).join('');
+    }
+
+    function clearSales() {
+        if (!app.sales.length) return;
+        if (!confirm('مسح سجل المبيعات بالكامل؟')) return;
+        app.sales = [];
+        persist();
+    }
+
+    /* 3. المشتريات */
+    function addPurchase(e) {
+        e.preventDefault();
+        const listName = joinArabic(document.getElementById('pListName').value);
+        const date = document.getElementById('pDate').value || new Date().toISOString().slice(0, 10);
+        const name = joinArabic(document.getElementById('pDrugName').value);
+        const qty = Math.max(1, num(document.getElementById('pQty').value));
+        const price = num(document.getElementById('pPrice').value);
+        const pct = pct100(document.getElementById('pBonusPct').value);
+        const b = bonusQty(qty, pct);
+
+        const item = {
+            id: Date.now() + Math.random(),
+            list: listName,
+            date,
+            name,
+            qty,
+            price,
+            total: qty * price,
+            bonus: b > 0 ? `${b} (${pct}%)` : '0'
+        };
+
+        app.purchases.unshift(item);
+        app.archive.unshift(item);
+        if (price > 0) setCatalogPrice(name, price);
+        persist();
+        e.target.reset();
+        toast('تمت الإضافة للمشتريات والأرشيف');
+    }
+
+    function deletePurchase(id) {
+        app.purchases = app.purchases.filter(p => String(p.id) !== String(id));
+        persist();
+    }
+
+    function renderPurchases() {
+        const q = (document.getElementById('purFilter').value || '').trim().toLowerCase();
+        const rows = app.purchases.filter(p => !q || p.name.toLowerCase().includes(q) || p.list.toLowerCase().includes(q));
+        const body = document.getElementById('purTbody');
+        if (!rows.length) {
+            body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">لا توجد مشتريات مسجلة</td></tr>';
+            return;
+        }
+        body.innerHTML = rows.map((p, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td><strong>${p.list}</strong></td>
+                <td>${p.date || '—'}</td>
+                <td>${p.name}</td>
+                <td>${p.qty}</td>
+                <td>${num(p.price).toLocaleString()}</td>
+                <td><strong>${num(p.total).toLocaleString()}</strong></td>
+                <td>${p.bonus || '0'}</td>
+                <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="deletePurchase('${p.id}')">✕</button></td>
+            </tr>
+        `).join('');
+    }
+
+    /* 4. الديون من الألف إلى الياء */
+    function guessLetter(name) {
+        const ch = (name || '').trim().charAt(0);
+        if (['أ', 'إ', 'آ', 'ا'].includes(ch)) return 'أ';
+        if (ch === 'ه') return 'هـ';
+        return LETTERS.includes(ch) ? ch : 'أ';
+    }
+
+    function initLetters() {
+        document.getElementById('dLetterPick').innerHTML = LETTERS.filter(l => l !== 'الكل')
+            .map(l => `<option value="${l}">حرف (${l})</option>`).join('');
+        document.getElementById('alphaBar').innerHTML = LETTERS.map(l => `
+            <button class="alpha-btn ${activeLetter === l ? 'active' : ''}" onclick="pickLetter('${l}')">${l}</button>
+        `).join('');
+    }
+
+    function pickLetter(l) {
+        activeLetter = l;
+        initLetters();
+        renderDebts();
+    }
+
+    function addDebt(name, note, amount, forcedLetter = null) {
+        const clean = joinArabic(name);
+        if (!clean) return;
+        const letter = forcedLetter || guessLetter(clean);
+        let person = app.debts.find(d => d.name.toLowerCase() === clean.toLowerCase());
+        if (!person) {
+            person = { id: Date.now() + Math.random(), name: clean, letter, logs: [] };
+            app.debts.push(person);
+        }
+        person.logs.unshift({
+            id: Date.now() + Math.random(),
+            date: new Date().toISOString().slice(0, 10),
+            note: joinArabic(note) || 'دين',
+            amount: num(amount)
+        });
+        app.debts.sort((a, b) => a.name.localeCompare(b.name, 'ar'));
+    }
+
+    function addDebtForm(e) {
+        e.preventDefault();
+        addDebt(
+            document.getElementById('dPersonName').value,
+            document.getElementById('dNote').value,
+            document.getElementById('dAmt').value,
+            document.getElementById('dLetterPick').value
+        );
+        persist();
+        e.target.reset();
+        toast('تمت الإضافة على الحرف');
+    }
+
+    function payDebt(id) {
+        const person = app.debts.find(d => String(d.id) === String(id));
+        if (!person) return;
+        const bal = person.logs.reduce((s, x) => s + num(x.amount), 0);
+        const val = prompt(`الرصيد الحالي على (${person.name}): ${bal.toLocaleString()} د.ع\nأدخل مبلغ التسديد:`, bal);
+        if (val === null) return;
+        const paid = num(val);
+        if (paid <= 0) return;
+        person.logs.unshift({
+            id: Date.now() + Math.random(),
+            date: new Date().toISOString().slice(0, 10),
+            note: 'تسديد دفعة',
+            amount: -paid
+        });
+        persist();
+    }
+
+    function renderDebts() {
+        const q = (document.getElementById('dSearch').value || '').trim().toLowerCase();
+        const area = document.getElementById('debtsArea');
+        document.getElementById('debtorList').innerHTML = app.debts.map(d => `<option value="${d.name}">`).join('');
+
+        const list = app.debts.filter(d => {
+            const mLet = activeLetter === 'الكل' || d.letter === activeLetter || guessLetter(d.name) === activeLetter;
+            const mQ = !q || d.name.toLowerCase().includes(q);
+            return mLet && mQ;
+        });
+
+        if (!list.length) {
+            area.innerHTML = '<p style="text-align:center; color:var(--muted); padding:12px;">لا توجد أسماء مديونين أو قروبات ضمن هذا الحرف</p>';
+            return;
+        }
+
+        area.innerHTML = list.map(d => {
+            const bal = d.logs.reduce((s, x) => s + num(x.amount), 0);
+            return `
+                <div class="debt-card">
+                    <div class="debt-top">
+                        <div>
+                            <strong>${d.name}</strong>
+                            <span class="pill pill-green" style="margin-right:6px;">حرف: ${d.letter || guessLetter(d.name)}</span>
+                        </div>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            <span class="pill ${bal > 0 ? 'pill-red' : 'pill-green'}">المطلوب: ${bal.toLocaleString()} د.ع</span>
+                            <button class="btn btn-ok" style="padding:3px 8px;" onclick="payDebt('${d.id}')">تسديد</button>
+                        </div>
+                    </div>
+                    ${d.logs.map(l => `
+                        <div style="font-size:0.8rem; display:flex; justify-content:space-between; padding:4px 0; border-top:1px solid var(--border);">
+                            <span>${l.date} — ${l.note}</span>
+                            <strong style="color:${num(l.amount) < 0 ? 'var(--ok)' : 'var(--bad)'};">${Math.abs(num(l.amount)).toLocaleString()} د.ع</strong>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }).join('');
+    }
+
+    /* 5. القوائم والأرشيف */
+    function previewRefImage(ev) {
+        const f = ev.target.files[0];
+        if (!f) return;
+        const img = document.getElementById('refImg');
+        img.src = URL.createObjectURL(f);
+        img.style.display = 'block';
+    }
+
+    function parseSingleRow(raw, pct) {
+        const clean = joinArabic(raw);
+        if (!clean || clean.length < 2) return null;
+
+        let exp = '';
+        let work = clean;
+        const dMatch = work.match(/\b(20\d{2}[-/.]\d{1,2}(?:[-/.]\d{1,2})?|\d{1,2}[-/.]20\d{2})\b/);
+        if (dMatch) {
+            exp = dMatch[0];
+            work = work.replace(dMatch[0], ' ');
+        }
+
+        if (work.includes('|')) {
+            const cols = work.split('|').map(c => joinArabic(c)).filter(Boolean);
+            const name = cols.find(c => !/^\d[\d,]*$/.test(c)) || cols[0] || '';
+            const nums = cols.filter(c => /^\d[\d,]*$/.test(c)).map(c => parseInt(c.replace(/,/g, ''), 10));
+            const qty = nums.length >= 1 ? Math.max(1, nums[0]) : 1;
+            const price = nums.length >= 2 ? nums[1] : 0;
+            const total = nums.length >= 3 ? nums[2] : (qty * price);
+            if (!name) return null;
+            return { id: Date.now() + Math.random(), name, qty, price, total, date: exp, pct };
+        }
+
+        work = work.replace(/^\d{1,3}\s+/, ' ');
+        const nTokens = work.match(/\b\d{1,3}(?:,\d{3})+|\b\d+\b/g) || [];
+        const nums = nTokens.map(t => parseInt(t.replace(/,/g, ''), 10)).filter(v => !isNaN(v));
+
+        let qty = 1, price = 0, total = 0;
+        if (nums.length >= 3) {
+            qty = Math.max(1, nums[0]);
+            price = nums[1];
+            total = nums[2];
+        } else if (nums.length === 2) {
+            const desc = [...nums].sort((a, b) => b - a);
+            total = desc[0];
+            price = desc[1] >= 250 ? desc[1] : desc[0];
+            qty = price > 0 ? Math.max(1, Math.round(total / price)) : 1;
+        } else if (nums.length === 1) {
+            if (nums[0] >= 250) { price = nums[0]; total = nums[0]; }
+            else { qty = Math.max(1, nums[0]); }
+        }
+
+        const name = joinArabic(
+            work.replace(/\b\d{1,3}(?:,\d{3})+\b/g, ' ')
+                .replace(/(?<![A-Za-z\u0600-\u06FF])\b\d+\b(?![A-Za-z\u0600-\u06FF%])/g, ' ')
+        );
+
+        if (name.length < 2) return null;
+        return { id: Date.now() + Math.random(), name, qty, price, total, date: exp, pct };
+    }
+
+    function parseListText(text) {
+        const raw = (text || '').trim();
+        if (!raw) return;
+        const pct = pct100(document.getElementById('lBonusPct').value);
+        const out = [];
+        raw.split(/\n+/).forEach(line => {
+            const r = parseSingleRow(line, pct);
+            if (r) out.push(r);
+        });
+        if (out.length) {
+            listRows = out;
+            renderListRows();
+        }
+    }
+
+    function applyListBonus(val) {
+        const p = pct100(val);
+        listRows.forEach(r => { r.pct = p; });
+        renderListRows();
+    }
+
+    function addListRow() {
+        const pct = pct100(document.getElementById('lBonusPct').value);
+        listRows.push({ id: Date.now() + Math.random(), name: '', qty: 1, price: 0, total: 0, date: '', pct });
+        renderListRows();
+    }
+
+    function editListRow(idx, field, val) {
+        if (!listRows[idx]) return;
+        if (field === 'name') listRows[idx].name = joinArabic(val);
+        else if (field === 'qty' || field === 'price') {
+            listRows[idx][field] = num(val);
+            listRows[idx].total = listRows[idx].qty * listRows[idx].price;
+        } else if (field === 'total') listRows[idx].total = num(val);
+        else if (field === 'pct') listRows[idx].pct = pct100(val);
+        else listRows[idx][field] = val;
+        renderListRows();
+    }
+
+    function removeListRow(idx) {
+        listRows.splice(idx, 1);
+        renderListRows();
+    }
+
+    function clearListRows() {
+        listRows = [];
+        renderListRows();
+    }
+
+    function renderListRows() {
+        const body = document.getElementById('lRowsTbody');
+        let sBon = 0, sTot = 0;
+
+        if (!listRows.length) {
+            body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">أضف سطوراً أو الصق القائمة أعلاه</td></tr>';
+            document.getElementById('lCountOut').textContent = '0';
+            document.getElementById('lBonusOut').textContent = '0';
+            document.getElementById('lTotalOut').textContent = '0 د.ع';
+            return;
+        }
+
+        body.innerHTML = listRows.map((r, i) => {
+            const b = bonusQty(r.qty, r.pct);
+            const tot = num(r.total) || (num(r.qty) * num(r.price));
+            sBon += b;
+            sTot += tot;
+            return `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><input value="${r.name}" onchange="editListRow(${i}, 'name', this.value)" style="min-width:185px; font-weight:700;"></td>
+                    <td><input type="number" value="${r.qty}" min="0" onchange="editListRow(${i}, 'qty', this.value)" style="max-width:75px;"></td>
+                    <td><input type="number" value="${r.price}" min="0" onchange="editListRow(${i}, 'price', this.value)" style="max-width:100px;"></td>
+                    <td><input type="number" value="${tot}" min="0" onchange="editListRow(${i}, 'total', this.value)" style="max-width:110px; font-weight:700;"></td>
+                    <td><input value="${r.date}" onchange="editListRow(${i}, 'date', this.value)" style="max-width:105px;"></td>
+                    <td><input type="number" value="${r.pct}" min="0" max="100" onchange="editListRow(${i}, 'pct', this.value)" style="max-width:75px;"></td>
+                    <td><strong style="color:var(--ok);">${b}</strong></td>
+                    <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="removeListRow(${i})">✕</button></td>
+                </tr>
+            `;
+        }).join('');
+
+        document.getElementById('lCountOut').textContent = String(listRows.length);
+        document.getElementById('lBonusOut').textContent = String(sBon);
+        document.getElementById('lTotalOut').textContent = sTot.toLocaleString() + ' د.ع';
+    }
+
+    function saveListArchive() {
+        const valid = listRows.filter(r => r.name.trim().length > 0);
+        if (!valid.length) {
+            toast('أضف مادة واحدة على الأقل');
+            return;
+        }
+        const title = joinArabic(document.getElementById('lTitle').value) || 'قائمة صيدلية';
+        const date = document.getElementById('lDate').value || new Date().toISOString().slice(0, 10);
+
+        valid.forEach(r => {
+            const name = joinArabic(r.name);
+            const qty = Math.max(1, num(r.qty));
+            const price = num(r.price);
+            const total = num(r.total) || (qty * price);
+            const b = bonusQty(qty, r.pct);
+
+            const rec = {
+                id: Date.now() + Math.random(),
+                list: title,
+                date: r.date || date,
+                name,
+                qty,
+                price,
+                total,
+                bonus: b > 0 ? `${b} (${r.pct}%)` : '0'
+            };
+
+            app.archive.unshift(rec);
+            app.purchases.unshift(rec);
+            if (price > 0) setCatalogPrice(name, price);
+        });
+
+        persist();
+        toast(`تم حفظ (${title}) في الأرشيف والمشتريات`);
+    }
+
+    function renderArchive() {
+        const sel = document.getElementById('archSelect');
+        const prev = sel.value;
+        const names = [...new Set(app.archive.map(x => x.list))];
+        sel.innerHTML = '<option value="ALL">كل القوائم</option>' + names.map(nm => `<option value="${nm}">${nm}</option>`).join('');
+        sel.value = names.includes(prev) ? prev : 'ALL';
+
+        const q = (document.getElementById('archSearch').value || '').trim().toLowerCase();
+        const f = sel.value;
+        const rows = app.archive.filter(x => (f === 'ALL' || x.list === f) && (!q || x.name.toLowerCase().includes(q) || x.list.toLowerCase().includes(q)));
+
+        const body = document.getElementById('archTbody');
+        if (!rows.length) {
+            body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">أرشيف القوائم فارغ</td></tr>';
+            return;
+        }
+
+        body.innerHTML = rows.map((x, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td><strong>${x.list}</strong></td>
+                <td>${x.date || '—'}</td>
+                <td><strong>${x.name}</strong></td>
+                <td>${x.qty}</td>
+                <td>${num(x.price).toLocaleString()}</td>
+                <td><strong>${num(x.total).toLocaleString()}</strong></td>
+                <td>${x.bonus}</td>
+                <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="deleteArchItem('${x.id}')">✕</button></td>
+            </tr>
+        `).join('');
+    }
+
+    function deleteArchItem(id) {
+        app.archive = app.archive.filter(x => String(x.id) !== String(id));
+        persist();
+    }
+
+    function renderAll() {
+        renderCatalog();
+        renderSales();
+        renderPurchases();
+        renderDebts();
+        renderListRows();
+        renderArchive();
+    }
+
+    initBonusDropdown();
+    initLetters();
+    document.getElementById('stFont').value = app.style?.font || "'Cairo', sans-serif";
+    document.getElementById('stSize').value = app.style?.fs || "14";
+    document.getElementById('stColor').value = app.style?.color || "#0d9488";
+    applyStyle();
+    calcHomeLine();
+    renderBasket();
+    renderAll();
+</script>
+</body>
+</html>
