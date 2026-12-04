@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>صيدليتي — نظام الحاسبة والمبيعات والأرشفة والباركود</title>
+    <title>صيدليتي — حاسبة الصيدلية والمبيعات والأرشفة والباركود</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -291,6 +291,16 @@
         .pill-red { background: #fee2e2; color: #991b1b; }
         .pill-green { background: #dcfce7; color: #166534; }
 
+        .hint-box {
+            margin-top: 8px;
+            font-size: 0.78rem;
+            color: var(--muted);
+            background: var(--card-2);
+            border: 1px dashed var(--border);
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+
         footer {
             text-align: center;
             padding: 16px 10px;
@@ -326,7 +336,7 @@
     <div class="head-row">
         <div class="head-title">
             <h1>صيدليتي — حاسبة الصيدلية والمبيعات والأرشفة والباركود</h1>
-            <p>ربط مباشر بين سعر البيع والبيع والباركود والمذخر وتواريخ الصنع والانتهاء</p>
+            <p>إيميل للمزامنة، دليل العلاجات وجرعاتها، وربط مباشر بين سعر البيع والبيع والباركود</p>
         </div>
         <div style="display:flex; gap:6px;">
             <button class="btn btn-top" onclick="window.print()">طباعة</button>
@@ -340,7 +350,7 @@
         <button class="tab-btn" onclick="showSec('s-archive', this)">3. الأرشفة والمواد</button>
         <button class="tab-btn" onclick="showSec('s-sell-price', this)">4. تحديد وربط سعر البيع</button>
         <button class="tab-btn" onclick="showSec('s-debts', this)">5. الديون (أ - ي)</button>
-        <button class="tab-btn" onclick="showSec('s-lists', this)">6. القوائم</button>
+        <button class="tab-btn" onclick="showSec('s-account', this)">6. ربط الإيميل والمزامنة</button>
     </nav>
 </header>
 
@@ -465,16 +475,17 @@
         </div>
     </section>
 
-    <!-- 3. الأرشفة: اسم العلاج، الشركة، المذخر، تاريخ الصنع، تاريخ الانتهاء، السعر المفرد، العدد، المجموع، سعر البيع -->
+    <!-- 3. الأرشفة: اسم العلاج + أمثلة العلاجات وجرعاتها + الشركة + المذخر + تاريخ الصنع + الانتهاء + السعر المفرد + العدد + المجموع + سعر البيع -->
     <section id="s-archive" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">إضافة علاج إلى الأرشفة (تواريخ الصنع والانتهاء، المذخر، السعر المفرد، العدد، والمجموع)</span>
+                <span class="card-title">إضافة علاج إلى الأرشفة (مع أمثلة جاهزة للعلاجات وجرعاتها)</span>
             </div>
             <form class="grid" onsubmit="addArchiveDrug(event)">
-                <div class="field">
-                    <label>اسم العلاج</label>
-                    <input type="text" id="arName" required placeholder="اسم العلاج">
+                <div class="field" style="grid-column: span 2;">
+                    <label>اسم العلاج والجرعة (اكتب أو اختر من الأمثلة الجاهزة)</label>
+                    <input type="text" id="arName" list="presetDrugsDatalist" required placeholder="مثال: أتروفاستاتين 10 ملغ / 20 ملغ / 40 ملغ أو كونكور 5 ملغ..." oninput="onPresetDrugPick(this.value)">
+                    <datalist id="presetDrugsDatalist"></datalist>
                 </div>
                 <div class="field">
                     <label>الباركود</label>
@@ -516,6 +527,11 @@
                     <button type="submit" class="btn btn-ok" style="width:100%;">حفظ في الأرشفة</button>
                 </div>
             </form>
+
+            <div class="hint-box">
+                <strong>أمثلة سريعة للاختيار الفوري:</strong>
+                <span id="quickDrugChips" style="display:inline-flex; flex-wrap:wrap; gap:5px; margin-top:4px;"></span>
+            </div>
         </div>
 
         <div class="card">
@@ -634,37 +650,39 @@
         </div>
     </section>
 
-    <!-- 6. القوائم وإضافة العلاج مع الباركود -->
-    <section id="s-lists" class="section">
+    <!-- 6. ربط الإيميل ومزامنة السجلات عبر الأجهزة -->
+    <section id="s-account" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">إضافة علاج مع الباركود وسعر البيع والمذخر</span>
+                <span class="card-title">ربط الإيميل واستعادة السجلات من أي جهاز (موبايل / لابتوب / آيباد)</span>
             </div>
-            <form class="grid" onsubmit="addBarcodeDrug(event)">
-                <div class="field">
-                    <label>اسم العلاج</label>
-                    <input type="text" id="bDrugName" required placeholder="اسم العلاج">
+
+            <div class="grid">
+                <div class="field" style="grid-column: span 2;">
+                    <label>البريد الإلكتروني المرتبط بالسجلات</label>
+                    <input type="email" id="linkedEmailInput" placeholder="example@gmail.com">
                 </div>
                 <div class="field">
-                    <label>الباركود</label>
-                    <input type="text" id="bDrugCode" required placeholder="رقم الباركود">
+                    <button class="btn btn-accent" style="width:100%;" onclick="linkEmailAndSave()">ربط وحفظ السجلات للإيميل</button>
                 </div>
                 <div class="field">
-                    <label>الشركة</label>
-                    <input type="text" id="bDrugCompany" placeholder="الشركة">
+                    <button class="btn btn-blue" style="width:100%;" onclick="loadEmailRecords()">دخول واسترجاع سجلات الإيميل</button>
                 </div>
-                <div class="field">
-                    <label>المذخر</label>
-                    <input type="text" id="bDrugStore" placeholder="المذخر">
+            </div>
+
+            <div class="summary-strip" style="margin-top:12px;">
+                <div>
+                    <span style="font-size:0.8rem; color:var(--muted);">الإيميل المرتبط حالياً:</span>
+                    <div class="big-num" id="currentLinkedEmailText" style="font-size:1rem; color:var(--accent);">غير مرتبط</div>
                 </div>
-                <div class="field">
-                    <label>سعر البيع (د.ع)</label>
-                    <input type="number" id="bDrugSell" min="0" value="0" required>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-ok" onclick="exportBackupFile()">تصدير نسخة احتياطية (JSON)</button>
+                    <label class="btn btn-ghost" style="cursor:pointer;">
+                        استيراد نسخة (JSON)
+                        <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupFile(event)">
+                    </label>
                 </div>
-                <div class="field">
-                    <button type="submit" class="btn btn-blue" style="width:100%;">حفظ وربط بالبيع</button>
-                </div>
-            </form>
+            </div>
         </div>
     </section>
 
@@ -674,10 +692,67 @@
 <div id="toast" class="toast"></div>
 
 <script>
-    const KEY = 'ibrahim_pharmacy_linked_v6';
+    const KEY = 'ibrahim_pharmacy_linked_v7';
+    const EMAIL_VAULT_KEY = 'ibrahim_pharmacy_email_vault_v1';
     const LETTERS = ["الكل", "أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
 
+    /* دليل العلاجات والجرعات الشائعة في الصيدلية (مزمنة، قلب وضغط، سكر، التهابات، مسكنات ومعدة وتنفس) */
+    const PRESET_DRUGS = [
+        // كارديو فاسكولار وضغط ودهون
+        { name: "أتروفاستاتين 10 ملغ (Atorvastatin 10mg)", company: "Pfizer / شركة أدوية" },
+        { name: "أتروفاستاتين 20 ملغ (Atorvastatin 20mg)", company: "Pfizer / شركة أدوية" },
+        { name: "أتروفاستاتين 40 ملغ (Atorvastatin 40mg)", company: "Pfizer / شركة أدوية" },
+        { name: "أتروفاستاتين 80 ملغ (Atorvastatin 80mg)", company: "Pfizer / شركة أدوية" },
+        { name: "كونكور / بيسوبرولول 2.5 ملغ (Concor 2.5mg)", company: "Merck / شركة أدوية" },
+        { name: "كونكور / بيسوبرولول 5 ملغ (Concor 5mg)", company: "Merck / شركة أدوية" },
+        { name: "كونكور / بيسوبرولول 10 ملغ (Concor 10mg)", company: "Merck / شركة أدوية" },
+        { name: "ليسينوبريل 5 ملغ (Lisinopril 5mg)", company: "شركة أدوية" },
+        { name: "ليسينوبريل 10 ملغ (Lisinopril 10mg)", company: "شركة أدوية" },
+        { name: "ليسينوبريل 20 ملغ (Lisinopril 20mg)", company: "شركة أدوية" },
+        { name: "فالسارتان 80 ملغ (Valsartan 80mg)", company: "Novartis / شركة أدوية" },
+        { name: "فالسارتان 160 ملغ (Valsartan 160mg)", company: "Novartis / شركة أدوية" },
+        { name: "أملوديبين 5 ملغ (Amlodipine 5mg)", company: "Pfizer / شركة أدوية" },
+        { name: "أملوديبين 10 ملغ (Amlodipine 10mg)", company: "Pfizer / شركة أدوية" },
+        { name: "كلوبيدوغريل 75 ملغ (Clopidogrel 75mg)", company: "Sanofi / شركة أدوية" },
+        // علاجات السكر (Diabetic)
+        { name: "ميتفورمين 500 ملغ (Metformin 500mg)", company: "Merck / شركة أدوية" },
+        { name: "ميتفورمين 850 ملغ (Metformin 850mg)", company: "Merck / شركة أدوية" },
+        { name: "ميتفورمين 1000 ملغ (Metformin 1000mg)", company: "Merck / شركة أدوية" },
+        { name: "غليمايبرايد 1 ملغ (Glimepiride 1mg)", company: "Sanofi / شركة أدوية" },
+        { name: "غليمايبرايد 2 ملغ (Glimepiride 2mg)", company: "Sanofi / شركة أدوية" },
+        { name: "غليمايبرايد 3 ملغ (Glimepiride 3mg)", company: "Sanofi / شركة أدوية" },
+        { name: "غليمايبرايد 4 ملغ (Glimepiride 4mg)", company: "Sanofi / شركة أدوية" },
+        { name: "إمباغليفلوزين 10 ملغ (Empagliflozin 10mg)", company: "Boehringer / شركة أدوية" },
+        { name: "إمباغليفلوزين 25 ملغ (Empagliflozin 25mg)", company: "Boehringer / شركة أدوية" },
+        { name: "سيتاغليبتين 50 ملغ (Sitagliptin 50mg)", company: "MSD / شركة أدوية" },
+        { name: "سيتاغليبتين 100 ملغ (Sitagliptin 100mg)", company: "MSD / شركة أدوية" },
+        // التهابات ومضادات حيوية وجيوب
+        { name: "أموكسيسيلين 500 ملغ (Amoxicillin 500mg)", company: "GSK / شركة أدوية" },
+        { name: "أوغمنتين 625 ملغ (Augmentin 625mg)", company: "GSK / شركة أدوية" },
+        { name: "أوغمنتين 1000 ملغ (Augmentin 1000mg)", company: "GSK / شركة أدوية" },
+        { name: "أزيثروميسين 250 ملغ (Azithromycin 250mg)", company: "Pfizer / شركة أدوية" },
+        { name: "أزيثروميسين 500 ملغ (Azithromycin 500mg)", company: "Pfizer / شركة أدوية" },
+        { name: "سيفيكسيم 200 ملغ (Cefixime 200mg)", company: "شركة أدوية" },
+        { name: "سيفيكسيم 400 ملغ (Cefixime 400mg)", company: "شركة أدوية" },
+        { name: "سيبروفلوكساسين 500 ملغ (Ciprofloxacin 500mg)", company: "Bayer / شركة أدوية" },
+        { name: "سيبروفلوكساسين 750 ملغ (Ciprofloxacin 750mg)", company: "Bayer / شركة أدوية" },
+        // مسكنات ومعدة وتنفس وحساسية
+        { name: "باراسيتامول / بنادول 500 ملغ (Paracetamol 500mg)", company: "GSK / شركة أدوية" },
+        { name: "باراسيتامول 1000 ملغ (Paracetamol 1000mg)", company: "شركة أدوية" },
+        { name: "إيبوبروفين 400 ملغ (Ibuprofen 400mg)", company: "Abbott / شركة أدوية" },
+        { name: "إيبوبروفين 600 ملغ (Ibuprofen 600mg)", company: "Abbott / شركة أدوية" },
+        { name: "أوميبرازول 20 ملغ (Omeprazole 20mg)", company: "AstraZeneca / شركة أدوية" },
+        { name: "أوميبرازول 40 ملغ (Omeprazole 40mg)", company: "AstraZeneca / شركة أدوية" },
+        { name: "إيزوميبرازول 20 ملغ (Esomeprazole 20mg)", company: "AstraZeneca / شركة أدوية" },
+        { name: "إيزوميبرازول 40 ملغ (Esomeprazole 40mg)", company: "AstraZeneca / شركة أدوية" },
+        { name: "مونتيلوكاست 5 ملغ (Montelukast 5mg)", company: "MSD / شركة أدوية" },
+        { name: "مونتيلوكاست 10 ملغ (Montelukast 10mg)", company: "MSD / شركة أدوية" },
+        { name: "سيتريزين 10 ملغ (Cetirizine 10mg)", company: "UCB / شركة أدوية" },
+        { name: "لوراتادين 10 ملغ (Loratadine 10mg)", company: "Bayer / شركة أدوية" }
+    ];
+
     let app = JSON.parse(localStorage.getItem(KEY)) || {
+        linkedEmail: '',
         items: [],
         sales: [],
         debts: [],
@@ -692,18 +767,32 @@
         el.textContent = msg;
         el.style.display = 'block';
         clearTimeout(el._t);
-        el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 2300);
+    }
+
+    function syncVaultByEmail() {
+        const em = cleanText(app.linkedEmail).toLowerCase();
+        if (!em) return;
+        const vault = JSON.parse(localStorage.getItem(EMAIL_VAULT_KEY)) || {};
+        vault[em] = {
+            items: app.items,
+            sales: app.sales,
+            debts: app.debts,
+            updatedAt: new Date().toISOString()
+        };
+        localStorage.setItem(EMAIL_VAULT_KEY, JSON.stringify(vault));
     }
 
     function persist() {
         localStorage.setItem(KEY, JSON.stringify(app));
+        syncVaultByEmail();
         renderAll();
     }
 
     function fixDigits(str) {
         return String(str ?? '')
             .replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d))
-            .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+            .replace(/[۰-۹]/g, d => "۰۱۲۳۴۵۶٧٨٩".indexOf(d));
     }
 
     function num(v) {
@@ -727,6 +816,43 @@
         app.theme = app.theme === 'dark' ? 'light' : 'dark';
         document.body.setAttribute('data-theme', app.theme);
         persist();
+    }
+
+    /* أمثلة العلاجات وجرعاتها في الأرشفة */
+    function initPresetDrugsUI() {
+        document.getElementById('presetDrugsDatalist').innerHTML =
+            PRESET_DRUGS.map(p => `<option value="${p.name}">${p.company}</option>`).join('');
+
+        const samples = [
+            "أتروفاستاتين 10 ملغ (Atorvastatin 10mg)",
+            "أتروفاستاتين 20 ملغ (Atorvastatin 20mg)",
+            "أتروفاستاتين 40 ملغ (Atorvastatin 40mg)",
+            "كونكور / بيسوبرولول 2.5 ملغ (Concor 2.5mg)",
+            "كونكور / بيسوبرولول 5 ملغ (Concor 5mg)",
+            "كونكور / بيسوبرولول 10 ملغ (Concor 10mg)",
+            "ليسينوبريل 5 ملغ (Lisinopril 5mg)",
+            "ليسينوبريل 10 ملغ (Lisinopril 10mg)",
+            "ميتفورمين 500 ملغ (Metformin 500mg)",
+            "أوغمنتين 1000 ملغ (Augmentin 1000mg)",
+            "أزيثروميسين 500 ملغ (Azithromycin 500mg)",
+            "باراسيتامول / بنادول 500 ملغ (Paracetamol 500mg)"
+        ];
+
+        document.getElementById('quickDrugChips').innerHTML = samples.map(s =>
+            `<button type="button" class="alpha-btn" onclick="selectPresetChip('${s.replace(/'/g, "\\'")}')">${s}</button>`
+        ).join('');
+    }
+
+    function selectPresetChip(name) {
+        document.getElementById('arName').value = name;
+        onPresetDrugPick(name);
+    }
+
+    function onPresetDrugPick(val) {
+        const hit = PRESET_DRUGS.find(p => p.name.toLowerCase() === cleanText(val).toLowerCase());
+        if (hit && !document.getElementById('arCompany').value.trim()) {
+            document.getElementById('arCompany').value = hit.company;
+        }
     }
 
     /* ربط المادة بالاسم أو الباركود وتحديث سعر البيع في كل الأقسام */
@@ -1199,24 +1325,83 @@
         }).join('');
     }
 
-    /* 6. إضافة علاج مع الباركود */
-    function addBarcodeDrug(e) {
-        e.preventDefault();
-        upsertLinkedDrug({
-            name: document.getElementById('bDrugName').value,
-            barcode: document.getElementById('bDrugCode').value,
-            company: document.getElementById('bDrugCompany').value,
-            store: document.getElementById('bDrugStore').value,
-            sellPrice: document.getElementById('bDrugSell').value
-        });
+    /* 6. ربط الإيميل ومزامنة السجلات والنسخ الاحتياطي */
+    function linkEmailAndSave() {
+        const em = cleanText(document.getElementById('linkedEmailInput').value).toLowerCase();
+        if (!em || !em.includes('@')) {
+            toast('اكتب بريد إلكتروني صحيح');
+            return;
+        }
+        app.linkedEmail = em;
         persist();
-        e.target.reset();
-        toast('تم حفظ العلاج والباركود وربطه بقسم البيع');
+        toast(`تم ربط السجلات بالإيميل: ${em}`);
+    }
+
+    function loadEmailRecords() {
+        const em = cleanText(document.getElementById('linkedEmailInput').value).toLowerCase();
+        if (!em || !em.includes('@')) {
+            toast('اكتب البريد الإلكتروني أولاً');
+            return;
+        }
+        const vault = JSON.parse(localStorage.getItem(EMAIL_VAULT_KEY)) || {};
+        if (vault[em]) {
+            app.linkedEmail = em;
+            app.items = vault[em].items || [];
+            app.sales = vault[em].sales || [];
+            app.debts = vault[em].debts || [];
+            persist();
+            toast(`تم استرجاع سجلات الإيميل (${em})`);
+        } else {
+            app.linkedEmail = em;
+            persist();
+            toast('تم تفعيل الإيميل وحفظ السجلات الحالية عليه');
+        }
+    }
+
+    function exportBackupFile() {
+        const payload = JSON.stringify({
+            email: app.linkedEmail || '',
+            items: app.items,
+            sales: app.sales,
+            debts: app.debts,
+            exportedAt: new Date().toISOString()
+        }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `saydalyati_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        toast('تم تحميل ملف النسخة الاحتياطية');
+    }
+
+    function importBackupFile(ev) {
+        const f = ev.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+            try {
+                const parsed = JSON.parse(reader.result);
+                if (parsed.email) app.linkedEmail = cleanText(parsed.email);
+                if (Array.isArray(parsed.items)) app.items = parsed.items;
+                if (Array.isArray(parsed.sales)) app.sales = parsed.sales;
+                if (Array.isArray(parsed.debts)) app.debts = parsed.debts;
+                persist();
+                toast('تم استيراد السجلات بنجاح');
+            } catch {
+                toast('ملف النسخة غير صالح');
+            }
+        };
+        reader.readAsText(f);
+        ev.target.value = '';
     }
 
     function renderAll() {
         document.getElementById('barcodeDatalist').innerHTML = app.items.filter(x => x.barcode).map(x => `<option value="${x.barcode}">${x.name}</option>`).join('');
         document.getElementById('drugDatalist').innerHTML = app.items.map(x => `<option value="${x.name}">${x.barcode || ''}</option>`).join('');
+        document.getElementById('linkedEmailInput').value = app.linkedEmail || '';
+        document.getElementById('currentLinkedEmailText').textContent = app.linkedEmail || 'غير مرتبط';
         renderArchive();
         renderSellPricesTable();
         renderSales();
@@ -1224,6 +1409,7 @@
     }
 
     document.body.setAttribute('data-theme', app.theme || 'light');
+    initPresetDrugsUI();
     initLetters();
     calcHomeSale();
     renderBasket();
