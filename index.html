@@ -66,7 +66,7 @@
         }
 
         .head-row {
-            max-width: 1380px;
+            max-width: 1420px;
             margin: 0 auto 10px;
             display: flex;
             justify-content: space-between;
@@ -86,7 +86,7 @@
         }
 
         .nav-tabs {
-            max-width: 1380px;
+            max-width: 1420px;
             margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
@@ -111,7 +111,7 @@
         }
 
         .container {
-            max-width: 1380px;
+            max-width: 1420px;
             margin: 14px auto;
             padding: 0 10px;
         }
@@ -221,7 +221,7 @@
             width: 100%;
             border-collapse: collapse;
             text-align: right;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
         }
 
         th {
@@ -234,9 +234,16 @@
         }
 
         td {
-            padding: 8px 10px;
+            padding: 7px 9px;
             border-bottom: 1px solid var(--border);
             white-space: nowrap;
+        }
+
+        .inline-num {
+            width: 92px;
+            padding: 4px 6px;
+            font-size: 0.8rem;
+            border-radius: 7px;
         }
 
         .alpha-row {
@@ -336,7 +343,7 @@
     <div class="head-row">
         <div class="head-title">
             <h1>صيدليتي — حاسبة الصيدلية والمبيعات والأرشفة والباركود</h1>
-            <p>شركات الأدوية في العراق، موسوعة العلاجات وجرعاتها، كتابة التواريخ مباشرة، وربط الإيميل</p>
+            <p>مواد قوائم الفردوس وآريس المفرغة بالكامل، حساب الأشرطة، تعديل الأسعار مباشرة، شركات الأدوية، وربط الإيميل</p>
         </div>
         <div style="display:flex; gap:6px;">
             <button class="btn btn-top" onclick="window.print()">طباعة</button>
@@ -347,7 +354,7 @@
     <nav class="nav-tabs">
         <button class="tab-btn active" onclick="showSec('s-home', this)">1. الرئيسية والبيع والباركود</button>
         <button class="tab-btn" onclick="showSec('s-sales', this)">2. سجل المبيعات</button>
-        <button class="tab-btn" onclick="showSec('s-archive', this)">3. الأرشفة والمواد</button>
+        <button class="tab-btn" onclick="showSec('s-archive', this)">3. الأرشفة والمواد والأشرطة</button>
         <button class="tab-btn" onclick="showSec('s-sell-price', this)">4. تحديد وربط سعر البيع</button>
         <button class="tab-btn" onclick="showSec('s-debts', this)">5. الديون (أ - ي)</button>
         <button class="tab-btn" onclick="showSec('s-account', this)">6. ربط الإيميل والمزامنة</button>
@@ -475,16 +482,16 @@
         </div>
     </section>
 
-    <!-- 3. الأرشفة -->
+    <!-- 3. الأرشفة وحساب الأشرطة والتعديل المباشر -->
     <section id="s-archive" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">إضافة علاج إلى الأرشفة (كتابة التواريخ مباشرة، كل العلاجات وجرعاتها، وشركات الأدوية في العراق)</span>
+                <span class="card-title">إضافة علاج إلى الأرشفة (تواريخ مباشرة، كل العلاجات، كل الشركات، وحساب الأشرطة)</span>
             </div>
             <form class="grid" onsubmit="addArchiveDrug(event)">
                 <div class="field" style="grid-column: span 2;">
-                    <label>اسم العلاج والجرعة (اكتب أو اختر من كل العلاجات وجرعاتها)</label>
-                    <input type="text" id="arName" list="allDrugsCatalogDatalist" required placeholder="مثال: أتروفاستاتين 10 ملغ / 20 ملغ / 40 ملغ / 80 ملغ...">
+                    <label>اسم العلاج والجرعة</label>
+                    <input type="text" id="arName" list="allDrugsCatalogDatalist" required placeholder="اكتب أو اختر من قائمة العلاجات وجرعاتها...">
                     <datalist id="allDrugsCatalogDatalist"></datalist>
                 </div>
                 <div class="field">
@@ -492,28 +499,28 @@
                     <input type="text" id="arBarcode" placeholder="باركود العلاج">
                 </div>
                 <div class="field">
-                    <label>الشركة (شركات الأدوية في العراق)</label>
-                    <input type="text" id="arCompany" list="iraqCompaniesDatalist" placeholder="اختر أو اكتب الشركة...">
-                    <datalist id="iraqCompaniesDatalist"></datalist>
+                    <label>الشركة المنتجة</label>
+                    <input type="text" id="arCompany" list="allCompaniesDatalist" placeholder="اختر أو اكتب الشركة...">
+                    <datalist id="allCompaniesDatalist"></datalist>
                 </div>
                 <div class="field">
                     <label>المذخر (مكان التسوق)</label>
-                    <input type="text" id="arStore" placeholder="اسم المذخر">
+                    <input type="text" id="arStore" value="مذخر أدوية الفردوس" placeholder="اسم المذخر">
                 </div>
                 <div class="field">
-                    <label>تاريخ الصنع (اكتبه مباشرة: مثلاً 2025-05)</label>
-                    <input type="text" id="arMfgDate" placeholder="مثال: 2025-05 أو 05/2025">
+                    <label>تاريخ الصنع (كتابة مباشرة)</label>
+                    <input type="text" id="arMfgDate" placeholder="مثال: 2025-05">
                 </div>
                 <div class="field">
-                    <label>انتهاء الصلاحية (اكتبه مباشرة: مثلاً 2027-05)</label>
-                    <input type="text" id="arExpDate" placeholder="مثال: 2027-05 أو 05/2027">
+                    <label>انتهاء الصلاحية (كتابة مباشرة)</label>
+                    <input type="text" id="arExpDate" placeholder="مثال: 01/08/2028">
                 </div>
                 <div class="field">
                     <label>السعر المفرد (الجايبه من المذخر)</label>
                     <input type="number" id="arUnitCost" min="0" value="0" oninput="syncArchiveFormCalc()">
                 </div>
                 <div class="field">
-                    <label>العدد (مثلاً 30)</label>
+                    <label>العدد / الكمية</label>
                     <input type="number" id="arQty" min="1" value="1" oninput="syncArchiveFormCalc()">
                 </div>
                 <div class="field">
@@ -525,6 +532,18 @@
                     <input type="number" id="arSellPrice" min="0" value="0">
                 </div>
                 <div class="field">
+                    <label>عدد الأشرطة (Strips)</label>
+                    <input type="number" id="arStripsCount" min="0" value="0" oninput="syncArchiveFormCalc()">
+                </div>
+                <div class="field">
+                    <label>سعر بيع الشريط الواحد</label>
+                    <input type="number" id="arStripPrice" min="0" value="0" oninput="syncArchiveFormCalc()">
+                </div>
+                <div class="field">
+                    <label>مجموع الأشرطة (الأشرطة × سعر الشريط)</label>
+                    <input type="number" id="arStripsTotal" min="0" value="0" readonly style="font-weight:800; color:var(--blue);">
+                </div>
+                <div class="field">
                     <button type="submit" class="btn btn-ok" style="width:100%;">حفظ في الأرشفة</button>
                 </div>
             </form>
@@ -532,14 +551,14 @@
             <div class="hint-box">
                 <strong>اختيار سريع لعلاجات وجرعات:</strong>
                 <div id="drugQuickBar" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;"></div>
-                <strong style="display:block; margin-top:8px;">اختيار سريع لشركات الأدوية في العراق:</strong>
+                <strong style="display:block; margin-top:8px;">اختيار سريع للشركات (العراق، الأردن، الهند، ألمانيا، بريطانيا وغيرها):</strong>
                 <div id="companyQuickBar" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;"></div>
             </div>
         </div>
 
         <div class="card">
             <div class="card-head">
-                <span class="card-title">جدول الأرشفة المرتب</span>
+                <span class="card-title" id="archiveCountTitle">جدول الأرشفة المرتب (مع تعديل مباشر للسعر والكمية والأشرطة)</span>
                 <input type="text" id="arFilter" placeholder="بحث باسم العلاج أو الشركة أو المذخر..." style="max-width:250px;" oninput="renderArchive()">
             </div>
             <div class="table-box">
@@ -557,6 +576,9 @@
                             <th>العدد</th>
                             <th>المجموع</th>
                             <th>سعر البيع</th>
+                            <th>عدد الأشرطة</th>
+                            <th>سعر الشريط</th>
+                            <th>مجموع الأشرطة</th>
                             <th>حذف</th>
                         </tr>
                     </thead>
@@ -695,169 +717,411 @@
 <div id="toast" class="toast"></div>
 
 <script>
-    const KEY = 'ibrahim_pharmacy_linked_v8';
-    const EMAIL_VAULT_KEY = 'ibrahim_pharmacy_email_vault_v2';
+    const KEY = 'ibrahim_pharmacy_linked_v10';
+    const EMAIL_VAULT_KEY = 'ibrahim_pharmacy_email_vault_v4';
     const LETTERS = ["الكل", "أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
 
-    /* شركات الأدوية المحلية والعالمية والإقليمية الموجودة في العراق */
-    const IRAQ_DRUG_COMPANIES = [
-        "شركة سامراء للأدوية (SDI)",
+    const ALL_COMPANIES = [
+        "وادي الرافدين (Wadi Al-Rafidain)",
+        "أسوار الخليج (Aswar Al-Khaleej)",
+        "شركة دجلة (Dijla / IRAQ)",
+        "شركة حياة (HAYAT / IRAQ)",
+        "شركة سامراء للأدوية (SDI / IRAQ)",
         "شركة بايونير للأدوية (Pioneer Pharma)",
-        "الشركة العراقية للصناعات الدوائية",
+        "الشركة العراقية للصناعات الدوائية (APC / IRAQ)",
         "أربيل للأدوية (Erbil Pharma)",
         "بغداد للأدوية",
         "الموصل للأدوية",
         "كركوك للأدوية",
         "الفرات للأدوية",
+        "يونايتد الأردنية (United / Jordan)",
+        "فارما إنترناشيونال (Pharma International)",
+        "الحكمة الأردنية (HIKMA)",
+        "دار الدواء (Dar Al Dawa)",
+        "رام للأدوية (RAM Pharma)",
+        "أدوية الأردن (JPM)",
+        "فيلادلفيا للأدوية (Philadelphia)",
+        "جينتا (Jenta)",
+        "مايكرو (MICRO)",
+        "صن فارما (Sun Pharma)",
+        "سيبلا (Cipla)",
+        "ألكيم (Alkem)",
+        "مكلويدز (Macleods)",
+        "أجانتا (Ajanta Pharma)",
+        "غلينمارك (Glenmark)",
+        "تورنت (Torrent Pharma)",
+        "دكتور ريدي (Dr. Reddy's)",
+        "ريبلك الألمانية (Repalek)",
+        "دبل هيرز البريطانية (Doppelherz)",
+        "سيغما (Sigma)",
+        "زينوفا (Zenova)",
+        "أفوكير (Avocare)",
+        "باو أكتيف (BioActive)",
+        "Jamjoom Pharma",
+        "ASTRAZENECA",
+        "BAYER",
+        "MERCK",
+        "Boehringer Ingelheim",
+        "Abbott",
+        "Julphar",
+        "MENARINI",
+        "acino / Switz",
+        "STRAGEN / UK",
+        "Denk Pharma",
+        "EIPICO",
+        "ENGELHARD",
+        "EUROPA",
+        "SUNLIFE",
+        "LEO",
+        "AQUALAB",
+        "DISOP / Spain",
+        "ferrer / ESP",
+        "AVEAT",
+        "CISEN",
+        "ABIOGEN",
+        "MADDOX Pharma",
+        "GLAND",
+        "Joswe",
+        "BILIM",
+        "MEDICO",
+        "Alfayhaa",
+        "PHARMALINE",
+        "LINCOLN",
         "Pfizer",
         "GSK",
         "Sanofi",
         "Novartis",
-        "AstraZeneca",
-        "Merck",
-        "Boehringer Ingelheim",
         "MSD",
-        "Bayer",
-        "Abbott",
-        "Hikma (حكمة)",
         "Tabuk Pharmaceuticals (تبوك)",
-        "Julphar (جلفار)",
         "SPIMACO",
         "Servier",
         "Roche",
         "Eli Lilly",
         "Novo Nordisk",
         "Takeda",
-        "Menarini",
         "Alcon",
         "Bausch + Lomb",
         "Sandoz",
         "Teva"
     ];
 
-    /* قائمة موسعة للعلاجات وجرعاتها في الصيدلية */
     const ALL_DRUGS_AND_DOSES = [
-        // قلب وضغط ودهون
         "أتروفاستاتين 10 ملغ (Atorvastatin 10mg)",
         "أتروفاستاتين 20 ملغ (Atorvastatin 20mg)",
         "أتروفاستاتين 40 ملغ (Atorvastatin 40mg)",
         "أتروفاستاتين 80 ملغ (Atorvastatin 80mg)",
-        "روسوفاستاتين 5 ملغ (Rosuvastatin 5mg)",
-        "روسوفاستاتين 10 ملغ (Rosuvastatin 10mg)",
-        "روسوفاستاتين 20 ملغ (Rosuvastatin 20mg)",
-        "روسوفاستاتين 40 ملغ (Rosuvastatin 40mg)",
+        "روسوفاستاتين 5 ملغ / 10 ملغ / 20 ملغ / 40 ملغ (Rosuvastatin)",
         "كونكور / بيسوبرولول 2.5 ملغ (Bisoprolol 2.5mg)",
         "كونكور / بيسوبرولول 5 ملغ (Bisoprolol 5mg)",
         "كونكور / بيسوبرولول 10 ملغ (Bisoprolol 10mg)",
-        "ليسينوبريل 5 ملغ (Lisinopril 5mg)",
-        "ليسينوبريل 10 ملغ (Lisinopril 10mg)",
-        "ليسينوبريل 20 ملغ (Lisinopril 20mg)",
-        "راميبريل 2.5 ملغ (Ramipril 2.5mg)",
-        "راميبريل 5 ملغ (Ramipril 5mg)",
-        "راميبريل 10 ملغ (Ramipril 10mg)",
-        "فالسارتان 80 ملغ (Valsartan 80mg)",
-        "فالسارتان 160 ملغ (Valsartan 160mg)",
-        "فالسارتان 320 ملغ (Valsartan 320mg)",
-        "كانديزارتان 8 ملغ (Candesartan 8mg)",
-        "كانديزارتان 16 ملغ (Candesartan 16mg)",
-        "تلميسارتان 40 ملغ (Telmisartan 40mg)",
-        "تلميسارتان 80 ملغ (Telmisartan 80mg)",
-        "أملوديبين 5 ملغ (Amlodipine 5mg)",
-        "أملوديبين 10 ملغ (Amlodipine 10mg)",
+        "ليسينوبريل 5 ملغ / 10 ملغ / 20 ملغ (Lisinopril)",
+        "راميبريل 2.5 ملغ / 5 ملغ / 10 ملغ (Ramipril)",
+        "فالسارتان 80 ملغ / 160 ملغ / 320 ملغ (Valsartan)",
+        "كانديزارتان 8 ملغ / 16 ملغ (Candesartan)",
+        "تلميسارتان 40 ملغ / 80 ملغ (Telmisartan)",
+        "أملوديبين 5 ملغ / 10 ملغ (Amlodipine)",
         "كلوبيدوغريل 75 ملغ (Clopidogrel 75mg)",
-        "أسبرين 75 ملغ (Aspirin 75mg)",
-        "أسبرين 100 ملغ (Aspirin 100mg)",
-        "فوروسيميد 40 ملغ (Furosemide 40mg)",
-        "سبيرونولاكتون 25 ملغ (Spironolactone 25mg)",
-        "سبيرونولاكتون 100 ملغ (Spironolactone 100mg)",
-        // السكر (Diabetic)
-        "ميتفورمين 500 ملغ (Metformin 500mg)",
-        "ميتفورمين 850 ملغ (Metformin 850mg)",
-        "ميتفورمين 1000 ملغ (Metformin 1000mg)",
-        "غليمايبرايد 1 ملغ (Glimepiride 1mg)",
-        "غليمايبرايد 2 ملغ (Glimepiride 2mg)",
-        "غليمايبرايد 3 ملغ (Glimepiride 3mg)",
-        "غليمايبرايد 4 ملغ (Glimepiride 4mg)",
-        "غليكلازيد 30 ملغ MR (Gliclazide 30mg)",
-        "غليكلازيد 60 ملغ MR (Gliclazide 60mg)",
-        "إمباغليفلوزين 10 ملغ (Empagliflozin 10mg)",
-        "إمباغليفلوزين 25 ملغ (Empagliflozin 25mg)",
-        "داباغليفلوزين 10 ملغ (Dapagliflozin 10mg)",
-        "سيتاغليبتين 50 ملغ (Sitagliptin 50mg)",
-        "سيتاغليبتين 100 ملغ (Sitagliptin 100mg)",
-        "فيلداغليبتين 50 ملغ (Vildagliptin 50mg)",
-        // مضادات حيوية والتهابات وجيوب
-        "أموكسيسيلين 250 ملغ (Amoxicillin 250mg)",
-        "أموكسيسيلين 500 ملغ (Amoxicillin 500mg)",
-        "أوغمنتين 375 ملغ (Augmentin 375mg)",
-        "أوغمنتين 625 ملغ (Augmentin 625mg)",
-        "أوغمنتين 1000 ملغ (Augmentin 1000mg)",
-        "أزيثروميسين 250 ملغ (Azithromycin 250mg)",
-        "أزيثروميسين 500 ملغ (Azithromycin 500mg)",
-        "كلاريثرومايسين 250 ملغ (Clarithromycin 250mg)",
-        "كلاريثرومايسين 500 ملغ (Clarithromycin 500mg)",
-        "سيفيكسيم 200 ملغ (Cefixime 200mg)",
-        "سيفيكسيم 400 ملغ (Cefixime 400mg)",
-        "سيفوروكسيم 250 ملغ (Cefuroxime 250mg)",
-        "سيفوروكسيم 500 ملغ (Cefuroxime 500mg)",
-        "سيفاليكسين 250 ملغ (Cephalexin 250mg)",
-        "سيفاليكسين 500 ملغ (Cephalexin 500mg)",
-        "سيبروفلوكساسين 250 ملغ (Ciprofloxacin 250mg)",
-        "سيبروفلوكساسين 500 ملغ (Ciprofloxacin 500mg)",
-        "سيبروفلوكساسين 750 ملغ (Ciprofloxacin 750mg)",
-        "ليفوفلوكساسين 500 ملغ (Levofloxacin 500mg)",
-        "ليفوفلوكساسين 750 ملغ (Levofloxacin 750mg)",
-        "ميترونيدازول 250 ملغ (Metronidazole 250mg)",
-        "ميترونيدازول 500 ملغ (Metronidazole 500mg)",
-        "دوكسيسايكلين 100 ملغ (Doxycycline 100mg)",
-        // مسكنات وخافضات حرارة ومضادات التهاب
-        "باراسيتامول 500 ملغ (Paracetamol 500mg)",
-        "باراسيتامول 1000 ملغ (Paracetamol 1000mg)",
-        "إيبوبروفين 200 ملغ (Ibuprofen 200mg)",
-        "إيبوبروفين 400 ملغ (Ibuprofen 400mg)",
-        "إيبوبروفين 600 ملغ (Ibuprofen 600mg)",
-        "ديكلوفيناك صوديوم 50 ملغ (Diclofenac Na 50mg)",
-        "ديكلوفيناك بوتاسيوم 50 ملغ (Diclofenac K 50mg)",
-        "ميلوكسيكام 7.5 ملغ (Meloxicam 7.5mg)",
-        "ميلوكسيكام 15 ملغ (Meloxicam 15mg)",
-        "سيليكوكسيب 100 ملغ (Celecoxib 100mg)",
-        "سيليكوكسيب 200 ملغ (Celecoxib 200mg)",
-        // المعدة والقولون
-        "أوميبرازول 20 ملغ (Omeprazole 20mg)",
-        "أوميبرازول 40 ملغ (Omeprazole 40mg)",
-        "إيزوميبرازول 20 ملغ (Esomeprazole 20mg)",
-        "إيزوميبرازول 40 ملغ (Esomeprazole 40mg)",
-        "بانتوبرازول 20 ملغ (Pantoprazole 20mg)",
-        "بانتوبرازول 40 ملغ (Pantoprazole 40mg)",
-        "لانسوبرازول 15 ملغ (Lansoprazole 15mg)",
-        "لانسوبرازول 30 ملغ (Lansoprazole 30mg)",
-        "دومبيريدون 10 ملغ (Domperidone 10mg)",
-        "ميبفرين 135 ملغ (Mebeverine 135mg)",
-        "ميبفرين 200 ملغ SR (Mebeverine 200mg)",
-        // التنفس والحساسية والجيوب
-        "مونتيلوكاست 4 ملغ (Montelukast 4mg)",
-        "مونتيلوكاست 5 ملغ (Montelukast 5mg)",
-        "مونتيلوكاست 10 ملغ (Montelukast 10mg)",
-        "سيتريزين 10 ملغ (Cetirizine 10mg)",
-        "ليفوسيتريزين 5 ملغ (Levocetirizine 5mg)",
-        "لوراتادين 10 ملغ (Loratadine 10mg)",
-        "ديسلوراتادين 5 ملغ (Desloratadine 5mg)",
-        "فيكسوفينادين 120 ملغ (Fexofenadine 120mg)",
-        "فيكسوفينادين 180 ملغ (Fexofenadine 180mg)",
-        // الأعصاب والفيتامينات
-        "بريغابالين 75 ملغ (Pregabalin 75mg)",
-        "بريغابالين 150 ملغ (Pregabalin 150mg)",
-        "غابابنتين 100 ملغ (Gabapentin 100mg)",
-        "غابابنتين 300 ملغ (Gabapentin 300mg)",
-        "فيتامين D3 1000 IU",
-        "فيتامين D3 5000 IU",
-        "فيتامين B12 1000 ميكروغرام",
-        "حمض الفوليك 5 ملغ (Folic Acid 5mg)"
+        "ميتفورمين 500 ملغ / 850 ملغ / 1000 ملغ (Metformin)",
+        "غليمايبرايد 1 ملغ / 2 ملغ / 3 ملغ / 4 ملغ (Glimepiride)",
+        "إمباغليفلوزين 10 ملغ / 25 ملغ (Empagliflozin)",
+        "داباغليفلوزين 10 ملغ (Dapagliflozin)",
+        "سيتاغليبتين 50 ملغ / 100 ملغ (Sitagliptin)",
+        "أموكسيسيلين 250 ملغ / 500 ملغ (Amoxicillin)",
+        "أوغمنتين 375 ملغ / 625 ملغ / 1000 ملغ (Augmentin)",
+        "أزيثروميسين 250 ملغ / 500 ملغ (Azithromycin)",
+        "سيفيكسيم 200 ملغ / 400 ملغ (Cefixime)",
+        "سيفوروكسيم 250 ملغ / 500 ملغ (Cefuroxime)",
+        "سيبروفلوكساسين 250 ملغ / 500 ملغ / 750 ملغ (Ciprofloxacin)",
+        "ليفوفلوكساسين 500 ملغ / 750 ملغ (Levofloxacin)",
+        "ميترونيدازول 250 ملغ / 500 ملغ (Metronidazole)",
+        "باراسيتامول 500 ملغ / 1000 ملغ (Paracetamol)",
+        "إيبوبروفين 200 ملغ / 400 ملغ / 600 ملغ (Ibuprofen)",
+        "ديكلوفيناك 50 ملغ / 75 ملغ / 100 ملغ (Diclofenac)",
+        "أوميبرازول 20 ملغ / 40 ملغ (Omeprazole)",
+        "إيزوميبرازول 20 ملغ / 40 ملغ (Esomeprazole)",
+        "بانتوبرازول 20 ملغ / 40 ملغ (Pantoprazole)",
+        "مونتيلوكاست 4 ملغ / 5 ملغ / 10 ملغ (Montelukast)",
+        "سيتريزين 10 ملغ / ليفوسيتريزين 5 ملغ / لوراتادين 10 ملغ"
+    ];
+
+    function mkItem(id, name, company, store, expDate, unitCost, qty, totalCost) {
+        return {
+            id,
+            name,
+            barcode: "",
+            company,
+            store,
+            mfgDate: "",
+            expDate,
+            unitCost,
+            qty,
+            totalCost,
+            sellPrice: unitCost,
+            stripsCount: 0,
+            stripPrice: 0,
+            stripsTotal: 0
+        };
+    }
+
+    const SEED_ITEMS = [
+        // 1. مذخر أدوية الفردوس - قائمة 349132
+        mkItem("f349132_1", "Aspirin-D 100mg (10 tab)", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/08/2028", 168, 50, 8400),
+        mkItem("f349132_2", "coldin -d syrup", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 850, 10, 8500),
+        mkItem("f349132_3", "DORMADIEM-D Cream", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/08/2028", 588, 20, 11760),
+        mkItem("f349132_4", "DORMADIEM-D Ointment", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 647, 20, 12940),
+        mkItem("f349132_5", "DR-ACTIFEEDZ SYRUP", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/04/2028", 1800, 20, 36000),
+        mkItem("f349132_6", "Dr-INTERSTOPZ", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 311, 100, 31100),
+        mkItem("f349132_7", "Flow-out Tablets Dijla", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 240, 100, 24000),
+        mkItem("f349132_8", "Hydrocortison-D 15 g Cream", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 1129, 20, 22580),
+        mkItem("f349132_9", "KETOVEEN SYRUP DIJLA", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/04/2029", 1129, 10, 11290),
+        mkItem("f349132_10", "LIEBRAX-D (10 tab)", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/04/2028", 714, 33, 23562),
+        mkItem("f349132_11", "LIEBRAX-D (10 tab)", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/07/2029", 714, 67, 47838),
+        mkItem("f349132_12", "MIEDOZOL-D SYRUP 100ML", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1000, 10, 10000),
+        mkItem("f349132_13", "Pandol-D 120mg syrup", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/06/2028", 1109, 10, 11090),
+        mkItem("f349132_14", "Prostan 50mg Syrup (100ml) Dijla", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1050, 10, 10500),
+        mkItem("f349132_15", "Samerim syrup dij", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/11/2028", 667, 10, 6670),
+        mkItem("f349132_16", "siedlar -d syrup", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/02/2027", 798, 10, 7980),
+        mkItem("f349132_17", "SILVODEEN-D SYRUP", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/10/2027", 560, 10, 5600),
+        mkItem("f349132_18", "WHI-FELZ OINTMENT", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/07/2028", 1334, 20, 26680),
+        mkItem("f349132_19", "ZINC OXED-D ointment", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1334, 20, 26680),
+
+        // 2. مذخر أدوية الفردوس - قائمة 349127
+        mkItem("f349127_1", "كولدين شراب الحياة", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 1375, 10, 13750),
+        mkItem("f349127_2", "HAYADERM SKIN CREAM", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1368, 10, 13680),
+        mkItem("f349127_3", "Hayadol 125 mg Syrup 100 ml", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 1403, 8, 11224),
+        mkItem("f349127_4", "Hayadol 125 mg Syrup 100 ml", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 1403, 2, 2806),
+        mkItem("f349127_5", "IBUPROFEN SYRUP HAYAT", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/01/2028", 1710, 10, 17100),
+
+        // 3. مذخر أدوية الفردوس - قائمة 342077 (صفحة 1: 1-34)
+        mkItem("f342077_1", "بارستول د", "", "مذخر أدوية الفردوس", "01/07/2028", 3762, 10, 37620),
+        mkItem("f342077_2", "باندج قهواي 10سم", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 7200, 4, 28800),
+        mkItem("f342077_3", "حب بارستول ازرق", "", "مذخر أدوية الفردوس", "01/06/2029", 3300, 14, 46200),
+        mkItem("f342077_4", "حفاضة اولويز ازرق", "TURKEY", "مذخر أدوية الفردوس", "01/07/2027", 1300, 12, 15600),
+        mkItem("f342077_5", "حافظة لسان", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 1333, 5, 6665),
+        mkItem("f342077_6", "راس ممة ثنائي", "CHINA", "مذخر أدوية الفردوس", "01/01/2030", 500, 10, 5000),
+        mkItem("f342077_7", "زنك كاستراويل 25 غم سامراء", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 1425, 25, 35625),
+        mkItem("f342077_8", "good سرنج انسولين 0.5", "good / Turkey", "مذخر أدوية الفردوس", "01/01/2030", 6900, 4, 27600),
+        mkItem("f342077_9", "كمام اسود صيني", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 1500, 5, 7500),
+        mkItem("f342077_10", "كمامة اطفال", "TURKEY", "مذخر أدوية الفردوس", "01/01/2028", 2500, 1, 2500),
+        mkItem("f342077_11", "لزقة الالام شفاء صيني", "unknown", "مذخر أدوية الفردوس", "01/12/2029", 371, 24, 8904),
+        mkItem("f342077_12", "لفاف ابيض باندجي 10 سم", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 3354, 4, 13416),
+        mkItem("f342077_13", "هايدرو فيال الازرق", "", "مذخر أدوية الفردوس", "01/01/2029", 1539, 20, 30780),
+        mkItem("f342077_14", "Acuaiss ULTRA ( 10 ml )", "DISOP / Spain", "مذخر أدوية الفردوس", "01/02/2029", 17055, 2, 34110),
+        mkItem("f342077_15", "Adol ( Paracetamol 250 mg ) 10 Supp", "Julphar", "مذخر أدوية الفردوس", "01/05/2027", 2332, 10, 23320),
+        mkItem("f342077_16", "Afrafast ( 30 Sachets )", "APC / IRAQ", "مذخر أدوية الفردوس", "01/03/2028", 9000, 10, 90000),
+        mkItem("f342077_17", "ALLERCEN 10MG (10AMP)", "ocean", "مذخر أدوية الفردوس", "01/10/2027", 6607, 4, 26428),
+        mkItem("f342077_18", "Anginovag Spray 10 ml", "ferrer / ESP", "مذخر أدوية الفردوس", "01/04/2028", 8512, 2, 17024),
+        mkItem("f342077_19", "Angiosar-Plus ( 160/5/12.5mg ) 30 tab", "Dar Al Dawa", "مذخر أدوية الفردوس", "01/11/2028", 15151, 5, 75755),
+        mkItem("f342077_20", "Aqdexa (10Ampoules)", "AQUALAB", "مذخر أدوية الفردوس", "01/05/2028", 5130, 6, 30780),
+        mkItem("f342077_21", "AS-Aslavox CREAM", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 544, 15, 8160),
+        mkItem("f342077_22", "AS-Betnosun cream", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 513, 15, 7695),
+        mkItem("f342077_23", "AS-Dermodeem Cream", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 493, 25, 12325),
+        mkItem("f342077_24", "AS-DERMODEEM OINTMENT", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 590, 25, 14750),
+        mkItem("f342077_25", "As-Fugidin Cream", "ASWAR", "مذخر أدوية الفردوس", "01/02/2028", 483, 15, 7245),
+        mkItem("f342077_26", "As-Hydrocortison Cream", "ASWAR", "مذخر أدوية الفردوس", "01/05/2027", 749, 15, 11235),
+        mkItem("f342077_27", "AS-NYESTOCORT OINTMENT", "ASWAR", "مذخر أدوية الفردوس", "01/09/2028", 1029, 25, 25725),
+        mkItem("f342077_28", "ASALORMINE SYRUP ASWAR", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 491, 20, 9820),
+        mkItem("f342077_29", "ASMAFORT ( Ketotifen 1 mg ) 100 ml", "Julphar", "مذخر أدوية الفردوس", "01/08/2028", 3250, 15, 48750),
+        mkItem("f342077_30", "ASWARFOCEN Ointment", "ASWAR", "مذخر أدوية الفردوس", "01/06/2029", 1406, 12, 16872),
+        mkItem("f342077_31", "Atacand 16 mg ( 28 tab ) اصلي", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/01/2028", 14295, 2, 28590),
+        mkItem("f342077_32", "Atacand 8 mg ( 28 tab ) اصلي", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/04/2028", 11028, 2, 22056),
+        mkItem("f342077_33", "Atacand Plus ( 16/12.5 mg ) 28 tab اصلي", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/07/2028", 14320, 2, 28640),
+        mkItem("f342077_34", "راس ممة ثنائي AVEAT", "AVEAT", "مذخر أدوية الفردوس", "01/01/2028", 1653, 10, 16530),
+
+        // 4. مذخر أدوية الفردوس - قائمة 342077 (صفحة 2: 35-73)
+        mkItem("f342077_35", "Azi-Once ( Azithromycin 200 mg ) 22.5 ml", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/11/2027", 5075, 5, 25375),
+        mkItem("f342077_36", "baby happy كل احجام", "CHINA", "مذخر أدوية الفردوس", "01/01/2030", 900, 20, 18000),
+        mkItem("f342077_37", "Bepanthen Cream ( 30 g )", "BAYER", "مذخر أدوية الفردوس", "01/06/2028", 5958, 5, 29790),
+        mkItem("f342077_38", "Bepanthen Protective Baby Oint ( 30 g )", "BAYER", "مذخر أدوية الفردوس", "01/10/2027", 5958, 5, 29790),
+        mkItem("f342077_39", "betnozum-D ointment", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2027", 555, 15, 8325),
+        mkItem("f342077_40", "Bordered Gause ( 10 x 15 )", "Zand Med", "مذخر أدوية الفردوس", "01/01/2027", 8833, 2, 17666),
+        mkItem("f342077_41", "Cefex ( Cefalexin 500 mg ) 10 cap", "MICRO", "مذخر أدوية الفردوس", "01/09/2028", 1129, 30, 33870),
+        mkItem("f342077_42", "كلوكوسلاين CISEN", "CISEN", "مذخر أدوية الفردوس", "01/07/2027", 1075, 10, 10750),
+        mkItem("f342077_43", "Dentagyl ( 20 tab ) Hikma", "HIKMA", "مذخر أدوية الفردوس", "01/09/2027", 8550, 10, 85500),
+        mkItem("f342077_44", "DIBASE 300.000 I.U. ( 2 amp )", "ABIOGEN", "مذخر أدوية الفردوس", "01/11/2028", 9994, 6, 59964),
+        mkItem("f342077_45", "Dologan Denk ( 20 tab ) Denk Pharma", "Denk Pharma", "مذخر أدوية الفردوس", "01/06/2029", 8158, 4, 32632),
+        mkItem("f342077_46", "Duphaston 10 mg ( 20 tab ) اصلي", "Abbott", "مذخر أدوية الفردوس", "01/09/2030", 11075, 3, 33225),
+        mkItem("f342077_47", "Euthyrox ( Levothyroxine 100 mcg ) 100 tab", "MERCK", "مذخر أدوية الفردوس", "01/12/2027", 10722, 5, 53610),
+        mkItem("f342077_48", "Euthyrox ( Levothyroxine 25 mcg ) 100 tab", "MERCK", "مذخر أدوية الفردوس", "01/12/2027", 4703, 5, 23515),
+        mkItem("f342077_49", "Euthyrox ( Levothyroxine 50 mcg ) 100 tab", "MERCK", "مذخر أدوية الفردوس", "01/01/2028", 7226, 5, 36130),
+        mkItem("f342077_50", "Exart Plus (80/12.5mg) 30 tab", "MADDOX Pharma", "مذخر أدوية الفردوس", "01/11/2028", 12329, 3, 36987),
+        mkItem("f342077_51", "folic acid 5mg eipico", "EIPICO", "مذخر أدوية الفردوس", "01/06/2028", 1283, 5, 6415),
+        mkItem("f342077_52", "folic acid 5mg eipico", "EIPICO", "مذخر أدوية الفردوس", "01/10/2028", 1283, 3, 3849),
+        mkItem("f342077_53", "Fusibact Oint 2% ( 15 g )", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/04/2029", 3030, 6, 18180),
+        mkItem("f342077_54", "gentamicin injection 80", "GLAND", "مذخر أدوية الفردوس", "01/06/2027", 3157, 3, 9471),
+        mkItem("f342077_55", "Glemax ( Glimepiride 4 mg ) 30 cap", "Joswe", "مذخر أدوية الفردوس", "01/02/2029", 6475, 2, 12950),
+        mkItem("f342077_56", "Glemax ( Glimepiride 6 mg ) 30 tab", "Joswe", "مذخر أدوية الفردوس", "01/10/2028", 13475, 4, 53900),
+        mkItem("f342077_57", "HyFresh Eye Drops ( 10 ml )", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/04/2029", 5544, 4, 22176),
+        mkItem("f342077_58", "Inaprol Fort ( Naproxen 500mg ) 20 tab", "BILIM", "مذخر أدوية الفردوس", "01/10/2028", 5544, 5, 27720),
+        mkItem("f342077_59", "Indomethacine-Medico 10 Supp", "MEDICO", "مذخر أدوية الفردوس", "01/11/2027", 2535, 8, 20280),
+        mkItem("f342077_60", "Katya ( 30/75 ) 63 tab", "STRAGEN / UK", "مذخر أدوية الفردوس", "01/10/2028", 21000, 2, 42000),
+        mkItem("f342077_61", "KETOHIST Syrup ( 100ml )", "Alfayhaa", "مذخر أدوية الفردوس", "01/02/2029", 1464, 10, 14640),
+        mkItem("f342077_62", "Ketonaz Shampoo ( 100 ml ) اصلي", "PHARMALINE", "مذخر أدوية الفردوس", "01/03/2030", 1800, 5, 9000),
+        mkItem("f342077_63", "LIDOCAINE 2% Injection 50ml LINCOLN", "LINCOLN", "مذخر أدوية الفردوس", "01/11/2028", 2255, 4, 9020),
+        mkItem("f342077_64", "Lofral ( Amlodipine 10 mg ) 30 tab", "acino / Switz", "مذخر أدوية الفردوس", "01/09/2027", 10858, 3, 32574),
+        mkItem("f342077_65", "Lofral ( Amlodipine 5 mg ) 30 tab", "acino / Switz", "مذخر أدوية الفردوس", "01/11/2027", 8675, 3, 26025),
+        mkItem("f342077_66", "MAXIPORE PLASTER 9X15CM", "CHINA", "مذخر أدوية الفردوس", "01/02/2028", 20125, 2, 40250),
+        mkItem("f342077_67", "Mebo Ointment ( 30 g )", "Julphar", "مذخر أدوية الفردوس", "01/05/2028", 8245, 4, 32980),
+        mkItem("f342077_68", "Minoxidil GREASY Shampoo ( 210ml ) Syria اخضر", "Arak / Syria", "مذخر أدوية الفردوس", "01/01/2030", 2280, 5, 11400),
+        mkItem("f342077_69", "Mobic 15 mg 30 tab", "Boehringer", "مذخر أدوية الفردوس", "01/08/2028", 13429, 4, 53716),
+        mkItem("f342077_70", "Mobic 7.5mg 30 tab", "Boehringer", "مذخر أدوية الفردوس", "01/12/2027", 9884, 4, 39536),
+        mkItem("f342077_71", "Myogesic ( 20 tab )", "Dar Al Dawa", "مذخر أدوية الفردوس", "01/02/2028", 2234, 5, 11170),
+        mkItem("f342077_72", "N.S 500ml PIONEER", "PIONEER", "مذخر أدوية الفردوس", "01/04/2029", 800, 10, 8000),
+        mkItem("f342077_73", "NAPRON ( Naproxen 500 mg ) 20 tab", "PIONEER", "مذخر أدوية الفردوس", "01/02/2029", 3271, 5, 16355),
+
+        // 5. مذخر أدوية الفردوس - قائمة 342077 (صفحة 3: 74-94)
+        mkItem("f342077_74", "NASTOCORT-D CREAM", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 1539, 25, 38475),
+        mkItem("f342077_75", "NEBILET ( Nebivolol 5 mg ) 28 tab", "MENARINI", "مذخر أدوية الفردوس", "01/07/2028", 23342, 2, 46684),
+        mkItem("f342077_76", "Nebilong ( Nebivolol 5 mg ) 30 tab", "MICRO", "مذخر أدوية الفردوس", "01/01/2029", 7623, 4, 30492),
+        mkItem("f342077_77", "NITROCEN 0.5MG (100TAB)", "ocean", "مذخر أدوية الفردوس", "01/10/2027", 7040, 2, 14080),
+        mkItem("f342077_78", "Normolute - N ( 20 tab )", "ASIA", "مذخر أدوية الفردوس", "01/10/2027", 10545, 1, 10545),
+        mkItem("f342077_79", "Olfen Patch ( 5 Q )", "acino / Switz", "مذخر أدوية الفردوس", "01/04/2028", 13203, 1, 13203),
+        mkItem("f342077_80", "Ovocept-LD 21 tab", "IRAN", "مذخر أدوية الفردوس", "01/10/2029", 1083, 5, 5415),
+        mkItem("f342077_81", "PROFILAR ( Ketotifen 1mg ) Syrup", "United / Jordan", "مذخر أدوية الفردوس", "01/11/2028", 2587, 10, 25870),
+        mkItem("f342077_82", "PROSPAN ( 100 ml ) Syrup", "ENGELHARD", "مذخر أدوية الفردوس", "01/10/2027", 5997, 10, 59966),
+        mkItem("f342077_83", "Pulmoxyl ( Amoxicillin 500 mg ) 10 cap", "MICRO", "مذخر أدوية الفردوس", "01/08/2028", 840, 100, 84000),
+        mkItem("f342077_84", "RINGER LACTATE 500ML EUROPA", "EUROPA", "مذخر أدوية الفردوس", "01/01/2028", 900, 10, 9000),
+        mkItem("f342077_85", "Sea Water Nasal Spray", "SUNLIFE", "مذخر أدوية الفردوس", "01/05/2027", 4960, 5, 24800),
+        mkItem("f342077_86", "Skinoren 20% Cream ( 30 g )", "LEO", "مذخر أدوية الفردوس", "01/10/2028", 12000, 4, 48000),
+        mkItem("f342077_87", "Sunya 20/75 mg ( 3x21 tab )", "STRAGEN / UK", "مذخر أدوية الفردوس", "01/03/2028", 19488, 2, 38976),
+        mkItem("f342077_88", "TRANSPARENT WOUND DRESS 9X20CM", "good / Turkey", "مذخر أدوية الفردوس", "01/01/2030", 12000, 2, 24000),
+        mkItem("f342077_89", "TUSSIDAD (cough suppressant) syrup 100ml", "Wadi Alrafidain", "مذخر أدوية الفردوس", "01/02/2028", 1300, 5, 6500),
+        mkItem("f342077_90", "TUSSIDAN SYRUP DIJLA فل", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/08/2028", 534, 5, 2670),
+        mkItem("f342077_91", "Uciderm Ointment ( 15 g )", "Philadelphia", "مذخر أدوية الفردوس", "01/09/2028", 2957, 12, 35484),
+        mkItem("f342077_92", "Xylex 10% Spray 50ml", "IRAN", "مذخر أدوية الفردوس", "01/04/2027", 3075, 4, 12300),
+        mkItem("f342077_93", "ZINC OXED-D ointment", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1334, 25, 33350),
+        mkItem("f342077_94", "ZOMAX ( Azithromycin 200 mg ) 22.5ml", "HIKMA", "مذخر أدوية الفردوس", "01/09/2027", 5142, 5, 25710),
+
+        // 6. محل آريس للمستلزمات الطبية والكوزمتك - قائمة 36423 (1-124)
+        mkItem("ares_1", "كيس ادرار ميد", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 600, 5, 3000),
+        mkItem("ares_2", "صابون اوتال كبريت للشعر و الجلد", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 750, 12, 9000),
+        mkItem("ares_3", "كب علبة فارغة 100 غ", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 200, 20, 4000),
+        mkItem("ares_4", "اكياس صيدلية", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 16250, 2, 32500),
+        mkItem("ares_5", "اوردني Ordinary serrum 30 ml (Bonus)", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 0, 1, 0),
+        mkItem("ares_6", "ملهي حديث ولادة soothers", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 400, 72, 28800),
+        mkItem("ares_7", "عضاضة فش شكل جديد", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 575, 12, 6900),
+        mkItem("ares_8", "كف جهاز ضغط زئبقي + الكتروني", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4700, 2, 9400),
+        mkItem("ares_9", "مزيل بخاخ لازالة الشعر 300 مل MUSKI", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4200, 6, 25200),
+        mkItem("ares_10", "جهاز سكر ون كول بلاص", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 17600, 1, 17600),
+        mkItem("ares_11", "FISH BABY 240 ML GLASS NATURAL", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3400, 8, 27200),
+        mkItem("ares_12", "بلاستر انف لحمي + ابيض شركة اصلي 3M", "3M", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1500, 6, 9000),
+        mkItem("ares_13", "بطل ممة فش نجوم وسط - 120 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3300, 8, 26400),
+        mkItem("ares_14", "بطل ممة افت - 120 مل زجاج مدرع اصلي ثخين", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4355, 3, 13065),
+        mkItem("ares_15", "ONE MouthWash 50 ml", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 6000, 2, 12000),
+        mkItem("ares_16", "بطل ممة افت - 240 مل زجاج مدرع اصلي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4999, 3, 14997),
+        mkItem("ares_17", "راس ممة ثلاثي شكل فش صغير الاصلي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 898, 10, 8980),
+        mkItem("ares_18", "بطل ممة فش لعابة - 250 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4500, 4, 18000),
+        mkItem("ares_19", "BIOFRESH F mouthwash 75g", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3000, 1, 3000),
+        mkItem("ares_20", "BIOFRESH K mouthwash", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3524, 4, 14096),
+        mkItem("ares_21", "ملاطة حليب افيت ميكانيكي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 11100, 2, 22200),
+        mkItem("ares_22", "بطل ممة اطفال ايلين كبير بلاستك", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1000, 8, 8000),
+        mkItem("ares_23", "فرشة اسنان دكتور اصلي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 700, 20, 14000),
+        mkItem("ares_24", "جهاز ضغط الكتروني الماني", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 8900, 2, 17800),
+        mkItem("ares_25", "منظف انف طفل شفاطة خشم", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1250, 6, 7500),
+        mkItem("ares_26", "emox spray fresh", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1200, 10, 12000),
+        mkItem("ares_27", "eros spray موخر", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3700, 2, 7400),
+        mkItem("ares_28", "سبراي قوة القرش منوع اصلي الماني", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3800, 6, 22800),
+        mkItem("ares_29", "سماعة طبية طرفين دبل - شركة ميد", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4950, 1, 4950),
+        mkItem("ares_30", "كريم ترطيب جونسون - 200 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3325, 6, 19950),
+        mkItem("ares_31", "خيط اسنان بكرة فريش اب", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 900, 12, 10800),
+        mkItem("ares_32", "IV GOLDN PLAST DRESSING 6CM x 8CM", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4100, 3, 12300),
+        mkItem("ares_33", "LACALUT Aktive Toothpaste 75 ml", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 8854, 3, 26562),
+        mkItem("ares_34", "LACALUT Sensitive Toothpaste 75 ml", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 8594, 3, 25782),
+        mkItem("ares_35", "LACALUT WHITI & REPAIR 75 ML", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 11459, 1, 11459),
+        mkItem("ares_36", "معجون اسنان لوكالوت وايت - 75 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 9635, 3, 28905),
+        mkItem("ares_37", "مزيل شعر فيت عصارة حريري منعش فرنسي - 100 غم", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3100, 5, 15500),
+        mkItem("ares_38", "معجون اسنان سنسوداين - 75 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1000, 6, 6000),
+        mkItem("ares_39", "WISDOM TOOTHPASTE SENSITIVE 100ML", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 6700, 2, 13400),
+        mkItem("ares_40", "WISDOM TOOTHPASTE ACTIVE WHITENING 75ML", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 8100, 2, 16200),
+        mkItem("ares_41", "WISDOM TOOTHPASTE SMOKERS 50ML", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 5300, 2, 10600),
+        mkItem("ares_42", "WISDOM TOOTHPASTE ENAMEL REPAIR 75ML", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 8500, 2, 17000),
+        mkItem("ares_43", "كيتر ركبة القدم اصلي KNEE", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4850, 2, 9700),
+        mkItem("ares_44", "مشد كاحل اخضر", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3450, 2, 6900),
+        mkItem("ares_45", "جهاز اوكسميتر ازرق", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 5800, 4, 23200),
+        mkItem("ares_46", "تراجي طبية ساكا", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 8900, 2, 17800),
+        mkItem("ares_47", "كريم فائز مزيل رائحة التعرق", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1999, 15, 29985),
+        mkItem("ares_48", "مرطب شفة فازلين حجم صغير - 7 غرام", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1000, 10, 10000),
+        mkItem("ares_49", "معجون اسنان كلوس فحم دايموند اصلي اخو عادي هم ارخص - 100 غم", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2000, 10, 20000),
+        mkItem("ares_50", "BIOFRESH P toothpaste 75g", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3100, 6, 18600),
+        mkItem("ares_51", "خيط اسنان قلب", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 700, 12, 8400),
+        mkItem("ares_52", "غسول سمبل اصلي - 150 مل (Bonus)", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 0, 2, 0),
+        mkItem("ares_53", "غسول سمبل اصلي - 150 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4600, 10, 46000),
+        mkItem("ares_54", "غسول سمبل فرشة اصلي بريطاني (Bonus)", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 0, 2, 0),
+        mkItem("ares_55", "غسول سمبل فرشة اصلي بريطاني", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 7900, 10, 79000),
+        mkItem("ares_56", "عسل ملكي ETUMAX ماليزي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1650, 24, 39600),
+        mkItem("ares_57", "ملهي فواكة اصلي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1850, 12, 22200),
+        mkItem("ares_58", "WISDOM CHLORHEXIDINE", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 9200, 2, 18400),
+        mkItem("ares_59", "wisdom chlorhexidine gum health mouth wash", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 11050, 2, 22100),
+        mkItem("ares_60", "ليدوكائين هيدروكلورايد OBARCAINE 2%", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3100, 3, 9300),
+        mkItem("ares_61", "شاش مربع كوز سواب", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1159, 25, 28975),
+        mkItem("ares_62", "WISDOM GUM HELTH MOUTHWASH 500ML", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 9000, 2, 18000),
+        mkItem("ares_63", "STRECH MARK cream", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4500, 4, 18000),
+        mkItem("ares_64", "(SUSSINE Sweetener (1200 TAB", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3650, 4, 14600),
+        mkItem("ares_65", "Sweet Weser 1200Tablet", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2900, 4, 11600),
+        mkItem("ares_66", "مزلق SIYI", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3700, 1, 3700),
+        mkItem("ares_67", "جل مزلق تايلندي اصلي - 110مل فواكه", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2995, 8, 23960),
+        mkItem("ares_68", "محرار اطفال الكتروني ملون", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1800, 10, 18000),
+        mkItem("ares_69", "كعب سيليكون ازرق max care", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3800, 4, 15200),
+        mkItem("ares_70", "مرطب شفايف vc كبير", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 5100, 1, 5100),
+        mkItem("ares_71", "كيتوناز اصلي ستيكر مفحوص بغداد", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4799, 6, 28794),
+        mkItem("ares_72", "خلطة مريم لتبيض البشرة", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3700, 2, 7400),
+        mkItem("ares_73", "povidone iodine 4% & 10% 125ml", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1159, 12, 13908),
+        mkItem("ares_74", "صابون دوف اصلي - 90 غم", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1289, 8, 10312),
+        mkItem("ares_75", "صابون جونسون للاطفال", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 792, 12, 9504),
+        mkItem("ares_76", "fiesta condom 12pcs", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2700, 15, 40500),
+        mkItem("ares_77", "خلطة فائزه بيوتي الاصلي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4200, 2, 8400),
+        mkItem("ares_78", "خلطة ملكة", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3900, 4, 15600),
+        mkItem("ares_79", "كريم كنزة اصلي مع سيروم 3 ستيكر", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4100, 2, 8200),
+        mkItem("ares_80", "خلطة عجوبة اصلي بدون سيروم", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2500, 2, 5000),
+        mkItem("ares_81", "خبطة البرج كريم الجمال تبيض البشرة", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4000, 2, 8000),
+        mkItem("ares_82", "MELANO WHITEING CREAM", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4100, 2, 8200),
+        mkItem("ares_83", "معدني vasaline lip tin 20 ml", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2000, 13, 26000),
+        mkItem("ares_84", "(Ranee (original soap صابون", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1400, 1, 1400),
+        mkItem("ares_85", "kojic acid face cream", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4900, 2, 9800),
+        mkItem("ares_86", "بخاخ مسكن الم موف", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 5500, 3, 16500),
+        mkItem("ares_87", "واقي ذكري بلي بوي اصلي مكتب", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 5000, 8, 40000),
+        mkItem("ares_88", "صابون صدفية", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1600, 3, 4800),
+        mkItem("ares_89", "RETIN A صابون", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1300, 12, 15600),
+        mkItem("ares_90", "soap kojic acid", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3750, 4, 15000),
+        mkItem("ares_91", "MIDDLE WORLD GLOVES", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 5500, 6, 33000),
+        mkItem("ares_92", "صابون عجوبة", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1600, 5, 8000),
+        mkItem("ares_93", "كيتر قهوائي كف PALM", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2000, 2, 4000),
+        mkItem("ares_94", "كيتر قهوائي كاحل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2000, 4, 8000),
+        mkItem("ares_95", "واقي شمس بالكولاجين ازرق تايلندي - 100 غم", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2900, 12, 34800),
+        mkItem("ares_96", "حب كولاجين فيتامين c", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 14500, 2, 29000),
+        mkItem("ares_97", "شامبو نونو 1000 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 5000, 4, 20000),
+        mkItem("ares_98", "شامبو جونسون - 500 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3950, 6, 23700),
+        mkItem("ares_99", "لوشن جونسون للاطفال 200 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3999, 3, 11997),
+        mkItem("ares_100", "شامبو جونسون 500 مل ازرق/اخضر", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 9100, 3, 27300),
+        mkItem("ares_101", "شامبو قمل تركي فيتا التي لايس 200 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3900, 4, 15600),
+        mkItem("ares_102", "جل جونسون ايطالي - 192 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2900, 2, 5800),
+        mkItem("ares_103", "زيت جونسون - 200 مل اصلي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3855, 6, 23130),
+        mkItem("ares_104", "شامبو - T.T.O", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4148, 4, 16592),
+        mkItem("ares_105", "MILANO WHITENING SOAP", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3000, 5, 15000),
+        mkItem("ares_106", "long finger", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4700, 3, 14100),
+        mkItem("ares_107", "حمالة يد كسور كبار واطفال", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 2600, 6, 15600),
+        mkItem("ares_108", "بوركال اصلي ستيكر مفحوص بغداد", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1890, 22, 41580),
+        mkItem("ares_109", "FISH PLASTIC 240 & 125 ML PP A", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1500, 9, 13500),
+        mkItem("ares_110", "صابون بالبابونج للبشرة الحساسة بدون ملونات بدون عطر", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1950, 3, 5850),
+        mkItem("ares_111", "صابون كرم اطفال", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1700, 3, 5100),
+        mkItem("ares_112", "صابون تبيض و شد البشرة كرم", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1800, 3, 5400),
+        mkItem("ares_113", "صابون غلسرين شفاف كرم", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1800, 3, 5400),
+        mkItem("ares_114", "Cabri LOZENGES 24 Pcs", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1950, 10, 19500),
+        mkItem("ares_115", "كريم جي ايراني - 50 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1900, 6, 11400),
+        mkItem("ares_116", "كيتر ازرق كف PALM", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 900, 4, 3600),
+        mkItem("ares_117", "كيتر قدم ازرق ANKLE", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 900, 4, 3600),
+        mkItem("ares_118", "لزقة اذن اطفال للاستحمام", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3450, 6, 20700),
+        mkItem("ares_119", "موف كريم 100 غرام", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1700, 6, 10200),
+        mkItem("ares_120", "كريم مرطب يدين و قدم لايبناك اصلي اورجينال برتقالي بنفسجي يد - 60 مل", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 5000, 8, 40000),
+        mkItem("ares_121", "بطل ممة فيش 240مل NO:410A", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3500, 8, 28000),
+        mkItem("ares_122", "شريط فحص الحمل تركي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 600, 50, 30000),
+        mkItem("ares_123", "on call plus", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 4999, 20, 99980),
+        mkItem("ares_124", "زينكوف حب مص الاصلي", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1600, 36, 57600)
     ];
 
     let app = JSON.parse(localStorage.getItem(KEY)) || {
         linkedEmail: '',
-        items: [],
+        items: SEED_ITEMS,
         sales: [],
         debts: [],
         theme: 'light'
@@ -926,31 +1190,15 @@
         document.getElementById('allDrugsCatalogDatalist').innerHTML =
             ALL_DRUGS_AND_DOSES.map(d => `<option value="${d}">`).join('');
 
-        document.getElementById('iraqCompaniesDatalist').innerHTML =
-            IRAQ_DRUG_COMPANIES.map(c => `<option value="${c}">`).join('');
+        document.getElementById('allCompaniesDatalist').innerHTML =
+            ALL_COMPANIES.map(c => `<option value="${c}">`).join('');
 
-        const topDrugs = [
-            "أتروفاستاتين 10 ملغ (Atorvastatin 10mg)",
-            "أتروفاستاتين 20 ملغ (Atorvastatin 20mg)",
-            "أتروفاستاتين 40 ملغ (Atorvastatin 40mg)",
-            "كونكور / بيسوبرولول 2.5 ملغ (Bisoprolol 2.5mg)",
-            "كونكور / بيسوبرولول 5 ملغ (Bisoprolol 5mg)",
-            "كونكور / بيسوبرولول 10 ملغ (Bisoprolol 10mg)",
-            "ليسينوبريل 5 ملغ (Lisinopril 5mg)",
-            "ليسينوبريل 10 ملغ (Lisinopril 10mg)",
-            "ميتفورمين 500 ملغ (Metformin 500mg)",
-            "إمباغليفلوزين 10 ملغ (Empagliflozin 10mg)",
-            "أوغمنتين 1000 ملغ (Augmentin 1000mg)",
-            "أزيثروميسين 500 ملغ (Azithromycin 500mg)",
-            "أوميبرازول 20 ملغ (Omeprazole 20mg)",
-            "مونتيلوكاست 10 ملغ (Montelukast 10mg)"
-        ];
-
+        const topDrugs = ALL_DRUGS_AND_DOSES.slice(0, 14);
         document.getElementById('drugQuickBar').innerHTML = topDrugs.map(d =>
             `<button type="button" class="alpha-btn" onclick="pickQuickDrug('${d.replace(/'/g, "\\'")}')">${d}</button>`
         ).join('');
 
-        document.getElementById('companyQuickBar').innerHTML = IRAQ_DRUG_COMPANIES.map(c =>
+        document.getElementById('companyQuickBar').innerHTML = ALL_COMPANIES.map(c =>
             `<button type="button" class="alpha-btn" onclick="pickQuickCompany('${c.replace(/'/g, "\\'")}')">${c}</button>`
         ).join('');
     }
@@ -984,12 +1232,17 @@
                 expDate: data.expDate || cur.expDate || '',
                 unitCost: data.unitCost !== undefined && data.unitCost > 0 ? num(data.unitCost) : cur.unitCost,
                 qty: data.qty !== undefined && data.qty > 0 ? num(data.qty) : cur.qty,
-                sellPrice: data.sellPrice !== undefined && data.sellPrice > 0 ? num(data.sellPrice) : cur.sellPrice
+                sellPrice: data.sellPrice !== undefined && data.sellPrice > 0 ? num(data.sellPrice) : cur.sellPrice,
+                stripsCount: data.stripsCount !== undefined ? num(data.stripsCount) : (cur.stripsCount || 0),
+                stripPrice: data.stripPrice !== undefined ? num(data.stripPrice) : (cur.stripPrice || 0)
             };
             app.items[idx].totalCost = num(app.items[idx].unitCost) * Math.max(1, num(app.items[idx].qty));
+            app.items[idx].stripsTotal = num(app.items[idx].stripsCount) * num(app.items[idx].stripPrice);
         } else {
             const uCost = num(data.unitCost);
             const q = Math.max(1, num(data.qty) || 1);
+            const stCount = num(data.stripsCount);
+            const stPrice = num(data.stripPrice);
             app.items.unshift({
                 id: Date.now() + Math.random(),
                 name: name || barcode,
@@ -1001,7 +1254,10 @@
                 unitCost: uCost,
                 qty: q,
                 totalCost: uCost * q,
-                sellPrice: num(data.sellPrice)
+                sellPrice: num(data.sellPrice),
+                stripsCount: stCount,
+                stripPrice: stPrice,
+                stripsTotal: stCount * stPrice
             });
         }
     }
@@ -1013,7 +1269,7 @@
         const found = app.items.find(x => cleanText(x.barcode) === code);
         if (found) {
             document.getElementById('homeDrug').value = found.name;
-            document.getElementById('homeSellPrice').value = num(found.sellPrice);
+            document.getElementById('homeSellPrice').value = num(found.sellPrice || found.stripPrice);
             calcHomeSale();
         }
     }
@@ -1024,7 +1280,7 @@
         const found = app.items.find(x => cleanText(x.name).toLowerCase() === nm);
         if (found) {
             if (found.barcode) document.getElementById('homeBarcode').value = found.barcode;
-            document.getElementById('homeSellPrice').value = num(found.sellPrice);
+            document.getElementById('homeSellPrice').value = num(found.sellPrice || found.stripPrice);
             calcHomeSale();
         }
     }
@@ -1186,11 +1442,14 @@
         persist();
     }
 
-    /* 3. الأرشفة */
+    /* 3. الأرشفة وحساب الأشرطة والتعديل المباشر */
     function syncArchiveFormCalc() {
         const u = num(document.getElementById('arUnitCost').value);
         const q = Math.max(1, num(document.getElementById('arQty').value));
+        const stCount = num(document.getElementById('arStripsCount').value);
+        const stPrice = num(document.getElementById('arStripPrice').value);
         document.getElementById('arTotalCost').value = u * q;
+        document.getElementById('arStripsTotal').value = stCount * stPrice;
     }
 
     function addArchiveDrug(e) {
@@ -1204,6 +1463,8 @@
         const unitCost = num(document.getElementById('arUnitCost').value);
         const qty = Math.max(1, num(document.getElementById('arQty').value));
         const sellPrice = num(document.getElementById('arSellPrice').value);
+        const stripsCount = num(document.getElementById('arStripsCount').value);
+        const stripPrice = num(document.getElementById('arStripPrice').value);
 
         app.items.unshift({
             id: Date.now() + Math.random(),
@@ -1216,13 +1477,30 @@
             unitCost,
             qty,
             totalCost: unitCost * qty,
-            sellPrice
+            sellPrice,
+            stripsCount,
+            stripPrice,
+            stripsTotal: stripsCount * stripPrice
         });
 
         persist();
         e.target.reset();
+        document.getElementById('arStore').value = 'مذخر أدوية الفردوس';
         syncArchiveFormCalc();
         toast('تمت إضافة العلاج إلى الأرشفة');
+    }
+
+    function editArchiveRow(id, field, val) {
+        const item = app.items.find(x => String(x.id) === String(id));
+        if (!item) return;
+        item[field] = num(val);
+        item.totalCost = num(item.unitCost) * Math.max(1, num(item.qty));
+        item.stripsTotal = num(item.stripsCount) * num(item.stripPrice);
+        if (field === 'stripPrice' && num(item.stripPrice) > 0 && num(item.sellPrice) === 0) {
+            item.sellPrice = num(item.stripPrice);
+        }
+        persist();
+        toast('تم تحديث القيمة والمجموع');
     }
 
     function deleteArchiveItem(id) {
@@ -1240,31 +1518,40 @@
             String(x.barcode).toLowerCase().includes(q)
         );
 
+        document.getElementById('archiveCountTitle').textContent =
+            `جدول الأرشفة المرتب (${rows.length} مادة — تعديل مباشر للسعر والكمية والأشرطة)`;
+
         const body = document.getElementById('archiveBody');
         if (!rows.length) {
-            body.innerHTML = '<tr><td colspan="12" style="text-align:center; color:var(--muted);">لا توجد مواد في الأرشفة</td></tr>';
+            body.innerHTML = '<tr><td colspan="15" style="text-align:center; color:var(--muted);">لا توجد مواد في الأرشفة</td></tr>';
             return;
         }
 
-        body.innerHTML = rows.map((x, i) => `
-            <tr>
-                <td>${i + 1}</td>
-                <td><strong>${x.name}</strong></td>
-                <td>${x.barcode || '—'}</td>
-                <td>${x.company || '—'}</td>
-                <td>${x.store || '—'}</td>
-                <td>${x.mfgDate || '—'}</td>
-                <td>${x.expDate || '—'}</td>
-                <td>${num(x.unitCost).toLocaleString()}</td>
-                <td>${num(x.qty)}</td>
-                <td><strong>${num(x.totalCost).toLocaleString()}</strong></td>
-                <td><strong style="color:var(--ok);">${num(x.sellPrice).toLocaleString()}</strong></td>
-                <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="deleteArchiveItem('${x.id}')">✕</button></td>
-            </tr>
-        `).join('');
+        body.innerHTML = rows.map((x, i) => {
+            const stTot = num(x.stripsCount) * num(x.stripPrice);
+            return `
+                <tr>
+                    <td>${i + 1}</td>
+                    <td><strong>${x.name}</strong></td>
+                    <td>${x.barcode || '—'}</td>
+                    <td>${x.company || '—'}</td>
+                    <td>${x.store || '—'}</td>
+                    <td>${x.mfgDate || '—'}</td>
+                    <td>${x.expDate || '—'}</td>
+                    <td><input type="number" class="inline-num" value="${num(x.unitCost)}" min="0" onchange="editArchiveRow('${x.id}', 'unitCost', this.value)"></td>
+                    <td><input type="number" class="inline-num" value="${num(x.qty)}" min="0" onchange="editArchiveRow('${x.id}', 'qty', this.value)"></td>
+                    <td><strong>${num(x.totalCost).toLocaleString()}</strong></td>
+                    <td><input type="number" class="inline-num" value="${num(x.sellPrice)}" min="0" onchange="editArchiveRow('${x.id}', 'sellPrice', this.value)"></td>
+                    <td><input type="number" class="inline-num" value="${num(x.stripsCount)}" min="0" onchange="editArchiveRow('${x.id}', 'stripsCount', this.value)"></td>
+                    <td><input type="number" class="inline-num" value="${num(x.stripPrice)}" min="0" onchange="editArchiveRow('${x.id}', 'stripPrice', this.value)"></td>
+                    <td><strong style="color:var(--blue);">${stTot.toLocaleString()}</strong></td>
+                    <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="deleteArchiveItem('${x.id}')">✕</button></td>
+                </tr>
+            `;
+        }).join('');
     }
 
-    /* 4. خانة تحديد سعر البيع المرتبطة بالبيع */
+    /* 4. خانة خاصة بسعر البيع مرتبطة مباشرة بقسم البيع */
     function onSellPriceBarcode(val) {
         const found = app.items.find(x => cleanText(x.barcode) === cleanText(val));
         if (found) {
@@ -1316,7 +1603,7 @@
                 <td>${x.barcode || '—'}</td>
                 <td><strong>${x.name}</strong></td>
                 <td><strong style="color:var(--ok);">${num(x.sellPrice).toLocaleString()} د.ع</strong></td>
-                <td><input type="number" value="${num(x.sellPrice)}" min="0" style="max-width:120px;" onchange="updateDirectSellPrice('${x.id}', this.value)"></td>
+                <td><input type="number" class="inline-num" value="${num(x.sellPrice)}" min="0" onchange="updateDirectSellPrice('${x.id}', this.value)"></td>
             </tr>
         `).join('');
     }
