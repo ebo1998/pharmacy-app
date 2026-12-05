@@ -20,7 +20,7 @@
             --warn: #b45309;
             --bad: #dc2626;
             --font: 'Cairo', sans-serif;
-            --fs: 14px;
+            --fs: 12.5px;
         }
 
         [data-theme="dark"] {
@@ -51,55 +51,53 @@
             color: var(--ink);
             overflow-x: hidden;
             touch-action: pan-y;
-            padding-bottom: 54px;
-            line-height: 1.55;
+            padding-bottom: 44px;
+            line-height: 1.45;
         }
 
         header {
             background: linear-gradient(125deg, #0f172a, var(--accent-dark), var(--accent));
             color: #fff;
-            padding: 13px 14px;
+            padding: 10px 10px;
             position: sticky;
             top: 0;
             z-index: 250;
-            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
         }
 
         .head-row {
-            max-width: 1420px;
-            margin: 0 auto 10px;
+            max-width: 100%;
+            margin: 0 auto 7px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px;
+            gap: 6px;
         }
 
         .head-title h1 {
-            font-size: 1.06rem;
+            font-size: 0.96rem;
             font-weight: 800;
         }
 
         .head-title p {
-            font-size: 0.76rem;
-            opacity: 0.85;
+            font-size: 0.7rem;
+            opacity: 0.88;
         }
 
         .nav-tabs {
-            max-width: 1420px;
-            margin: 0 auto;
             display: flex;
             flex-wrap: wrap;
-            gap: 6px;
+            gap: 4px;
         }
 
         .tab-btn {
-            background: rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.14);
             color: #fff;
             border: 1px solid rgba(255, 255, 255, 0.24);
-            padding: 6px 11px;
-            border-radius: 9px;
-            font-size: 0.8rem;
+            padding: 5px 8px;
+            border-radius: 7px;
+            font-size: 0.72rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -111,9 +109,9 @@
         }
 
         .container {
-            max-width: 1420px;
-            margin: 14px auto;
-            padding: 0 10px;
+            max-width: 100%;
+            margin: 10px auto;
+            padding: 0 7px;
         }
 
         .section { display: none; }
@@ -122,10 +120,10 @@
         .card {
             background: var(--card);
             border: 1px solid var(--border);
-            border-radius: 13px;
-            padding: 14px;
-            margin-bottom: 14px;
-            box-shadow: 0 6px 20px -12px rgba(15, 23, 42, 0.15);
+            border-radius: 11px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 14px -10px rgba(15, 23, 42, 0.14);
         }
 
         .card-head {
@@ -133,54 +131,54 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-            padding-bottom: 8px;
+            gap: 6px;
+            margin-bottom: 9px;
+            padding-bottom: 6px;
             border-bottom: 1px solid var(--border);
         }
 
         .card-title {
-            font-size: 0.96rem;
+            font-size: 0.86rem;
             font-weight: 800;
             color: var(--accent);
         }
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
-            gap: 10px;
+            grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+            gap: 7px;
             align-items: end;
         }
 
         .field label {
             display: block;
-            font-size: 0.78rem;
+            font-size: 0.71rem;
             font-weight: 700;
             color: var(--muted);
-            margin-bottom: 4px;
+            margin-bottom: 3px;
         }
 
         input, select, textarea {
             width: 100%;
-            padding: 8px 10px;
-            border-radius: 9px;
+            padding: 6px 7px;
+            border-radius: 7px;
             border: 1px solid var(--border);
             background: var(--card-2);
             color: var(--ink);
-            font-size: 0.86rem;
+            font-size: 0.76rem;
         }
 
         .btn {
-            padding: 7px 12px;
+            padding: 6px 9px;
             border: none;
-            border-radius: 9px;
-            font-size: 0.82rem;
+            border-radius: 7px;
+            font-size: 0.74rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 5px;
+            gap: 4px;
         }
 
         .btn-accent { background: var(--accent); color: #fff; }
@@ -189,77 +187,83 @@
         .btn-warn { background: var(--warn); color: #fff; }
         .btn-bad { background: var(--bad); color: #fff; }
         .btn-ghost { background: var(--card-2); color: var(--ink); border: 1px solid var(--border); }
-        .btn-top { background: rgba(255, 255, 255, 0.15); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+        .btn-top { background: rgba(255, 255, 255, 0.16); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); padding: 4px 8px; font-size: 0.7rem; }
 
         .summary-strip {
             background: var(--card-2);
             border: 1.5px solid var(--accent);
-            border-radius: 11px;
-            padding: 10px 14px;
-            margin-top: 10px;
+            border-radius: 9px;
+            padding: 8px 10px;
+            margin-top: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
 
         .big-num {
-            font-size: 1.15rem;
+            font-size: 0.98rem;
             font-weight: 800;
             color: var(--ok);
         }
 
+        /* جداول مدمجة بالكامل بدون تمرير يمين ويسار */
         .table-box {
             width: 100%;
-            overflow-x: auto;
+            overflow-x: hidden;
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 8px;
         }
 
         table {
             width: 100%;
+            table-layout: fixed;
             border-collapse: collapse;
             text-align: right;
-            font-size: 0.82rem;
+            font-size: 0.68rem;
         }
 
         th {
             background: var(--card-2);
             color: var(--muted);
             font-weight: 800;
-            padding: 9px 10px;
+            padding: 6px 4px;
             border-bottom: 1.5px solid var(--border);
-            white-space: nowrap;
+            word-break: break-word;
+            overflow-wrap: anywhere;
         }
 
         td {
-            padding: 7px 9px;
+            padding: 5px 4px;
             border-bottom: 1px solid var(--border);
-            white-space: nowrap;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+            vertical-align: middle;
         }
 
         .inline-num {
-            width: 92px;
-            padding: 4px 6px;
-            font-size: 0.8rem;
-            border-radius: 7px;
+            width: 100%;
+            padding: 3px 3px;
+            font-size: 0.66rem;
+            border-radius: 5px;
+            text-align: center;
         }
 
         .alpha-row {
             display: flex;
             flex-wrap: wrap;
-            gap: 4px;
-            margin-bottom: 12px;
+            gap: 3px;
+            margin-bottom: 9px;
         }
 
         .alpha-btn {
-            padding: 4px 8px;
-            border-radius: 7px;
+            padding: 3px 6px;
+            border-radius: 6px;
             border: 1px solid var(--border);
             background: var(--card-2);
             color: var(--ink);
-            font-size: 0.78rem;
+            font-size: 0.68rem;
             font-weight: 700;
             cursor: pointer;
         }
@@ -274,9 +278,9 @@
             background: var(--card-2);
             border: 1px solid var(--border);
             border-right: 4px solid var(--warn);
-            border-radius: 10px;
-            padding: 11px;
-            margin-bottom: 10px;
+            border-radius: 9px;
+            padding: 8px;
+            margin-bottom: 8px;
         }
 
         .debt-top {
@@ -284,14 +288,14 @@
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 6px;
+            gap: 6px;
+            margin-bottom: 5px;
         }
 
         .pill {
-            padding: 2px 8px;
+            padding: 2px 6px;
             border-radius: 99px;
-            font-size: 0.75rem;
+            font-size: 0.66rem;
             font-weight: 700;
         }
 
@@ -299,33 +303,33 @@
         .pill-green { background: #dcfce7; color: #166534; }
 
         .hint-box {
-            margin-top: 8px;
-            font-size: 0.78rem;
+            margin-top: 7px;
+            font-size: 0.7rem;
             color: var(--muted);
             background: var(--card-2);
             border: 1px dashed var(--border);
-            border-radius: 8px;
-            padding: 8px 10px;
+            border-radius: 7px;
+            padding: 6px 8px;
         }
 
         footer {
             text-align: center;
-            padding: 16px 10px;
+            padding: 12px 8px;
             color: var(--muted);
-            font-size: 0.8rem;
+            font-size: 0.74rem;
             font-weight: 700;
         }
 
         .toast {
             position: fixed;
-            bottom: 14px;
+            bottom: 12px;
             left: 50%;
             transform: translateX(-50%);
             background: #0f172a;
             color: #fff;
-            padding: 9px 16px;
+            padding: 7px 14px;
             border-radius: 99px;
-            font-size: 0.82rem;
+            font-size: 0.76rem;
             font-weight: 700;
             z-index: 999;
             display: none;
@@ -343,43 +347,43 @@
     <div class="head-row">
         <div class="head-title">
             <h1>صيدليتي — حاسبة الصيدلية والمبيعات والأرشفة والباركود</h1>
-            <p>مواد قوائم الفردوس وآريس المفرغة بالكامل، حساب الأشرطة، تعديل الأسعار مباشرة، شركات الأدوية، وربط الإيميل</p>
+            <p>كل قوائم الفردوس وآريس المفرغة، تمرير عمودي فقط، وقسم تعديل مباشر للجداول والأسعار والأشرطة</p>
         </div>
-        <div style="display:flex; gap:6px;">
+        <div style="display:flex; gap:5px;">
             <button class="btn btn-top" onclick="window.print()">طباعة</button>
             <button class="btn btn-top" onclick="toggleTheme()">ليلي / نهاري</button>
         </div>
     </div>
 
     <nav class="nav-tabs">
-        <button class="tab-btn active" onclick="showSec('s-home', this)">1. الرئيسية والبيع والباركود</button>
+        <button class="tab-btn active" onclick="showSec('s-home', this)">1. البيع والباركود</button>
         <button class="tab-btn" onclick="showSec('s-sales', this)">2. سجل المبيعات</button>
-        <button class="tab-btn" onclick="showSec('s-archive', this)">3. الأرشفة والمواد والأشرطة</button>
-        <button class="tab-btn" onclick="showSec('s-sell-price', this)">4. تحديد وربط سعر البيع</button>
+        <button class="tab-btn" onclick="showSec('s-archive', this)">3. الأرشفة والأشرطة</button>
+        <button class="tab-btn" onclick="showSec('s-edit-panel', this)">4. تعديل الجداول والأسعار</button>
         <button class="tab-btn" onclick="showSec('s-debts', this)">5. الديون (أ - ي)</button>
-        <button class="tab-btn" onclick="showSec('s-account', this)">6. ربط الإيميل والمزامنة</button>
+        <button class="tab-btn" onclick="showSec('s-account', this)">6. الإيميل والنسخ</button>
     </nav>
 </header>
 
 <div class="container">
 
-    <!-- 1. الرئيسية: إدخال العلاج أو الباركود ليظهر العلاج وسعر البيع المرتبط + البيع -->
+    <!-- 1. الرئيسية: البيع والباركود -->
     <section id="s-home" class="section active">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">قسم البيع والباركود — اكتب الباركود أو اسم العلاج ليظهر لك فوراً</span>
+                <span class="card-title">قسم البيع والباركود</span>
                 <button class="btn btn-ghost" onclick="clearHomeSale()">تفريغ</button>
             </div>
 
             <div class="grid">
                 <div class="field">
                     <label>الباركود</label>
-                    <input type="text" id="homeBarcode" list="barcodeDatalist" placeholder="اكتب الباركود..." oninput="onBarcodeLookup(this.value)">
+                    <input type="text" id="homeBarcode" list="barcodeDatalist" placeholder="الباركود..." oninput="onBarcodeLookup(this.value)">
                     <datalist id="barcodeDatalist"></datalist>
                 </div>
                 <div class="field">
                     <label>اسم العلاج</label>
-                    <input type="text" id="homeDrug" list="drugDatalist" placeholder="اكتب اسم العلاج..." oninput="onDrugLookup(this.value)">
+                    <input type="text" id="homeDrug" list="drugDatalist" placeholder="اسم العلاج..." oninput="onDrugLookup(this.value)">
                     <datalist id="drugDatalist"></datalist>
                 </div>
                 <div class="field">
@@ -391,18 +395,17 @@
                     <input type="number" id="homeQty" min="1" value="1" oninput="calcHomeSale()">
                 </div>
                 <div class="field">
-                    <label>إضافة للبيع</label>
                     <button class="btn btn-ok" style="width:100%;" onclick="addToBasket()">إضافة للبيع</button>
                 </div>
             </div>
 
             <div class="summary-strip">
                 <div>
-                    <span style="font-size:0.8rem; color:var(--muted);">سعر البيع للعلاج:</span>
+                    <span style="font-size:0.72rem; color:var(--muted);">سعر البيع للعلاج:</span>
                     <div class="big-num" id="homePriceDisplay">0 د.ع</div>
                 </div>
                 <div>
-                    <span style="font-size:0.8rem; color:var(--muted);">مجموع هذه المادة:</span>
+                    <span style="font-size:0.72rem; color:var(--muted);">مجموع هذه المادة:</span>
                     <div class="big-num" id="homeTotalDisplay" style="color:var(--accent);">0 د.ع</div>
                 </div>
             </div>
@@ -418,13 +421,13 @@
                 <table>
                     <thead>
                         <tr>
-                            <th>#</th>
-                            <th>الباركود</th>
-                            <th>العلاج</th>
-                            <th>سعر البيع (د.ع)</th>
-                            <th>العدد</th>
-                            <th>المجموع (د.ع)</th>
-                            <th>حذف</th>
+                            <th style="width:8%;">#</th>
+                            <th style="width:16%;">الباركود</th>
+                            <th style="width:28%;">العلاج</th>
+                            <th style="width:15%;">سعر البيع</th>
+                            <th style="width:10%;">العدد</th>
+                            <th style="width:15%;">المجموع</th>
+                            <th style="width:8%;">حذف</th>
                         </tr>
                     </thead>
                     <tbody id="basketBody">
@@ -433,17 +436,17 @@
                 </table>
             </div>
 
-            <div class="summary-strip" style="margin-top:12px;">
+            <div class="summary-strip">
                 <div>
-                    <span style="font-size:0.82rem; color:var(--muted);">المجموع الكلي للبيع:</span>
+                    <span style="font-size:0.72rem; color:var(--muted);">المجموع الكلي للبيع:</span>
                     <div class="big-num" id="basketGrandTotal">0 د.ع</div>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                    <select id="payMode" onchange="toggleDebtorInput()" style="max-width:125px; font-weight:700;">
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                    <select id="payMode" onchange="toggleDebtorInput()" style="width:90px; font-weight:700;">
                         <option value="cash">نقد</option>
                         <option value="debt">دين</option>
                     </select>
-                    <input type="text" id="debtorInput" list="debtorDatalist" placeholder="اسم المديون..." style="display:none; max-width:190px;">
+                    <input type="text" id="debtorInput" list="debtorDatalist" placeholder="اسم المديون..." style="display:none; width:140px;">
                     <datalist id="debtorDatalist"></datalist>
                     <button class="btn btn-accent" onclick="completeSale()">إتمام البيع</button>
                 </div>
@@ -451,29 +454,28 @@
         </div>
     </section>
 
-    <!-- 2. سجل المبيعات بالتاريخ والوقت -->
+    <!-- 2. سجل المبيعات -->
     <section id="s-sales" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">قائمة المبيعات (التاريخ والوقت والعلاج والسعر)</span>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <input type="text" id="salesFilter" placeholder="بحث باسم العلاج أو الباركود أو التاريخ..." style="max-width:240px;" oninput="renderSales()">
-                    <button class="btn btn-bad" onclick="clearSales()">مسح سجل المبيعات</button>
+                <span class="card-title">سجل المبيعات</span>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; width:100%;">
+                    <input type="text" id="salesFilter" placeholder="بحث باسم العلاج أو التاريخ..." style="flex:1; min-width:160px;" oninput="renderSales()">
+                    <button class="btn btn-bad" onclick="clearSales()">مسح السجل</button>
                 </div>
             </div>
             <div class="table-box">
                 <table>
                     <thead>
                         <tr>
-                            <th>#</th>
-                            <th>التاريخ</th>
-                            <th>الوقت</th>
-                            <th>الباركود</th>
-                            <th>العلاج</th>
-                            <th>العدد</th>
-                            <th>السعر (د.ع)</th>
-                            <th>المجموع (د.ع)</th>
-                            <th>الدفع</th>
+                            <th style="width:7%;">#</th>
+                            <th style="width:16%;">التاريخ</th>
+                            <th style="width:14%;">الوقت</th>
+                            <th style="width:25%;">العلاج</th>
+                            <th style="width:9%;">العدد</th>
+                            <th style="width:12%;">السعر</th>
+                            <th style="width:14%;">المجموع</th>
+                            <th style="width:14%;">الدفع</th>
                         </tr>
                     </thead>
                     <tbody id="salesBody"></tbody>
@@ -482,65 +484,65 @@
         </div>
     </section>
 
-    <!-- 3. الأرشفة وحساب الأشرطة والتعديل المباشر -->
+    <!-- 3. الأرشفة وحساب الأشرطة -->
     <section id="s-archive" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">إضافة علاج إلى الأرشفة (تواريخ مباشرة، كل العلاجات، كل الشركات، وحساب الأشرطة)</span>
+                <span class="card-title">إضافة مادة إلى الأرشفة وحساب الأشرطة</span>
             </div>
             <form class="grid" onsubmit="addArchiveDrug(event)">
                 <div class="field" style="grid-column: span 2;">
-                    <label>اسم العلاج والجرعة</label>
-                    <input type="text" id="arName" list="allDrugsCatalogDatalist" required placeholder="اكتب أو اختر من قائمة العلاجات وجرعاتها...">
+                    <label>اسم المادة والجرعة</label>
+                    <input type="text" id="arName" list="allDrugsCatalogDatalist" required placeholder="اسم المادة أو العلاج...">
                     <datalist id="allDrugsCatalogDatalist"></datalist>
                 </div>
                 <div class="field">
                     <label>الباركود</label>
-                    <input type="text" id="arBarcode" placeholder="باركود العلاج">
+                    <input type="text" id="arBarcode" placeholder="باركود">
                 </div>
                 <div class="field">
                     <label>الشركة المنتجة</label>
-                    <input type="text" id="arCompany" list="allCompaniesDatalist" placeholder="اختر أو اكتب الشركة...">
+                    <input type="text" id="arCompany" list="allCompaniesDatalist" placeholder="الشركة...">
                     <datalist id="allCompaniesDatalist"></datalist>
                 </div>
                 <div class="field">
-                    <label>المذخر (مكان التسوق)</label>
-                    <input type="text" id="arStore" value="مذخر أدوية الفردوس" placeholder="اسم المذخر">
+                    <label>المذخر</label>
+                    <input type="text" id="arStore" value="مذخر أدوية الفردوس" placeholder="المذخر">
                 </div>
                 <div class="field">
-                    <label>تاريخ الصنع (كتابة مباشرة)</label>
+                    <label>تاريخ الصنع</label>
                     <input type="text" id="arMfgDate" placeholder="مثال: 2025-05">
                 </div>
                 <div class="field">
-                    <label>انتهاء الصلاحية (كتابة مباشرة)</label>
+                    <label>تاريخ الانتهاء</label>
                     <input type="text" id="arExpDate" placeholder="مثال: 01/08/2028">
                 </div>
                 <div class="field">
-                    <label>السعر المفرد (الجايبه من المذخر)</label>
+                    <label>السعر المفرد</label>
                     <input type="number" id="arUnitCost" min="0" value="0" oninput="syncArchiveFormCalc()">
                 </div>
                 <div class="field">
-                    <label>العدد / الكمية</label>
+                    <label>العدد</label>
                     <input type="number" id="arQty" min="1" value="1" oninput="syncArchiveFormCalc()">
                 </div>
                 <div class="field">
-                    <label>المجموع (العدد × السعر المفرد)</label>
+                    <label>المجموع</label>
                     <input type="number" id="arTotalCost" min="0" value="0" readonly style="font-weight:800; color:var(--accent);">
                 </div>
                 <div class="field">
-                    <label>سعر العلاج للبيع (مرتبط بالبيع)</label>
+                    <label>سعر البيع المرتبط</label>
                     <input type="number" id="arSellPrice" min="0" value="0">
                 </div>
                 <div class="field">
-                    <label>عدد الأشرطة (Strips)</label>
+                    <label>عدد الأشرطة</label>
                     <input type="number" id="arStripsCount" min="0" value="0" oninput="syncArchiveFormCalc()">
                 </div>
                 <div class="field">
-                    <label>سعر بيع الشريط الواحد</label>
+                    <label>سعر بيع الشريط</label>
                     <input type="number" id="arStripPrice" min="0" value="0" oninput="syncArchiveFormCalc()">
                 </div>
                 <div class="field">
-                    <label>مجموع الأشرطة (الأشرطة × سعر الشريط)</label>
+                    <label>مجموع الأشرطة</label>
                     <input type="number" id="arStripsTotal" min="0" value="0" readonly style="font-weight:800; color:var(--blue);">
                 </div>
                 <div class="field">
@@ -550,36 +552,29 @@
 
             <div class="hint-box">
                 <strong>اختيار سريع لعلاجات وجرعات:</strong>
-                <div id="drugQuickBar" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;"></div>
-                <strong style="display:block; margin-top:8px;">اختيار سريع للشركات (العراق، الأردن، الهند، ألمانيا، بريطانيا وغيرها):</strong>
-                <div id="companyQuickBar" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;"></div>
+                <div id="drugQuickBar" style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;"></div>
+                <strong style="display:block; margin-top:6px;">اختيار سريع للشركات (العراق، الأردن، الهند، ألمانيا، بريطانيا وغيرها):</strong>
+                <div id="companyQuickBar" style="display:flex; flex-wrap:wrap; gap:4px; margin-top:4px;"></div>
             </div>
         </div>
 
         <div class="card">
             <div class="card-head">
-                <span class="card-title" id="archiveCountTitle">جدول الأرشفة المرتب (مع تعديل مباشر للسعر والكمية والأشرطة)</span>
-                <input type="text" id="arFilter" placeholder="بحث باسم العلاج أو الشركة أو المذخر..." style="max-width:250px;" oninput="renderArchive()">
+                <span class="card-title" id="archiveCountTitle">جدول الأرشفة</span>
+                <input type="text" id="arFilter" placeholder="بحث باسم المادة أو الشركة أو المذخر..." style="width:100%;" oninput="renderArchive()">
             </div>
             <div class="table-box">
                 <table>
                     <thead>
                         <tr>
-                            <th>#</th>
-                            <th>اسم العلاج</th>
-                            <th>الباركود</th>
-                            <th>الشركة</th>
-                            <th>المذخر</th>
-                            <th>تاريخ الصنع</th>
-                            <th>انتهاء الصلاحية</th>
-                            <th>السعر المفرد</th>
-                            <th>العدد</th>
-                            <th>المجموع</th>
-                            <th>سعر البيع</th>
-                            <th>عدد الأشرطة</th>
-                            <th>سعر الشريط</th>
-                            <th>مجموع الأشرطة</th>
-                            <th>حذف</th>
+                            <th style="width:6%;">#</th>
+                            <th style="width:25%;">المادة / الشركة / المذخر</th>
+                            <th style="width:12%;">الانتهاء</th>
+                            <th style="width:12%;">السعر</th>
+                            <th style="width:10%;">العدد</th>
+                            <th style="width:13%;">المجموع</th>
+                            <th style="width:14%;">الأشرطة ومجموعها</th>
+                            <th style="width:8%;">تعديل/حذف</th>
                         </tr>
                     </thead>
                     <tbody id="archiveBody"></tbody>
@@ -588,46 +583,96 @@
         </div>
     </section>
 
-    <!-- 4. خانة خاصة بسعر البيع مرتبطة مباشرة بقسم البيع -->
-    <section id="s-sell-price" class="section">
+    <!-- 4. قسم التعديل الكامل للجداول والأسعار وربط سعر البيع -->
+    <section id="s-edit-panel" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">قسم تحديد سعر البيع (مرتبط مباشرة بقسم البيع الأول)</span>
+                <span class="card-title">قسم التعديل الكامل — اختر أو ابحث عن أي مادة وعدّل بياناتها وسعر بيعها وأشرطتها</span>
+            </div>
+
+            <div class="grid" style="margin-bottom:8px;">
+                <div class="field" style="grid-column: span 2;">
+                    <label>اختر المادة للتعديل</label>
+                    <select id="editSelectItem" onchange="loadSelectedItemIntoEditor(this.value)"></select>
+                </div>
+                <div class="field">
+                    <label>بحث سريع</label>
+                    <input type="text" id="editQuickSearch" placeholder="اكتب اسم المادة..." oninput="filterEditorSelect(this.value)">
+                </div>
             </div>
 
             <div class="grid">
+                <div class="field" style="grid-column: span 2;">
+                    <label>اسم المادة</label>
+                    <input type="text" id="edName">
+                </div>
                 <div class="field">
                     <label>الباركود</label>
-                    <input type="text" id="spBarcode" list="barcodeDatalist" placeholder="باركود العلاج..." oninput="onSellPriceBarcode(this.value)">
+                    <input type="text" id="edBarcode">
                 </div>
                 <div class="field">
-                    <label>اسم العلاج</label>
-                    <input type="text" id="spName" list="drugDatalist" placeholder="اسم العلاج..." oninput="onSellPriceName(this.value)">
+                    <label>الشركة المنتجة</label>
+                    <input type="text" id="edCompany" list="allCompaniesDatalist">
                 </div>
                 <div class="field">
-                    <label>سعر البيع المحدد (د.ع)</label>
-                    <input type="number" id="spPrice" min="0" value="0">
+                    <label>المذخر</label>
+                    <input type="text" id="edStore">
                 </div>
                 <div class="field">
-                    <button class="btn btn-accent" style="width:100%;" onclick="saveSellPriceLink()">حفظ وربط مع قسم البيع</button>
+                    <label>تاريخ الصنع</label>
+                    <input type="text" id="edMfgDate">
+                </div>
+                <div class="field">
+                    <label>تاريخ الانتهاء</label>
+                    <input type="text" id="edExpDate">
+                </div>
+                <div class="field">
+                    <label>السعر المفرد</label>
+                    <input type="number" id="edUnitCost" min="0" oninput="syncEditorCalc()">
+                </div>
+                <div class="field">
+                    <label>العدد</label>
+                    <input type="number" id="edQty" min="0" oninput="syncEditorCalc()">
+                </div>
+                <div class="field">
+                    <label>المجموع</label>
+                    <input type="number" id="edTotalCost" min="0" readonly style="font-weight:800; color:var(--accent);">
+                </div>
+                <div class="field">
+                    <label>سعر البيع (مرتبط بقسم البيع)</label>
+                    <input type="number" id="edSellPrice" min="0">
+                </div>
+                <div class="field">
+                    <label>عدد الأشرطة</label>
+                    <input type="number" id="edStripsCount" min="0" oninput="syncEditorCalc()">
+                </div>
+                <div class="field">
+                    <label>سعر الشريط الواحد</label>
+                    <input type="number" id="edStripPrice" min="0" oninput="syncEditorCalc()">
+                </div>
+                <div class="field">
+                    <label>مجموع الأشرطة</label>
+                    <input type="number" id="edStripsTotal" min="0" readonly style="font-weight:800; color:var(--blue);">
+                </div>
+                <div class="field">
+                    <button type="button" class="btn btn-accent" style="width:100%;" onclick="saveEditorChanges()">حفظ التعديل وربط البيع</button>
                 </div>
             </div>
         </div>
 
         <div class="card">
             <div class="card-head">
-                <span class="card-title">جدول أسعار البيع المرتبطة بالبيع</span>
-                <input type="text" id="spFilter" placeholder="بحث عن علاج أو باركود..." style="max-width:230px;" oninput="renderSellPricesTable()">
+                <span class="card-title">جدول تعديل أسعار البيع الفوري</span>
+                <input type="text" id="spFilter" placeholder="بحث عن مادة..." style="width:100%;" oninput="renderSellPricesTable()">
             </div>
             <div class="table-box">
                 <table>
                     <thead>
                         <tr>
-                            <th>#</th>
-                            <th>الباركود</th>
-                            <th>اسم العلاج</th>
-                            <th>سعر البيع المرتبط (د.ع)</th>
-                            <th>تحديث فوري</th>
+                            <th style="width:8%;">#</th>
+                            <th style="width:44%;">المادة</th>
+                            <th style="width:22%;">سعر البيع المرتبط</th>
+                            <th style="width:26%;">تعديل فوري</th>
                         </tr>
                     </thead>
                     <tbody id="sellPricesBody"></tbody>
@@ -644,7 +689,7 @@
             </div>
             <form class="grid" onsubmit="addDebtForm(event)">
                 <div class="field">
-                    <label>اسم المديون أو القروب</label>
+                    <label>الاسم أو القروب</label>
                     <input type="text" id="dName" required placeholder="الاسم أو القروب">
                 </div>
                 <div class="field">
@@ -668,42 +713,42 @@
         <div class="card">
             <div class="card-head">
                 <span class="card-title">حروف الديون من الألف إلى الياء</span>
-                <input type="text" id="dSearch" placeholder="بحث عن اسم أو قروب..." style="max-width:220px;" oninput="renderDebts()">
+                <input type="text" id="dSearch" placeholder="بحث عن اسم أو قروب..." style="width:100%;" oninput="renderDebts()">
             </div>
             <div class="alpha-row" id="alphaBar"></div>
             <div id="debtsArea"></div>
         </div>
     </section>
 
-    <!-- 6. ربط الإيميل ومزامنة السجلات عبر الأجهزة -->
+    <!-- 6. الإيميل والنسخ الاحتياطي -->
     <section id="s-account" class="section">
         <div class="card">
             <div class="card-head">
-                <span class="card-title">ربط الإيميل واستعادة السجلات من أي جهاز (موبايل / لابتوب / آيباد)</span>
+                <span class="card-title">ربط الإيميل والنسخ الاحتياطي</span>
             </div>
 
             <div class="grid">
                 <div class="field" style="grid-column: span 2;">
-                    <label>البريد الإلكتروني المرتبط بالسجلات</label>
+                    <label>البريد الإلكتروني</label>
                     <input type="email" id="linkedEmailInput" placeholder="example@gmail.com">
                 </div>
                 <div class="field">
-                    <button class="btn btn-accent" style="width:100%;" onclick="linkEmailAndSave()">ربط وحفظ السجلات للإيميل</button>
+                    <button class="btn btn-accent" style="width:100%;" onclick="linkEmailAndSave()">ربط وحفظ</button>
                 </div>
                 <div class="field">
-                    <button class="btn btn-blue" style="width:100%;" onclick="loadEmailRecords()">دخول واسترجاع سجلات الإيميل</button>
+                    <button class="btn btn-blue" style="width:100%;" onclick="loadEmailRecords()">استرجاع السجلات</button>
                 </div>
             </div>
 
-            <div class="summary-strip" style="margin-top:12px;">
+            <div class="summary-strip">
                 <div>
-                    <span style="font-size:0.8rem; color:var(--muted);">الإيميل المرتبط حالياً:</span>
-                    <div class="big-num" id="currentLinkedEmailText" style="font-size:1rem; color:var(--accent);">غير مرتبط</div>
+                    <span style="font-size:0.72rem; color:var(--muted);">الإيميل المرتبط حالياً:</span>
+                    <div class="big-num" id="currentLinkedEmailText" style="font-size:0.88rem; color:var(--accent);">غير مرتبط</div>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button class="btn btn-ok" onclick="exportBackupFile()">تصدير نسخة احتياطية (JSON)</button>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="btn btn-ok" onclick="exportBackupFile()">تصدير (JSON)</button>
                     <label class="btn btn-ghost" style="cursor:pointer;">
-                        استيراد نسخة (JSON)
+                        استيراد (JSON)
                         <input type="file" accept=".json,application/json" style="display:none;" onchange="importBackupFile(event)">
                     </label>
                 </div>
@@ -717,8 +762,8 @@
 <div id="toast" class="toast"></div>
 
 <script>
-    const KEY = 'ibrahim_pharmacy_linked_v10';
-    const EMAIL_VAULT_KEY = 'ibrahim_pharmacy_email_vault_v4';
+    const KEY = 'ibrahim_pharmacy_linked_v11';
+    const EMAIL_VAULT_KEY = 'ibrahim_pharmacy_email_vault_v5';
     const LETTERS = ["الكل", "أ", "ب", "ت", "ث", "ج", "ح", "خ", "د", "ذ", "ر", "ز", "س", "ش", "ص", "ض", "ط", "ظ", "ع", "غ", "ف", "ق", "ك", "ل", "م", "ن", "هـ", "و", "ي"];
 
     const ALL_COMPANIES = [
@@ -751,12 +796,13 @@
         "غلينمارك (Glenmark)",
         "تورنت (Torrent Pharma)",
         "دكتور ريدي (Dr. Reddy's)",
-        "ريبلك الألمانية (Repalek)",
+        "ريبلك الألمانية (Repalek / Replek Farm)",
         "دبل هيرز البريطانية (Doppelherz)",
         "سيغما (Sigma)",
-        "زينوفا (Zenova)",
-        "أفوكير (Avocare)",
-        "باو أكتيف (BioActive)",
+        "زينوفا (Zenova / Zynova)",
+        "أفوكير (Avocare / Avo Care)",
+        "باو أكتيف (BioActive / BioActiveT)",
+        "sanofi aventis",
         "Jamjoom Pharma",
         "ASTRAZENECA",
         "BAYER",
@@ -787,6 +833,9 @@
         "Alfayhaa",
         "PHARMALINE",
         "LINCOLN",
+        "Sterling / UK",
+        "Getz pharma",
+        "SERVIER",
         "Pfizer",
         "GSK",
         "Sanofi",
@@ -864,7 +913,7 @@
     }
 
     const SEED_ITEMS = [
-        // 1. مذخر أدوية الفردوس - قائمة 349132
+        // قائمة الفردوس 349132
         mkItem("f349132_1", "Aspirin-D 100mg (10 tab)", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/08/2028", 168, 50, 8400),
         mkItem("f349132_2", "coldin -d syrup", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 850, 10, 8500),
         mkItem("f349132_3", "DORMADIEM-D Cream", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/08/2028", 588, 20, 11760),
@@ -885,114 +934,304 @@
         mkItem("f349132_18", "WHI-FELZ OINTMENT", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/07/2028", 1334, 20, 26680),
         mkItem("f349132_19", "ZINC OXED-D ointment", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1334, 20, 26680),
 
-        // 2. مذخر أدوية الفردوس - قائمة 349127
+        // قائمة الفردوس 349127
         mkItem("f349127_1", "كولدين شراب الحياة", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 1375, 10, 13750),
         mkItem("f349127_2", "HAYADERM SKIN CREAM", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1368, 10, 13680),
         mkItem("f349127_3", "Hayadol 125 mg Syrup 100 ml", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 1403, 8, 11224),
         mkItem("f349127_4", "Hayadol 125 mg Syrup 100 ml", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 1403, 2, 2806),
         mkItem("f349127_5", "IBUPROFEN SYRUP HAYAT", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/01/2028", 1710, 10, 17100),
 
-        // 3. مذخر أدوية الفردوس - قائمة 342077 (صفحة 1: 1-34)
-        mkItem("f342077_1", "بارستول د", "", "مذخر أدوية الفردوس", "01/07/2028", 3762, 10, 37620),
-        mkItem("f342077_2", "باندج قهواي 10سم", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 7200, 4, 28800),
-        mkItem("f342077_3", "حب بارستول ازرق", "", "مذخر أدوية الفردوس", "01/06/2029", 3300, 14, 46200),
-        mkItem("f342077_4", "حفاضة اولويز ازرق", "TURKEY", "مذخر أدوية الفردوس", "01/07/2027", 1300, 12, 15600),
-        mkItem("f342077_5", "حافظة لسان", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 1333, 5, 6665),
-        mkItem("f342077_6", "راس ممة ثنائي", "CHINA", "مذخر أدوية الفردوس", "01/01/2030", 500, 10, 5000),
-        mkItem("f342077_7", "زنك كاستراويل 25 غم سامراء", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 1425, 25, 35625),
-        mkItem("f342077_8", "good سرنج انسولين 0.5", "good / Turkey", "مذخر أدوية الفردوس", "01/01/2030", 6900, 4, 27600),
-        mkItem("f342077_9", "كمام اسود صيني", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 1500, 5, 7500),
-        mkItem("f342077_10", "كمامة اطفال", "TURKEY", "مذخر أدوية الفردوس", "01/01/2028", 2500, 1, 2500),
-        mkItem("f342077_11", "لزقة الالام شفاء صيني", "unknown", "مذخر أدوية الفردوس", "01/12/2029", 371, 24, 8904),
-        mkItem("f342077_12", "لفاف ابيض باندجي 10 سم", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 3354, 4, 13416),
-        mkItem("f342077_13", "هايدرو فيال الازرق", "", "مذخر أدوية الفردوس", "01/01/2029", 1539, 20, 30780),
-        mkItem("f342077_14", "Acuaiss ULTRA ( 10 ml )", "DISOP / Spain", "مذخر أدوية الفردوس", "01/02/2029", 17055, 2, 34110),
-        mkItem("f342077_15", "Adol ( Paracetamol 250 mg ) 10 Supp", "Julphar", "مذخر أدوية الفردوس", "01/05/2027", 2332, 10, 23320),
-        mkItem("f342077_16", "Afrafast ( 30 Sachets )", "APC / IRAQ", "مذخر أدوية الفردوس", "01/03/2028", 9000, 10, 90000),
-        mkItem("f342077_17", "ALLERCEN 10MG (10AMP)", "ocean", "مذخر أدوية الفردوس", "01/10/2027", 6607, 4, 26428),
-        mkItem("f342077_18", "Anginovag Spray 10 ml", "ferrer / ESP", "مذخر أدوية الفردوس", "01/04/2028", 8512, 2, 17024),
-        mkItem("f342077_19", "Angiosar-Plus ( 160/5/12.5mg ) 30 tab", "Dar Al Dawa", "مذخر أدوية الفردوس", "01/11/2028", 15151, 5, 75755),
-        mkItem("f342077_20", "Aqdexa (10Ampoules)", "AQUALAB", "مذخر أدوية الفردوس", "01/05/2028", 5130, 6, 30780),
-        mkItem("f342077_21", "AS-Aslavox CREAM", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 544, 15, 8160),
-        mkItem("f342077_22", "AS-Betnosun cream", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 513, 15, 7695),
-        mkItem("f342077_23", "AS-Dermodeem Cream", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 493, 25, 12325),
-        mkItem("f342077_24", "AS-DERMODEEM OINTMENT", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 590, 25, 14750),
-        mkItem("f342077_25", "As-Fugidin Cream", "ASWAR", "مذخر أدوية الفردوس", "01/02/2028", 483, 15, 7245),
-        mkItem("f342077_26", "As-Hydrocortison Cream", "ASWAR", "مذخر أدوية الفردوس", "01/05/2027", 749, 15, 11235),
-        mkItem("f342077_27", "AS-NYESTOCORT OINTMENT", "ASWAR", "مذخر أدوية الفردوس", "01/09/2028", 1029, 25, 25725),
-        mkItem("f342077_28", "ASALORMINE SYRUP ASWAR", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 491, 20, 9820),
-        mkItem("f342077_29", "ASMAFORT ( Ketotifen 1 mg ) 100 ml", "Julphar", "مذخر أدوية الفردوس", "01/08/2028", 3250, 15, 48750),
-        mkItem("f342077_30", "ASWARFOCEN Ointment", "ASWAR", "مذخر أدوية الفردوس", "01/06/2029", 1406, 12, 16872),
-        mkItem("f342077_31", "Atacand 16 mg ( 28 tab ) اصلي", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/01/2028", 14295, 2, 28590),
-        mkItem("f342077_32", "Atacand 8 mg ( 28 tab ) اصلي", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/04/2028", 11028, 2, 22056),
-        mkItem("f342077_33", "Atacand Plus ( 16/12.5 mg ) 28 tab اصلي", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/07/2028", 14320, 2, 28640),
-        mkItem("f342077_34", "راس ممة ثنائي AVEAT", "AVEAT", "مذخر أدوية الفردوس", "01/01/2028", 1653, 10, 16530),
+        // قائمة الفردوس 349130 (1-14)
+        mkItem("f349130_1", "كبسول اموكسل 250 ملغ سامراء", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/07/2028", 1106, 30, 33180),
+        mkItem("f349130_2", "كريم بتنوسام د 15 غم سامراء", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1246, 10, 12460),
+        mkItem("f349130_3", "CAPTOSAM 25MG (30TAB)", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/10/2029", 1881, 3, 5643),
+        mkItem("f349130_4", "DESLORASAM 5MG SDI (20TAB)", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/08/2029", 2052, 5, 10260),
+        mkItem("f349130_5", "Famosam 20 mg ( 30 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/08/2029", 1779, 5, 8895),
+        mkItem("f349130_6", "Famosam 40 mg ( 30 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/02/2029", 2383, 5, 11915),
+        mkItem("f349130_7", "Lorasam 10mg (20tab)", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/01/2028", 1571, 5, 7855),
+        mkItem("f349130_8", "Samadol ALL IN ONE ( 20 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/11/2028", 1642, 10, 16420),
+        mkItem("f349130_9", "Samadol night ( 20 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/01/2028", 1653, 3, 4959),
+        mkItem("f349130_10", "Samadol night ( 20 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/03/2029", 1653, 7, 11571),
+        mkItem("f349130_11", "SAMAGRA 100mg ( 4 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/06/2029", 1574, 5, 7870),
+        mkItem("f349130_12", "Samalafil 20 mg ( 4 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/06/2028", 1881, 5, 9405),
+        mkItem("f349130_13", "Samalafil 5 mg ( 30 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/08/2029", 10203, 5, 51015),
+        mkItem("f349130_14", "SAMAPATALIN 135MG SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/06/2029", 1836, 10, 18360),
 
-        // 4. مذخر أدوية الفردوس - قائمة 342077 (صفحة 2: 35-73)
-        mkItem("f342077_35", "Azi-Once ( Azithromycin 200 mg ) 22.5 ml", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/11/2027", 5075, 5, 25375),
-        mkItem("f342077_36", "baby happy كل احجام", "CHINA", "مذخر أدوية الفردوس", "01/01/2030", 900, 20, 18000),
-        mkItem("f342077_37", "Bepanthen Cream ( 30 g )", "BAYER", "مذخر أدوية الفردوس", "01/06/2028", 5958, 5, 29790),
-        mkItem("f342077_38", "Bepanthen Protective Baby Oint ( 30 g )", "BAYER", "مذخر أدوية الفردوس", "01/10/2027", 5958, 5, 29790),
-        mkItem("f342077_39", "betnozum-D ointment", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2027", 555, 15, 8325),
-        mkItem("f342077_40", "Bordered Gause ( 10 x 15 )", "Zand Med", "مذخر أدوية الفردوس", "01/01/2027", 8833, 2, 17666),
-        mkItem("f342077_41", "Cefex ( Cefalexin 500 mg ) 10 cap", "MICRO", "مذخر أدوية الفردوس", "01/09/2028", 1129, 30, 33870),
-        mkItem("f342077_42", "كلوكوسلاين CISEN", "CISEN", "مذخر أدوية الفردوس", "01/07/2027", 1075, 10, 10750),
-        mkItem("f342077_43", "Dentagyl ( 20 tab ) Hikma", "HIKMA", "مذخر أدوية الفردوس", "01/09/2027", 8550, 10, 85500),
-        mkItem("f342077_44", "DIBASE 300.000 I.U. ( 2 amp )", "ABIOGEN", "مذخر أدوية الفردوس", "01/11/2028", 9994, 6, 59964),
-        mkItem("f342077_45", "Dologan Denk ( 20 tab ) Denk Pharma", "Denk Pharma", "مذخر أدوية الفردوس", "01/06/2029", 8158, 4, 32632),
-        mkItem("f342077_46", "Duphaston 10 mg ( 20 tab ) اصلي", "Abbott", "مذخر أدوية الفردوس", "01/09/2030", 11075, 3, 33225),
-        mkItem("f342077_47", "Euthyrox ( Levothyroxine 100 mcg ) 100 tab", "MERCK", "مذخر أدوية الفردوس", "01/12/2027", 10722, 5, 53610),
-        mkItem("f342077_48", "Euthyrox ( Levothyroxine 25 mcg ) 100 tab", "MERCK", "مذخر أدوية الفردوس", "01/12/2027", 4703, 5, 23515),
-        mkItem("f342077_49", "Euthyrox ( Levothyroxine 50 mcg ) 100 tab", "MERCK", "مذخر أدوية الفردوس", "01/01/2028", 7226, 5, 36130),
-        mkItem("f342077_50", "Exart Plus (80/12.5mg) 30 tab", "MADDOX Pharma", "مذخر أدوية الفردوس", "01/11/2028", 12329, 3, 36987),
-        mkItem("f342077_51", "folic acid 5mg eipico", "EIPICO", "مذخر أدوية الفردوس", "01/06/2028", 1283, 5, 6415),
-        mkItem("f342077_52", "folic acid 5mg eipico", "EIPICO", "مذخر أدوية الفردوس", "01/10/2028", 1283, 3, 3849),
-        mkItem("f342077_53", "Fusibact Oint 2% ( 15 g )", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/04/2029", 3030, 6, 18180),
-        mkItem("f342077_54", "gentamicin injection 80", "GLAND", "مذخر أدوية الفردوس", "01/06/2027", 3157, 3, 9471),
-        mkItem("f342077_55", "Glemax ( Glimepiride 4 mg ) 30 cap", "Joswe", "مذخر أدوية الفردوس", "01/02/2029", 6475, 2, 12950),
-        mkItem("f342077_56", "Glemax ( Glimepiride 6 mg ) 30 tab", "Joswe", "مذخر أدوية الفردوس", "01/10/2028", 13475, 4, 53900),
-        mkItem("f342077_57", "HyFresh Eye Drops ( 10 ml )", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/04/2029", 5544, 4, 22176),
-        mkItem("f342077_58", "Inaprol Fort ( Naproxen 500mg ) 20 tab", "BILIM", "مذخر أدوية الفردوس", "01/10/2028", 5544, 5, 27720),
-        mkItem("f342077_59", "Indomethacine-Medico 10 Supp", "MEDICO", "مذخر أدوية الفردوس", "01/11/2027", 2535, 8, 20280),
-        mkItem("f342077_60", "Katya ( 30/75 ) 63 tab", "STRAGEN / UK", "مذخر أدوية الفردوس", "01/10/2028", 21000, 2, 42000),
-        mkItem("f342077_61", "KETOHIST Syrup ( 100ml )", "Alfayhaa", "مذخر أدوية الفردوس", "01/02/2029", 1464, 10, 14640),
-        mkItem("f342077_62", "Ketonaz Shampoo ( 100 ml ) اصلي", "PHARMALINE", "مذخر أدوية الفردوس", "01/03/2030", 1800, 5, 9000),
-        mkItem("f342077_63", "LIDOCAINE 2% Injection 50ml LINCOLN", "LINCOLN", "مذخر أدوية الفردوس", "01/11/2028", 2255, 4, 9020),
-        mkItem("f342077_64", "Lofral ( Amlodipine 10 mg ) 30 tab", "acino / Switz", "مذخر أدوية الفردوس", "01/09/2027", 10858, 3, 32574),
-        mkItem("f342077_65", "Lofral ( Amlodipine 5 mg ) 30 tab", "acino / Switz", "مذخر أدوية الفردوس", "01/11/2027", 8675, 3, 26025),
-        mkItem("f342077_66", "MAXIPORE PLASTER 9X15CM", "CHINA", "مذخر أدوية الفردوس", "01/02/2028", 20125, 2, 40250),
-        mkItem("f342077_67", "Mebo Ointment ( 30 g )", "Julphar", "مذخر أدوية الفردوس", "01/05/2028", 8245, 4, 32980),
-        mkItem("f342077_68", "Minoxidil GREASY Shampoo ( 210ml ) Syria اخضر", "Arak / Syria", "مذخر أدوية الفردوس", "01/01/2030", 2280, 5, 11400),
-        mkItem("f342077_69", "Mobic 15 mg 30 tab", "Boehringer", "مذخر أدوية الفردوس", "01/08/2028", 13429, 4, 53716),
-        mkItem("f342077_70", "Mobic 7.5mg 30 tab", "Boehringer", "مذخر أدوية الفردوس", "01/12/2027", 9884, 4, 39536),
-        mkItem("f342077_71", "Myogesic ( 20 tab )", "Dar Al Dawa", "مذخر أدوية الفردوس", "01/02/2028", 2234, 5, 11170),
-        mkItem("f342077_72", "N.S 500ml PIONEER", "PIONEER", "مذخر أدوية الفردوس", "01/04/2029", 800, 10, 8000),
-        mkItem("f342077_73", "NAPRON ( Naproxen 500 mg ) 20 tab", "PIONEER", "مذخر أدوية الفردوس", "01/02/2029", 3271, 5, 16355),
+        // قائمة محل آريس 37337
+        mkItem("ares37337_1", "كحول اصلي 100 م", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 1250, 10, 12500),
+        mkItem("ares37337_2", "كمامة ازرق - كوثر نيوز", "كوثر نيوز", "محل آريس للمستلزمات الطبية والكوزمتك", "", 3599, 25, 89975),
 
-        // 5. مذخر أدوية الفردوس - قائمة 342077 (صفحة 3: 74-94)
-        mkItem("f342077_74", "NASTOCORT-D CREAM", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 1539, 25, 38475),
-        mkItem("f342077_75", "NEBILET ( Nebivolol 5 mg ) 28 tab", "MENARINI", "مذخر أدوية الفردوس", "01/07/2028", 23342, 2, 46684),
-        mkItem("f342077_76", "Nebilong ( Nebivolol 5 mg ) 30 tab", "MICRO", "مذخر أدوية الفردوس", "01/01/2029", 7623, 4, 30492),
-        mkItem("f342077_77", "NITROCEN 0.5MG (100TAB)", "ocean", "مذخر أدوية الفردوس", "01/10/2027", 7040, 2, 14080),
-        mkItem("f342077_78", "Normolute - N ( 20 tab )", "ASIA", "مذخر أدوية الفردوس", "01/10/2027", 10545, 1, 10545),
-        mkItem("f342077_79", "Olfen Patch ( 5 Q )", "acino / Switz", "مذخر أدوية الفردوس", "01/04/2028", 13203, 1, 13203),
-        mkItem("f342077_80", "Ovocept-LD 21 tab", "IRAN", "مذخر أدوية الفردوس", "01/10/2029", 1083, 5, 5415),
-        mkItem("f342077_81", "PROFILAR ( Ketotifen 1mg ) Syrup", "United / Jordan", "مذخر أدوية الفردوس", "01/11/2028", 2587, 10, 25870),
-        mkItem("f342077_82", "PROSPAN ( 100 ml ) Syrup", "ENGELHARD", "مذخر أدوية الفردوس", "01/10/2027", 5997, 10, 59966),
-        mkItem("f342077_83", "Pulmoxyl ( Amoxicillin 500 mg ) 10 cap", "MICRO", "مذخر أدوية الفردوس", "01/08/2028", 840, 100, 84000),
-        mkItem("f342077_84", "RINGER LACTATE 500ML EUROPA", "EUROPA", "مذخر أدوية الفردوس", "01/01/2028", 900, 10, 9000),
-        mkItem("f342077_85", "Sea Water Nasal Spray", "SUNLIFE", "مذخر أدوية الفردوس", "01/05/2027", 4960, 5, 24800),
-        mkItem("f342077_86", "Skinoren 20% Cream ( 30 g )", "LEO", "مذخر أدوية الفردوس", "01/10/2028", 12000, 4, 48000),
-        mkItem("f342077_87", "Sunya 20/75 mg ( 3x21 tab )", "STRAGEN / UK", "مذخر أدوية الفردوس", "01/03/2028", 19488, 2, 38976),
-        mkItem("f342077_88", "TRANSPARENT WOUND DRESS 9X20CM", "good / Turkey", "مذخر أدوية الفردوس", "01/01/2030", 12000, 2, 24000),
-        mkItem("f342077_89", "TUSSIDAD (cough suppressant) syrup 100ml", "Wadi Alrafidain", "مذخر أدوية الفردوس", "01/02/2028", 1300, 5, 6500),
-        mkItem("f342077_90", "TUSSIDAN SYRUP DIJLA فل", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/08/2028", 534, 5, 2670),
-        mkItem("f342077_91", "Uciderm Ointment ( 15 g )", "Philadelphia", "مذخر أدوية الفردوس", "01/09/2028", 2957, 12, 35484),
-        mkItem("f342077_92", "Xylex 10% Spray 50ml", "IRAN", "مذخر أدوية الفردوس", "01/04/2027", 3075, 4, 12300),
-        mkItem("f342077_93", "ZINC OXED-D ointment", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/05/2028", 1334, 25, 33350),
-        mkItem("f342077_94", "ZOMAX ( Azithromycin 200 mg ) 22.5ml", "HIKMA", "مذخر أدوية الفردوس", "01/09/2027", 5142, 5, 25710),
+        // قائمة الفردوس 349144 (صفحة 1: 1-32)
+        mkItem("f349144_1", "حب الدوسام 250 ملغ سامراء", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/05/2029", 1645, 50, 82250),
+        mkItem("f349144_2", "حب بارستول ازرق", "", "مذخر أدوية الفردوس", "01/06/2029", 3300, 8, 26400),
+        mkItem("f349144_3", "شراب كيتوفين الشرق الاوسط", "الشرق الاوسط", "مذخر أدوية الفردوس", "01/12/2027", 1095, 6, 6570),
+        mkItem("f349144_4", "alpha كحول طبي 250ml", "alpha / Turk", "مذخر أدوية الفردوس", "01/02/2030", 2013, 5, 10065),
+        mkItem("f349144_5", "SDI كريم بتنوسام 15 غم", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/01/2028", 661, 15, 9915),
+        mkItem("f349144_6", "كمام ابيض صيني 80", "CHINA", "مذخر أدوية الفردوس", "01/01/2028", 13000, 1, 13000),
+        mkItem("f349144_7", "BUTONG KN95 كمامة", "CHINA", "مذخر أدوية الفردوس", "01/02/2028", 3000, 1, 3000),
+        mkItem("f349144_8", "SDI مرهم بتنوسام", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/03/2027", 575, 15, 8625),
+        mkItem("f349144_9", "نستاتين حب", "IBN HAYYAN", "مذخر أدوية الفردوس", "01/07/2029", 2850, 3, 8550),
+        mkItem("f349144_10", "ACETAMOL DAY ( 20 Caplets )", "Alfayhaa", "مذخر أدوية الفردوس", "01/12/2027", 1799, 5, 8995),
+        mkItem("f349144_11", "Achea sinus (20tab)", "BRAWN", "مذخر أدوية الفردوس", "01/03/2027", 1953, 10, 19530),
+        mkItem("f349144_12", "Acretin ( Tretinoin 0.025% ) Cream 30 g", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/03/2028", 3767, 2, 7534),
+        mkItem("f349144_13", "Acretin ( Tretinoin 0.05% ) Cream 30 g", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/02/2028", 4474, 2, 8948),
+        mkItem("f349144_14", "AFRA VITAMIN C 500MG (10SACHETS)", "APC / IRAQ", "مذخر أدوية الفردوس", "01/04/2027", 1525, 3, 4575),
+        mkItem("f349144_15", "ALENDOMAX ( Alendronate 70 mg ) 4 cap", "Joswe", "مذخر أدوية الفردوس", "01/10/2028", 14320, 1, 14320),
+        mkItem("f349144_16", "Amaryl 2 mg ( 30 tab ) اصلي", "sanofi aventis", "مذخر أدوية الفردوس", "01/11/2028", 11233, 3, 33699),
+        mkItem("f349144_17", "Amikacin 100mg Vial EIPICO", "EIPICO", "مذخر أدوية الفردوس", "01/12/2028", 1632, 5, 8160),
+        mkItem("f349144_18", "Amikacin 500mg Vial EIPICO", "EIPICO", "مذخر أدوية الفردوس", "01/11/2028", 2225, 15, 33375),
+        mkItem("f349144_19", "AMOCLAN BID 400 mg Syrup ( 70 ml )", "HIKMA", "مذخر أدوية الفردوس", "01/04/2027", 7068, 2, 14136),
+        mkItem("f349144_20", "Amoxicillin Atb 500mg ( 20 cap )", "Antibiotice +a", "مذخر أدوية الفردوس", "01/03/2028", 3426, 1, 3426),
+        mkItem("f349144_21", "Amoxicillin Atb 500mg ( 20 cap )", "Antibiotice +a", "مذخر أدوية الفردوس", "01/03/2029", 3426, 1, 3426),
+        mkItem("f349144_22", "Angiosar-Plus ( 160/5/12.5mg ) 30 tab", "Dar Al Dawa", "مذخر أدوية الفردوس", "01/11/2028", 15151, 2, 30302),
+        mkItem("f349144_23", "Angizaar-H ( 30 tab )", "MICRO", "مذخر أدوية الفردوس", "01/11/2028", 6838, 8, 54704),
+        mkItem("f349144_24", "APIFEN ( Ibuprofen 400 mg ) 10 tab", "Ajanta", "مذخر أدوية الفردوس", "01/01/2030", 439, 40, 17560),
+        mkItem("f349144_25", "Aquasoft Cream ( 50 g )", "Ajanta", "مذخر أدوية الفردوس", "01/10/2028", 3745, 4, 14980),
+        mkItem("f349144_26", "Arthri Flex Cream ( 100 g )", "ADRIEN GAGNON", "مذخر أدوية الفردوس", "01/03/2028", 12711, 2, 25422),
+        mkItem("f349144_27", "AS-NYESTOCORT OINTMENT", "ASWAR", "مذخر أدوية الفردوس", "01/09/2028", 1397, 10, 13970),
+        mkItem("f349144_28", "AS-SPASMO ( 20 tab )", "ASWAR", "مذخر أدوية الفردوس", "01/05/2028", 1591, 10, 15910),
+        mkItem("f349144_29", "ASMAFORT ( Ketotifen 1 mg ) 100 ml", "Julphar", "مذخر أدوية الفردوس", "01/08/2028", 3250, 6, 19500),
+        mkItem("f349144_30", "Aspirin protect 100mg(20tab)", "BAYER", "مذخر أدوية الفردوس", "01/12/2027", 3135, 10, 31350),
+        mkItem("f349144_31", "ASWARMEBO OINTMENT 30G", "ASWAR", "مذخر أدوية الفردوس", "01/08/2028", 3600, 4, 14400),
+        mkItem("f349144_32", "Atacand 8 mg ( 28 tab ) اصلي", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/04/2028", 11028, 3, 33084),
 
-        // 6. محل آريس للمستلزمات الطبية والكوزمتك - قائمة 36423 (1-124)
+        // صفحة 2 من القائمة (33-73)
+        mkItem("p2_33", "Atacand Plus ( 16/12.5 mg ) 28 tab اصلي", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/07/2028", 14320, 2, 28640),
+        mkItem("p2_34", "AUROPODOX 200 mg ( 10 tab )", "AUROBINDO", "مذخر أدوية الفردوس", "01/06/2028", 5878, 2, 11756),
+        mkItem("p2_35", "Avo 3 ( 14 Sachets )", "Avo Care", "مذخر أدوية الفردوس", "01/05/2028", 19982, 3, 59946),
+        mkItem("p2_36", "Avomega Syrup 200 ml", "Avo Care", "مذخر أدوية الفردوس", "01/03/2028", 10990, 2, 21980),
+        mkItem("p2_37", "Avovag 30 ml Spray", "Avo Care", "مذخر أدوية الفردوس", "01/12/2027", 5828, 5, 29140),
+        mkItem("p2_38", "AYLIDE ( Glimepiride 4 mg ) 30 tab", "BioActiveT", "مذخر أدوية الفردوس", "01/06/2027", 7863, 5, 39315),
+        mkItem("p2_39", "Azi-Once forte 500mg(3tab)", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/02/2027", 4115, 10, 41150),
+        mkItem("p2_40", "B-GOOD PLASTER 5CM", "HONNES", "مذخر أدوية الفردوس", "01/10/2028", 720, 10, 7200),
+        mkItem("p2_41", "Baby-Cone Drops 30 ml", "ALGADEED", "مذخر أدوية الفردوس", "01/11/2027", 3386, 3, 10158),
+        mkItem("p2_42", "Bactiflox Neo 750 mg ( 10 tab )", "acino / Switz", "مذخر أدوية الفردوس", "01/03/2030", 14145, 4, 56580),
+        mkItem("p2_43", "Barrad Cold Gel ( 114 g ) اصلي", "HiGeen", "مذخر أدوية الفردوس", "01/02/2029", 4656, 3, 13968),
+        mkItem("p2_44", "Benzyl Benzoate 20% Cream 40g HAYAT/IRAQ", "HAYAT / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 2052, 4, 8208),
+        mkItem("p2_45", "Betasalek ointment 30g", "Replek Farm", "مذخر أدوية الفردوس", "01/02/2028", 5145, 2, 10290),
+        mkItem("p2_46", "BIO Zinco 20mg Vit C Syrup ( 150 ml )", "BioActiveT", "مذخر أدوية الفردوس", "01/10/2028", 5664, 2, 11328),
+        mkItem("p2_47", "Biolact Plus Zinc ( 10 Sachets )", "BioActiveT", "مذخر أدوية الفردوس", "01/09/2028", 11089, 4, 44356),
+        mkItem("p2_48", "Biscor ( Bisoprolol 5 mg ) 30 tab", "International", "مذخر أدوية الفردوس", "01/11/2027", 3696, 1, 3696),
+        mkItem("p2_49", "BRIMO ( Brimonidine Tartrate 0.2% ) 5 ml", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/04/2028", 9152, 1, 9152),
+        mkItem("p2_50", "CalciCare ( 30 tab )", "VITANE", "مذخر أدوية الفردوس", "01/01/2029", 9032, 2, 18064),
+        mkItem("p2_51", "Capotril 50 mg ( 20 tab )", "EIPICO", "مذخر أدوية الفردوس", "01/06/2027", 1591, 5, 7955),
+        mkItem("p2_52", "Cefex ( Cefalexin 500 mg ) 10 cap", "MICRO", "مذخر أدوية الفردوس", "01/09/2028", 1130, 20, 22600),
+        mkItem("p2_53", "Cefodox ( Cefpodoxime 200 mg ) 10 tab", "International", "مذخر أدوية الفردوس", "01/12/2027", 9220, 3, 27660),
+        mkItem("p2_54", "CIPOX 500mg ( 14 tab )", "BioActiveT", "مذخر أدوية الفردوس", "01/03/2029", 5653, 1, 5653),
+        mkItem("p2_55", "CIPOX 750mg ( 14 tab )", "BioActiveT", "مذخر أدوية الفردوس", "01/04/2030", 8664, 1, 8664),
+        mkItem("p2_56", "CIPROCORT EYE Drops ( 10ml )", "DIAMOND PHARMA", "مذخر أدوية الفردوس", "01/11/2027", 3750, 6, 22500),
+        mkItem("p2_57", "Clindacid-T 1% Gel ( 30 g )", "ALGADEED", "مذخر أدوية الفردوس", "01/11/2028", 4720, 3, 14160),
+        mkItem("p2_58", "Clindacid-T 1% Solution ( 30ml )", "ALGADEED", "مذخر أدوية الفردوس", "01/11/2028", 3591, 2, 7182),
+        mkItem("p2_59", "Clomid ( Clomifene Citrate 50 mg ) 10 tab", "sanofi aventis", "مذخر أدوية الفردوس", "01/08/2028", 8525, 1, 8525),
+        mkItem("p2_60", "Clopacin ( Clopidogrel 75 mg ) 28 tab", "acino / Switz", "مذخر أدوية الفردوس", "01/03/2029", 12986, 2, 25972),
+        mkItem("p2_61", "CLOTRILAB 10ML SOLUTION", "LABORATE", "مذخر أدوية الفردوس", "01/02/2028", 1954, 2, 3908),
+        mkItem("p2_62", "CO APROVEL ( 300/12.5mg ) 28 tab", "sanofi aventis", "مذخر أدوية الفردوس", "01/02/2028", 13903, 1, 13903),
+        mkItem("p2_63", "COLD-GEL 20 cap", "IRAN", "مذخر أدوية الفردوس", "01/02/2028", 1710, 15, 25650),
+        mkItem("p2_64", "Cole Vit D3 1000 (30 cap)", "Sterling / UK", "مذخر أدوية الفردوس", "01/08/2028", 8685, 4, 34740),
+        mkItem("p2_65", "Cole Vit D3 25.000 (15 cap)", "Sterling / UK", "مذخر أدوية الفردوس", "01/10/2027", 16285, 3, 48855),
+        mkItem("p2_66", "Cole Vit D3 50.000 ( 10 cap )", "Sterling / UK", "مذخر أدوية الفردوس", "01/10/2028", 13237, 3, 39711),
+        mkItem("p2_67", "Cole Vit D3 5000 I.U ( 30 cap )", "Sterling / UK", "مذخر أدوية الفردوس", "01/04/2028", 7863, 3, 23589),
+        mkItem("p2_68", "Collagen + C Syrup ( 473ml )", "NEOCELL / USA", "مذخر أدوية الفردوس", "01/09/2028", 13000, 1, 13000),
+        mkItem("p2_69", "Colona ( 20 tab )", "Rameda", "مذخر أدوية الفردوس", "01/05/2029", 3000, 10, 30000),
+        mkItem("p2_70", "COMBISAR ( 10/160 mg ) 28 tab", "BILIM", "مذخر أدوية الفردوس", "01/09/2027", 14766, 5, 73830),
+        mkItem("p2_71", "Contractubex Gel 20 g", "MERZ / Ger", "مذخر أدوية الفردوس", "01/06/2027", 8818, 1, 8818),
+        mkItem("p2_72", "CONTRACTUBEX GEL 50g", "MERZ / Ger", "مذخر أدوية الفردوس", "01/04/2027", 17625, 1, 17625),
+        mkItem("p2_73", "Corteza 20", "Joswe", "مذخر أدوية الفردوس", "01/10/2028", 14871, 1, 14871),
+
+        // صفحة 3 من القائمة (74-111)
+        mkItem("p3_74", "CUREFAST-O SYRUP 100ML", "hof pharma", "مذخر أدوية الفردوس", "01/08/2027", 2458, 10, 24578),
+        mkItem("p3_75", "Cyproheptadine BP 4mg ( 30 tab)", "MICRO", "مذخر أدوية الفردوس", "01/10/2028", 365, 15, 5475),
+        mkItem("p3_76", "Dapzin 10mg (30tab)", "MICRO", "مذخر أدوية الفردوس", "01/03/2027", 19874, 1, 19874),
+        mkItem("p3_77", "Dapzin M 10/1000mg", "MICRO", "مذخر أدوية الفردوس", "01/03/2028", 22743, 1, 22743),
+        mkItem("p3_78", "DAVIVOM 10/10MG (30TAB)", "DAVIS", "مذخر أدوية الفردوس", "01/01/2028", 10836, 2, 21672),
+        mkItem("p3_79", "Decozal 0.1% Nasal Spray", "API / Jordan", "مذخر أدوية الفردوس", "01/12/2028", 2515, 16, 40240),
+        mkItem("p3_80", "Desodine (Desloratadine 5mg)", "AQUALAB", "مذخر أدوية الفردوس", "01/06/2028", 2436, 5, 12180),
+        mkItem("p3_81", "DEWAX Ear Drops ( 10 ml )", "API / Jordan", "مذخر أدوية الفردوس", "01/11/2028", 2235, 6, 13410),
+        mkItem("p3_82", "Dexa TOBrom", "Rompharm", "مذخر أدوية الفردوس", "01/06/2027", 6905, 2, 13810),
+        mkItem("p3_83", "DIAMICRON MR ( Gliclazide 60mg ) 30 tab", "SERVIER", "مذخر أدوية الفردوس", "01/02/2029", 6121, 5, 30605),
+        mkItem("p3_84", "Doliprane ( Paracetamol 1000 mg ) 8 tab", "sanofi aventis", "مذخر أدوية الفردوس", "01/05/2028", 3673, 10, 36730),
+        mkItem("p3_85", "Doliprane ( Paracetamol 500mg ) 16 tab", "sanofi aventis", "مذخر أدوية الفردوس", "01/05/2028", 3990, 10, 39900),
+        mkItem("p3_86", "DOLO-650mg ( 10 tab )", "MICRO", "مذخر أدوية الفردوس", "01/03/2028", 7473, 1, 7473),
+        mkItem("p3_87", "Dologan Denk ( 20 tab ) Denk Pharma", "Denk Pharma", "مذخر أدوية الفردوس", "01/06/2029", 8158, 5, 40790),
+        mkItem("p3_88", "Dolomark Forte Cold & Flu ( 20 tab )", "Marksans", "مذخر أدوية الفردوس", "01/11/2028", 1497, 10, 14970),
+        mkItem("p3_89", "Dulcolax ( Bisacodyl 5 mg ) 30 tab", "unknown", "مذخر أدوية الفردوس", "01/09/2028", 4936, 2, 9872),
+        mkItem("p3_90", "dUO FLOZINA XR ( 10 mg / 1000 mg ) 28 Cap", "PYXUS", "مذخر أدوية الفردوس", "01/06/2027", 25445, 1, 25445),
+        mkItem("p3_91", "Duphalac ( 300 ml ) Abbott فل", "Abbott", "مذخر أدوية الفردوس", "01/08/2027", 7900, 2, 15800),
+        mkItem("p3_92", "E-MOX 500mg 16CAP", "EIPICO", "مذخر أدوية الفردوس", "01/03/2027", 1807, 5, 9035),
+        mkItem("p3_93", "Elastic Non -Woven 10 cm x 30 cm", "MED", "مذخر أدوية الفردوس", "01/09/2029", 14145, 1, 14145),
+        mkItem("p3_94", "Empadil-m 12.5 \\1000", "Ajanta", "مذخر أدوية الفردوس", "01/03/2028", 22572, 1, 22572),
+        mkItem("p3_95", "EMPATIN MXR (12.5/2.5/1000MG) 28TAB", "Getz pharma", "مذخر أدوية الفردوس", "01/02/2027", 29848, 1, 29848),
+        mkItem("p3_96", "EMPATIN MXR (25/5/1000MG) 28TAB", "Getz pharma", "مذخر أدوية الفردوس", "01/02/2027", 29848, 1, 29848),
+        mkItem("p3_97", "EMPIGET-M ( 12.5 + 1000mg ) 28 tab", "Getz pharma", "مذخر أدوية الفردوس", "01/03/2028", 13700, 4, 54800),
+        mkItem("p3_98", "EPIGENT 80mg ( 3 amp )", "EIPICO", "مذخر أدوية الفردوس", "01/10/2028", 1551, 5, 7755),
+        mkItem("p3_99", "Exart Plus ( 160 / 25mg ) 30 tab", "MADDOX Pharma", "مذخر أدوية الفردوس", "01/11/2028", 14765, 2, 29530),
+        mkItem("p3_100", "Exart Plus (80/12.5mg) 30 tab", "MADDOX Pharma", "مذخر أدوية الفردوس", "01/11/2028", 12329, 2, 24658),
+        mkItem("p3_101", "EXSARTZ 160MG (30TAB)", "MADDOX Pharma", "مذخر أدوية الفردوس", "01/07/2028", 14000, 3, 42000),
+        mkItem("p3_102", "EXSARTZ 80MG (30TAB)", "MADDOX Pharma", "مذخر أدوية الفردوس", "01/06/2028", 12341, 2, 24682),
+        mkItem("p3_103", "FASTUM Gel ( Ketoprofen 2.5% ) 50 g", "MENARINI", "مذخر أدوية الفردوس", "01/06/2028", 4528, 2, 9056),
+        mkItem("p3_104", "Feroglobin B12 ( 30 cap )", "VITABIOTICS", "مذخر أدوية الفردوس", "01/04/2029", 14000, 2, 28000),
+        mkItem("p3_105", "Fexofast ( Fexofenadine 120 mg ) 10 tab", "MICRO", "مذخر أدوية الفردوس", "01/02/2029", 1994, 5, 9970),
+        mkItem("p3_106", "Fexofast ( Fexofenadine 180 mg ) 10 tab", "MICRO", "مذخر أدوية الفردوس", "01/01/2029", 2591, 5, 12955),
+        mkItem("p3_107", "Flagyraz 3 Ovules", "RAZI / Syria", "مذخر أدوية الفردوس", "01/11/2028", 2246, 3, 6738),
+        mkItem("p3_108", "FOLIC ACID 400mg", "Cron", "مذخر أدوية الفردوس", "01/05/2028", 10858, 2, 21716),
+        mkItem("p3_109", "folic acid 5mg eipico", "EIPICO", "مذخر أدوية الفردوس", "01/08/2028", 1283, 10, 12830),
+        mkItem("p3_110", "FUCINE Ophthalmic Eye Oint ( 5 g )", "IBN HAYYAN", "مذخر أدوية الفردوس", "01/04/2028", 3080, 6, 18480),
+        mkItem("p3_111", "FURANTIL ( Nitrofurantoin 50mg ) 30 cap", "BioActiveT", "مذخر أدوية الفردوس", "01/01/2028", 6145, 2, 12290),
+
+        // صفحة 4 من القائمة (112-148)
+        mkItem("p4_112", "GAVISCON Original Aniseed ( 200 ml )", "England", "مذخر أدوية الفردوس", "01/03/2029", 5878, 4, 23512),
+        mkItem("p4_113", "GEM OMEGA 3 Salamon ( 30 soft ) T&D", "T&D", "مذخر أدوية الفردوس", "01/07/2028", 8000, 5, 40000),
+        mkItem("p4_114", "GHR Growth UP ( 30 tab )", "Avo Care", "مذخر أدوية الفردوس", "01/04/2028", 25643, 1, 25643),
+        mkItem("p4_115", "Glemax ( Glimepiride 4 mg ) 30 cap", "Joswe", "مذخر أدوية الفردوس", "01/05/2029", 6475, 2, 12950),
+        mkItem("p4_116", "Glomox (Amoxicillin 500mg) 100 Cap", "GLOBALPHA RMA", "مذخر أدوية الفردوس", "01/03/2029", 12203, 2, 24406),
+        mkItem("p4_117", "Glovit ( Multivitamins & Minerals ) 30 cap", "GLOBALPHA RMA", "مذخر أدوية الفردوس", "01/01/2029", 7770, 2, 15540),
+        mkItem("p4_118", "Glucophage ( Metformin 1000 mg ) 30 tab", "MERCK", "مذخر أدوية الفردوس", "01/05/2028", 6061, 3, 18183),
+        mkItem("p4_119", "Glucovance 500/2.5 mg ( 30 tab )", "MERCK", "مذخر أدوية الفردوس", "01/10/2027", 7241, 2, 14482),
+        mkItem("p4_120", "Glucovance 500/5 mg ( 30 tab )", "MERCK", "مذخر أدوية الفردوس", "01/03/2028", 8432, 4, 33728),
+        mkItem("p4_121", "Harrar Cream ( 100 g ) اصلي", "HiGeen", "مذخر أدوية الفردوس", "01/02/2029", 4656, 3, 13968),
+        mkItem("p4_122", "HAYANIL ( 20 tab )", "IBN HAYYAN", "مذخر أدوية الفردوس", "01/10/2028", 2125, 10, 21250),
+        mkItem("p4_123", "Hi Quin 2% Cream ( 30 g )", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/11/2027", 4389, 2, 8778),
+        mkItem("p4_124", "Hi Quin 4% Cream ( 30 g )", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/12/2027", 5360, 2, 10720),
+        mkItem("p4_125", "Hydrocortizon-D 15 g Cream", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/10/2028", 1129, 20, 22580),
+        mkItem("p4_126", "HyFresh Eye Drops ( 10 ml )", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/04/2029", 5544, 2, 11088),
+        mkItem("p4_127", "IBUTRA-P SYRUP 100ML", "NOVATRA PHARMA PLC", "مذخر أدوية الفردوس", "01/11/2028", 2250, 6, 13500),
+        mkItem("p4_128", "ICE COLOGNA 200ML SPRAY", "SIMYA", "مذخر أدوية الفردوس", "01/01/2029", 1250, 10, 12500),
+        mkItem("p4_129", "Inaprol Fort ( Naproxen 500mg ) 20 tab", "BILIM", "مذخر أدوية الفردوس", "01/11/2028", 5544, 5, 27720),
+        mkItem("p4_130", "IroVit ( Iron + Folic Acid ) 30 cap", "VITANE", "مذخر أدوية الفردوس", "01/07/2028", 7844, 1, 7844),
+        mkItem("p4_131", "IroVit Oral Drops 15ml", "VITANE", "مذخر أدوية الفردوس", "01/07/2028", 7697, 1, 7697),
+        mkItem("p4_132", "ISOSORBIDE 10mg ( 60 tab ) EIPICO", "EIPICO", "مذخر أدوية الفردوس", "01/02/2029", 2412, 2, 4824),
+        mkItem("p4_133", "Jedcorene ( 6 Sachets ) jedco", "Jedco / Saudi", "مذخر أدوية الفردوس", "01/05/2028", 1793, 5, 8965),
+        mkItem("p4_134", "JOY DENT GEL", "HEALTH WELL", "مذخر أدوية الفردوس", "01/12/2028", 3249, 4, 12996),
+        mkItem("p4_135", "Juvestaplus 50/1000", "joriver / Jordan", "مذخر أدوية الفردوس", "01/05/2028", 24999, 1, 24999),
+        mkItem("p4_136", "KIDS MULTI VITAMIN", "TURKEY", "مذخر أدوية الفردوس", "01/12/2027", 18411, 5, 92055),
+        mkItem("p4_137", "Kindifed 100 ml Syrup", "AL-KINDI", "مذخر أدوية الفردوس", "01/10/2028", 1819, 2, 3638),
+        mkItem("p4_138", "KITAMOL TAB", "forticraft", "مذخر أدوية الفردوس", "01/03/2029", 1000, 60, 60000),
+        mkItem("p4_139", "kombiglyze XR 5mg/1000mg 28 Tablets", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/04/2028", 41478, 1, 41478),
+        mkItem("p4_140", "Labset -100mg sanjivani", "SANJIVANI", "مذخر أدوية الفردوس", "01/07/2028", 6601, 4, 26404),
+        mkItem("p4_141", "Largopen ( Amoxicillin 500 mg ) 20 cap", "BILIM", "مذخر أدوية الفردوس", "01/09/2028", 3696, 4, 14784),
+        mkItem("p4_142", "Laritin ( Loratadine 10 mg ) 30 tab", "PIONEER", "مذخر أدوية الفردوس", "01/11/2028", 1710, 10, 17100),
+        mkItem("p4_143", "Lasix ( Furosemide 40 mg ) 20 tab", "sanofi aventis", "مذخر أدوية الفردوس", "01/08/2028", 2118, 3, 6354),
+        mkItem("p4_144", "LAYAL 5 mg ( 10tab )", "Joswe", "مذخر أدوية الفردوس", "01/04/2029", 4092, 1, 4092),
+        mkItem("p4_145", "Lipanthyl 200mg M ( 30 cap ) احمر", "Abbott", "مذخر أدوية الفردوس", "01/12/2028", 18498, 3, 55494),
+        mkItem("p4_146", "Lorax ( Loratadin 10 mg ) 10 tab", "Alfayhaa", "مذخر أدوية الفردوس", "01/08/2029", 890, 10, 8900),
+        mkItem("p4_147", "Loxim ( Meloxicam 7.5 mg ) 20 tab", "Ajanta", "مذخر أدوية الفردوس", "01/02/2029", 840, 4, 3360),
+        mkItem("p4_148", "Lucoz Crean 1%", "Ajanta", "مذخر أدوية الفردوس", "01/11/2027", 5878, 2, 11756),
+
+        // صفحة 5 من القائمة (149-188)
+        mkItem("p5_149", "MAMACARE MADDOX 30cap", "MADDOX Pharma", "مذخر أدوية الفردوس", "01/12/2027", 19600, 2, 39200),
+        mkItem("p5_150", "Megafen 525mg ( 20 tab )", "Rameda", "مذخر أدوية الفردوس", "01/11/2028", 2160, 4, 8640),
+        mkItem("p5_151", "Melacare Cream ( 15 g )", "Ajanta", "مذخر أدوية الفردوس", "01/10/2028", 3818, 4, 15272),
+        mkItem("p5_152", "Melacare Forte Cream ( 15 g )", "Ajanta", "مذخر أدوية الفردوس", "01/01/2028", 5477, 4, 21908),
+        mkItem("p5_153", "MERA 3 FORT (30TAB)", "MERA-SWITZ", "مذخر أدوية الفردوس", "01/01/2027", 7593, 1, 7593),
+        mkItem("p5_154", "METAFEN (200+325mg) 20tab", "POLPHARMA", "مذخر أدوية الفردوس", "01/03/2027", 4332, 2, 8664),
+        mkItem("p5_155", "Metoclopramide 10 mg ( 10 tab ) Ajanta", "Ajanta", "مذخر أدوية الفردوس", "01/11/2028", 150, 50, 7500),
+        mkItem("p5_156", "Microgynon ED(3&28Tabs)", "BAYER", "مذخر أدوية الفردوس", "01/07/2030", 7552, 4, 30208),
+        mkItem("p5_157", "Minocet 300mg", "Tabuk / KSA", "مذخر أدوية الفردوس", "01/03/2027", 11456, 4, 45824),
+        mkItem("p5_158", "Mixif ( Cefixime 400 mg ) 5 Cap", "Dar Al Dawa", "مذخر أدوية الفردوس", "01/04/2028", 3527, 5, 17635),
+        mkItem("p5_159", "Mycoheal ( Miconazole 400 mg ) 3 supp", "Dar Al Dawa", "مذخر أدوية الفردوس", "01/03/2029", 2822, 2, 5644),
+        mkItem("p5_160", "Mydocalm ( Tolperisone 150 mg ) 30 tab", "LABATEC PHARMA", "مذخر أدوية الفردوس", "01/07/2028", 14700, 2, 29400),
+        mkItem("p5_161", "NAPRON ( Naproxen 500 mg ) 20 tab", "PIONEER", "مذخر أدوية الفردوس", "01/02/2029", 3271, 4, 13084),
+        mkItem("p5_162", "naproxen 500 normon", "NORMON / ESP", "مذخر أدوية الفردوس", "01/03/2027", 12307, 1, 12307),
+        mkItem("p5_163", "NASTOCORT-D CREAM", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/09/2028", 1539, 15, 23085),
+        mkItem("p5_164", "Neuro-forte ( 20 tab )", "PIONEER", "مذخر أدوية الفردوس", "01/04/2028", 2936, 2, 5872),
+        mkItem("p5_165", "Newstar (160/10) 28 tab", "International", "مذخر أدوية الفردوس", "01/05/2028", 12804, 3, 38412),
+        mkItem("p5_166", "Nexium ( esomeprazol 40 mg ) 14 tab", "ASTRAZENECA", "مذخر أدوية الفردوس", "01/03/2028", 13850, 4, 55400),
+        mkItem("p5_167", "Norevet Plus 125 ml Syrup", "meiva", "مذخر أدوية الفردوس", "01/12/2027", 10830, 2, 21660),
+        mkItem("p5_168", "Norgest ( Norethisterone 5 mg ) 20 tab", "MICRO", "مذخر أدوية الفردوس", "01/02/2028", 3528, 5, 17640),
+        mkItem("p5_169", "NovoRapid اصلي", "Novo Nordisk", "مذخر أدوية الفردوس", "01/03/2028", 13350, 5, 66750),
+        mkItem("p5_170", "NutraMemory Booster 30cap", "Nutralic", "مذخر أدوية الفردوس", "01/04/2028", 22153, 1, 22153),
+        mkItem("p5_171", "NYSTAGRAM Cream ( 20 g )", "IBN HAYYAN", "مذخر أدوية الفردوس", "01/01/2029", 3625, 2, 7250),
+        mkItem("p5_172", "NYSTAGRAM Ointment ( 20 g )", "IBN HAYYAN", "مذخر أدوية الفردوس", "01/10/2028", 3990, 4, 15960),
+        mkItem("p5_173", "Onlefit ( Orlistat 120 mg ) 40 cap", "HIKMA", "مذخر أدوية الفردوس", "01/02/2028", 28000, 2, 56000),
+        mkItem("p5_174", "Oraclear BABY GEL", "unirex / Turk", "مذخر أدوية الفردوس", "01/01/2029", 3420, 3, 10260),
+        mkItem("p5_175", "Otrivin Baby Saline gsk", "Egypt", "مذخر أدوية الفردوس", "01/05/2028", 2565, 6, 15390),
+        mkItem("p5_176", "Painoxia ( Etoricoxib 60mg ) 20 tab", "PIONEER", "مذخر أدوية الفردوس", "01/02/2028", 5928, 2, 11856),
+        mkItem("p5_177", "PEPTOZ SUSPENSION 360ML", "Sukhtian", "مذخر أدوية الفردوس", "01/05/2029", 12691, 1, 12691),
+        mkItem("p5_178", "Permethrine 5% Cream ALPHA", "alpha / Turk", "مذخر أدوية الفردوس", "01/03/2028", 2166, 3, 6498),
+        mkItem("p5_179", "Pilex ( 60 tab )", "Himalaya", "مذخر أدوية الفردوس", "01/08/2028", 5055, 4, 20220),
+        mkItem("p5_180", "Piolac 3.3g/5ml Syrup", "PIONEER", "مذخر أدوية الفردوس", "01/04/2029", 2850, 4, 11400),
+        mkItem("p5_181", "Pioxone 500mg / I.M / I.V ( 1 Vial )", "PIONEER", "مذخر أدوية الفردوس", "01/07/2027", 1140, 10, 11400),
+        mkItem("p5_182", "Piroxicam 20 mg ( 10 cap )", "MICRO", "مذخر أدوية الفردوس", "01/04/2027", 374, 60, 22440),
+        mkItem("p5_183", "Plagerine ( Clopidogrel 75 mg ) 50 tab", "MICRO", "مذخر أدوية الفردوس", "01/04/2028", 8086, 3, 24258),
+        mkItem("p5_184", "Plaster 2.5 cm MY IPEK", "TURKEY", "مذخر أدوية الفردوس", "01/10/2027", 563, 20, 11260),
+        mkItem("p5_185", "Plavix 75mg ( 28 tab ) اصلي", "sanofi aventis", "مذخر أدوية الفردوس", "01/11/2028", 23547, 3, 70641),
+        mkItem("p5_186", "Pmol Fizz (Paracetamol 500mg) 20 eff", "Zynova", "مذخر أدوية الفردوس", "01/06/2027", 6578, 3, 19734),
+        mkItem("p5_187", "Potenza ( 10/160mg ) 30 tab", "Joswe", "مذخر أدوية الفردوس", "01/05/2028", 17250, 3, 51750),
+        mkItem("p5_188", "PREDNICORT 20mg ( 20 tab ) Pioneer", "PIONEER", "مذخر أدوية الفردوس", "01/02/2028", 3792, 3, 11376),
+
+        // صفحة 6 من القائمة (189-229)
+        mkItem("p6_189", "PRENATAL MAMACARE 30CAP", "life-on", "مذخر أدوية الفردوس", "01/10/2028", 13395, 1, 13395),
+        mkItem("p6_190", "PROCTO-CINOLONE Cream ( 20 g )", "MEDICO", "مذخر أدوية الفردوس", "01/04/2029", 2935, 6, 17610),
+        mkItem("p6_191", "PROCTO-CINOLONE Oint ( 20 g )", "MEDICO", "مذخر أدوية الفردوس", "01/04/2028", 3078, 6, 18468),
+        mkItem("p6_192", "Promax 0.05% ( 30 g ) Ointment", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/03/2028", 2681, 3, 8043),
+        mkItem("p6_193", "Pulmoxyl ( Amoxicillin 500 mg ) 10 cap", "MICRO", "مذخر أدوية الفردوس", "01/08/2028", 840, 100, 84000),
+        mkItem("p6_194", "PYLO-CURE (7X1) TAB", "Marksans", "مذخر أدوية الفردوس", "01/10/2028", 14621, 1, 14621),
+        mkItem("p6_195", "Referum Syrup", "Replek Farm", "مذخر أدوية الفردوس", "01/12/2028", 6498, 1, 6498),
+        mkItem("p6_196", "Rennie ( 96 tab )", "BAYER", "مذخر أدوية الفردوس", "01/11/2030", 6465, 6, 38790),
+        mkItem("p6_197", "Retane ( Isotretinoin 10 mg ) 30 cap", "ASIA", "مذخر أدوية الفردوس", "01/10/2027", 15048, 1, 15048),
+        mkItem("p6_198", "Retane ( Isotretinoin 20 mg ) 30 cap", "ASIA", "مذخر أدوية الفردوس", "01/10/2027", 24624, 1, 24624),
+        mkItem("p6_199", "Rozuvin 10mg ( 28 tab )", "BILIM", "مذخر أدوية الفردوس", "01/09/2027", 11256, 1, 11256),
+        mkItem("p6_200", "Rozuvin 20mg ( 28 tab ) Bilim", "BILIM", "مذخر أدوية الفردوس", "01/01/2028", 14068, 1, 14068),
+        mkItem("p6_201", "Savastan 49mg+51mg", "NABIQASIM", "مذخر أدوية الفردوس", "01/05/2027", 37099, 1, 37099),
+        mkItem("p6_202", "Sefarin 125 mg Syrup ( 50 ml )", "International", "مذخر أدوية الفردوس", "01/06/2027", 7609, 2, 15218),
+        mkItem("p6_203", "Sentry ( 130 tab ) CENTURY 21 ST", "CENTURY 21", "مذخر أدوية الفردوس", "01/10/2028", 22960, 2, 45920),
+        mkItem("p6_204", "SITAVIA Plus ( 50/1000mg ) 56 tab", "PIONEER", "مذخر أدوية الفردوس", "01/12/2028", 13650, 1, 13650),
+        mkItem("p6_205", "SITAVIA Plus ( 50/500mg ) 56 tab", "PIONEER", "مذخر أدوية الفردوس", "01/03/2028", 15425, 4, 61700),
+        mkItem("p6_206", "SLEZIN 15 ml drops", "Rompharm", "مذخر أدوية الفردوس", "01/05/2028", 7148, 2, 14296),
+        mkItem("p6_207", "SOLINAC-10mg", "MICRO", "مذخر أدوية الفردوس", "01/03/2029", 16897, 2, 33794),
+        mkItem("p6_208", "SPAZMOTEK PLUS ( 20 tab ) Bilim", "BILIM", "مذخر أدوية الفردوس", "01/12/2028", 5290, 5, 26450),
+        mkItem("p6_209", "Tada Plus ( 20mg+60mg ) 4 tab", "SP / Germany", "مذخر أدوية الفردوس", "01/10/2028", 7102, 2, 14204),
+        mkItem("p6_210", "TAVANIC 500 mg ( 7 tab ) اصلي", "sanofi aventis", "مذخر أدوية الفردوس", "01/10/2028", 22732, 1, 22732),
+        mkItem("p6_211", "Terolac Eye Drops", "COOPER", "مذخر أدوية الفردوس", "01/12/2027", 6136, 1, 6136),
+        mkItem("p6_212", "TETRACYCLEN-D OINTMENT", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/04/2028", 1026, 10, 10260),
+        mkItem("p6_213", "Tetracycline 1% eye Oint 3 g", "LABORATE", "مذخر أدوية الفردوس", "01/11/2027", 855, 20, 17100),
+        mkItem("p6_214", "Thrombo ASS 100 mg ( 30 tab )", "GEROT LANNACH", "مذخر أدوية الفردوس", "01/03/2027", 2939, 5, 14695),
+        mkItem("p6_215", "Tidilor 10 mg ( 10 tab )", "International", "مذخر أدوية الفردوس", "01/08/2029", 1125, 1, 1125),
+        mkItem("p6_216", "TREVIAMET XR 100+1000MG (28TAB)", "Getz pharma", "مذخر أدوية الفردوس", "01/01/2029", 21501, 1, 21501),
+        mkItem("p6_217", "TRIPLIXAM 10mg/2.5mg/5mg ( 30 tab )", "SERVIER", "مذخر أدوية الفردوس", "01/12/2028", 25875, 2, 51750),
+        mkItem("p6_218", "Ural 4 g ( 28 Sachets ) Abbott", "Abbott", "مذخر أدوية الفردوس", "01/01/2029", 12230, 1, 12230),
+        mkItem("p6_219", "Vental inhaler", "ADCO / Egypt", "مذخر أدوية الفردوس", "01/02/2029", 3400, 6, 20400),
+        mkItem("p6_220", "VERMX ( Albendazole 200 mg ) 10 ml", "BRAWN", "مذخر أدوية الفردوس", "01/02/2029", 918, 12, 11016),
+        mkItem("p6_221", "VITA A-Z 30TAB", "VITA", "مذخر أدوية الفردوس", "01/12/2027", 7852, 10, 78520),
+        mkItem("p6_222", "Vitadine Syrup ( 200ml )", "Sterling / UK", "مذخر أدوية الفردوس", "01/03/2028", 7973, 6, 47838),
+        mkItem("p6_223", "Winex ( Cefixime 100 mg ) 60 ml", "Tabuk / KSA", "مذخر أدوية الفردوس", "01/12/2026", 4507, 10, 45070),
+        mkItem("p6_224", "X-PLENDED EZ 20/10mg", "pharm evo", "مذخر أدوية الفردوس", "01/10/2027", 18468, 1, 18468),
+        mkItem("p6_225", "YeniClav 1000mg ( 10 tab )", "yeni Pharma", "مذخر أدوية الفردوس", "01/12/2027", 5190, 5, 25950),
+        mkItem("p6_226", "YeniClav 625mg ( 20 tab )", "yeni Pharma", "مذخر أدوية الفردوس", "01/12/2027", 6446, 5, 32230),
+        mkItem("p6_227", "ZAHA ( Azithromycin 500 mg ) 6 tab", "Ajanta", "مذخر أدوية الفردوس", "01/06/2028", 4040, 30, 121200),
+        mkItem("p6_228", "ZELOXIM ( Meloxicam 7.5 mg ) 10 tab", "BILIM", "مذخر أدوية الفردوس", "01/10/2028", 1619, 5, 8095),
+        mkItem("p6_229", "ZELOXIM FORT ( Meloxicam 15 mg ) 10 tab", "BILIM", "مذخر أدوية الفردوس", "01/04/2029", 1481, 5, 7405),
+
+        // صفحة 7 من القائمة (230-231)
+        mkItem("p7_230", "ZOMAX 500mg 3 tab", "HIKMA", "مذخر أدوية الفردوس", "01/04/2029", 5415, 4, 21660),
+        mkItem("p7_231", "ZYMPASS 20mg/10mg", "sanofi aventis", "مذخر أدوية الفردوس", "01/12/2028", 37688, 1, 37688),
+
+        // قائمة الفردوس 349838 (1-23)
+        mkItem("f349838_1", "Amaryl 4 mg ( 30 tab ) اصلي", "sanofi aventis", "مذخر أدوية الفردوس", "01/09/2028", 14660, 2, 29320),
+        mkItem("f349838_2", "Aprazole ( Omeprazole 20 mg ) 14 cap", "Ajanta", "مذخر أدوية الفردوس", "01/11/2028", 935, 10, 9350),
+        mkItem("f349838_3", "Aprazole ( Omeprazole 40 mg ) 14 cap", "Ajanta", "مذخر أدوية الفردوس", "01/01/2029", 1640, 10, 16400),
+        mkItem("f349838_4", "AS-ENTROS -TOP TAB", "ASWAR", "مذخر أدوية الفردوس", "01/06/2029", 2622, 6, 15732),
+        mkItem("f349838_5", "ASALORMINE SYRUP ASWAR", "ASWAR", "مذخر أدوية الفردوس", "01/04/2029", 590, 10, 5900),
+        mkItem("f349838_6", "Azi-Once ( Azithromycin 200 mg ) 22.5 ml", "Jamjoom Pharma", "مذخر أدوية الفردوس", "01/09/2028", 5660, 6, 33960),
+        mkItem("f349838_7", "BUETARIN-D SYEUP", "Dijla / IRAQ", "مذخر أدوية الفردوس", "01/06/2028", 513, 12, 6156),
+        mkItem("f349838_8", "CIPROLON ( Ciprofloxacin 500mg ) 10 tab", "HIKMA", "مذخر أدوية الفردوس", "01/03/2028", 2800, 5, 13999),
+        mkItem("f349838_9", "Coxib ( Celecoxib 200 mg ) 30 cap", "MICRO", "مذخر أدوية الفردوس", "01/12/2028", 3781, 5, 18905),
+        mkItem("f349838_10", "KALINOR ( 15 eff ) Desma", "Desma Pharma", "مذخر أدوية الفردوس", "01/06/2028", 10864, 6, 65184),
+        mkItem("f349838_11", "Klamoks BID ( 400/57 mg ) Syrup 70ml", "BILIM", "مذخر أدوية الفردوس", "01/04/2029", 5429, 5, 27145),
+        mkItem("f349838_12", "LOSAPRES PLUS ( 50/12.5mg ) 28 tab", "DEVA", "مذخر أدوية الفردوس", "01/01/2029", 6819, 3, 20457),
+        mkItem("f349838_13", "MEFLAM 500mg tab", "Ajanta", "مذخر أدوية الفردوس", "01/12/2028", 519, 60, 31140),
+        mkItem("f349838_14", "N.S 500ml PIONEER", "PIONEER", "مذخر أدوية الفردوس", "01/05/2029", 800, 6, 4800),
+        mkItem("f349838_15", "Neurorubine - forte ( 20 tab )", "acino / Switz", "مذخر أدوية الفردوس", "01/12/2027", 6518, 5, 32590),
+        mkItem("f349838_16", "PARACETOL 500mg ( 10 tab ) SDI", "SDI / IRAQ", "مذخر أدوية الفردوس", "01/06/2029", 317, 100, 31700),
+        mkItem("f349838_17", "Piax ( Clopidogrel 75 mg ) 28 tab", "Mylan", "مذخر أدوية الفردوس", "01/02/2028", 13879, 6, 83274),
+        mkItem("f349838_18", "PROSPAN ( 100 ml ) Syrup", "ENGELHARD", "مذخر أدوية الفردوس", "01/03/2028", 5997, 5, 29983),
+        mkItem("f349838_19", "Reliefast 50mg", "Wadi Alrafidain", "مذخر أدوية الفردوس", "01/12/2027", 7462, 6, 44772),
+        mkItem("f349838_20", "SURAXIM ( Cefixime 400 mg ) 6 cap", "United / Jordan", "مذخر أدوية الفردوس", "01/04/2028", 2475, 10, 24750),
+        mkItem("f349838_21", "TUSSIDAD (cough suppressant) syrup 100ml", "Wadi Alrafidain", "مذخر أدوية الفردوس", "01/02/2028", 1300, 6, 7800),
+        mkItem("f349838_22", "Visionlux Plus eye Drops ( 10 ml )", "NOVAX PHARMA", "مذخر أدوية الفردوس", "01/01/2029", 14621, 2, 29242),
+        mkItem("f349838_23", "ZAHA ( Azithromycin 200 mg ) 30 ml", "Ajanta", "مذخر أدوية الفردوس", "01/02/2029", 3249, 6, 19494),
+
+        // قائمة محل آريس 36423 (1-124)
         mkItem("ares_1", "كيس ادرار ميد", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 600, 5, 3000),
         mkItem("ares_2", "صابون اوتال كبريت للشعر و الجلد", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 750, 12, 9000),
         mkItem("ares_3", "كب علبة فارغة 100 غ", "", "محل آريس للمستلزمات الطبية والكوزمتك", "", 200, 20, 4000),
@@ -1129,13 +1368,14 @@
 
     let basket = [];
     let activeLetter = 'الكل';
+    let currentEditingId = null;
 
     function toast(msg) {
         const el = document.getElementById('toast');
         el.textContent = msg;
         el.style.display = 'block';
         clearTimeout(el._t);
-        el._t = setTimeout(() => { el.style.display = 'none'; }, 2300);
+        el._t = setTimeout(() => { el.style.display = 'none'; }, 2200);
     }
 
     function syncVaultByEmail() {
@@ -1193,8 +1433,7 @@
         document.getElementById('allCompaniesDatalist').innerHTML =
             ALL_COMPANIES.map(c => `<option value="${c}">`).join('');
 
-        const topDrugs = ALL_DRUGS_AND_DOSES.slice(0, 14);
-        document.getElementById('drugQuickBar').innerHTML = topDrugs.map(d =>
+        document.getElementById('drugQuickBar').innerHTML = ALL_DRUGS_AND_DOSES.slice(0, 12).map(d =>
             `<button type="button" class="alpha-btn" onclick="pickQuickDrug('${d.replace(/'/g, "\\'")}')">${d}</button>`
         ).join('');
 
@@ -1356,7 +1595,7 @@
                     <td>${it.sellPrice.toLocaleString()}</td>
                     <td>${it.qty}</td>
                     <td><strong>${it.total.toLocaleString()}</strong></td>
-                    <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="removeBasketItem(${it.id})">✕</button></td>
+                    <td><button class="btn btn-bad" style="padding:2px 5px;" onclick="removeBasketItem(${it.id})">✕</button></td>
                 </tr>
             `;
         }).join('');
@@ -1375,7 +1614,7 @@
         }
         const now = new Date();
         const dateStr = now.toISOString().slice(0, 10);
-        const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const timeStr = now.toLocaleTimeString('ar-IQ', { hour: '2-digit', minute: '2-digit' });
         const mode = document.getElementById('payMode').value;
         const debName = cleanText(document.getElementById('debtorInput').value);
 
@@ -1414,10 +1653,10 @@
     /* 2. سجل المبيعات */
     function renderSales() {
         const q = (document.getElementById('salesFilter').value || '').trim().toLowerCase();
-        const rows = app.sales.filter(s => !q || s.name.toLowerCase().includes(q) || String(s.barcode).toLowerCase().includes(q) || s.date.includes(q));
+        const rows = app.sales.filter(s => !q || s.name.toLowerCase().includes(q) || s.date.includes(q));
         const body = document.getElementById('salesBody');
         if (!rows.length) {
-            body.innerHTML = '<tr><td colspan="9" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة</td></tr>';
+            body.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد مبيعات مسجلة</td></tr>';
             return;
         }
         body.innerHTML = rows.map((s, i) => `
@@ -1425,7 +1664,6 @@
                 <td>${i + 1}</td>
                 <td>${s.date}</td>
                 <td>${s.time}</td>
-                <td>${s.barcode || '—'}</td>
                 <td><strong>${s.name}</strong></td>
                 <td>${s.qty}</td>
                 <td>${num(s.price).toLocaleString()}</td>
@@ -1442,7 +1680,7 @@
         persist();
     }
 
-    /* 3. الأرشفة وحساب الأشرطة والتعديل المباشر */
+    /* 3. الأرشفة وحساب الأشرطة */
     function syncArchiveFormCalc() {
         const u = num(document.getElementById('arUnitCost').value);
         const q = Math.max(1, num(document.getElementById('arQty').value));
@@ -1487,20 +1725,27 @@
         e.target.reset();
         document.getElementById('arStore').value = 'مذخر أدوية الفردوس';
         syncArchiveFormCalc();
-        toast('تمت إضافة العلاج إلى الأرشفة');
+        toast('تمت إضافة المادة إلى الأرشفة');
     }
 
     function editArchiveRow(id, field, val) {
         const item = app.items.find(x => String(x.id) === String(id));
         if (!item) return;
         item[field] = num(val);
-        item.totalCost = num(item.unitCost) * Math.max(1, num(item.qty));
+        item.totalCost = num(item.unitCost) * Math.max(0, num(item.qty));
         item.stripsTotal = num(item.stripsCount) * num(item.stripPrice);
         if (field === 'stripPrice' && num(item.stripPrice) > 0 && num(item.sellPrice) === 0) {
             item.sellPrice = num(item.stripPrice);
         }
         persist();
         toast('تم تحديث القيمة والمجموع');
+    }
+
+    function openItemInEditor(id) {
+        const editTabBtn = document.querySelectorAll('.tab-btn')[3];
+        showSec('s-edit-panel', editTabBtn);
+        document.getElementById('editSelectItem').value = String(id);
+        loadSelectedItemIntoEditor(id);
     }
 
     function deleteArchiveItem(id) {
@@ -1514,16 +1759,15 @@
             !q ||
             x.name.toLowerCase().includes(q) ||
             String(x.company).toLowerCase().includes(q) ||
-            String(x.store).toLowerCase().includes(q) ||
-            String(x.barcode).toLowerCase().includes(q)
+            String(x.store).toLowerCase().includes(q)
         );
 
         document.getElementById('archiveCountTitle').textContent =
-            `جدول الأرشفة المرتب (${rows.length} مادة — تعديل مباشر للسعر والكمية والأشرطة)`;
+            `جدول الأرشفة (${rows.length} مادة — تعديل مباشر بدون سحب أفقي)`;
 
         const body = document.getElementById('archiveBody');
         if (!rows.length) {
-            body.innerHTML = '<tr><td colspan="15" style="text-align:center; color:var(--muted);">لا توجد مواد في الأرشفة</td></tr>';
+            body.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد مواد</td></tr>';
             return;
         }
 
@@ -1532,53 +1776,90 @@
             return `
                 <tr>
                     <td>${i + 1}</td>
-                    <td><strong>${x.name}</strong></td>
-                    <td>${x.barcode || '—'}</td>
-                    <td>${x.company || '—'}</td>
-                    <td>${x.store || '—'}</td>
-                    <td>${x.mfgDate || '—'}</td>
+                    <td>
+                        <strong>${x.name}</strong>
+                        <div style="font-size:0.62rem; color:var(--muted);">${x.company || '—'} | ${x.store || '—'}</div>
+                    </td>
                     <td>${x.expDate || '—'}</td>
                     <td><input type="number" class="inline-num" value="${num(x.unitCost)}" min="0" onchange="editArchiveRow('${x.id}', 'unitCost', this.value)"></td>
                     <td><input type="number" class="inline-num" value="${num(x.qty)}" min="0" onchange="editArchiveRow('${x.id}', 'qty', this.value)"></td>
                     <td><strong>${num(x.totalCost).toLocaleString()}</strong></td>
-                    <td><input type="number" class="inline-num" value="${num(x.sellPrice)}" min="0" onchange="editArchiveRow('${x.id}', 'sellPrice', this.value)"></td>
-                    <td><input type="number" class="inline-num" value="${num(x.stripsCount)}" min="0" onchange="editArchiveRow('${x.id}', 'stripsCount', this.value)"></td>
-                    <td><input type="number" class="inline-num" value="${num(x.stripPrice)}" min="0" onchange="editArchiveRow('${x.id}', 'stripPrice', this.value)"></td>
-                    <td><strong style="color:var(--blue);">${stTot.toLocaleString()}</strong></td>
-                    <td><button class="btn btn-bad" style="padding:3px 7px;" onclick="deleteArchiveItem('${x.id}')">✕</button></td>
+                    <td>
+                        <div>شرائط: <input type="number" class="inline-num" style="width:46px; display:inline-block;" value="${num(x.stripsCount)}" min="0" onchange="editArchiveRow('${x.id}', 'stripsCount', this.value)"></div>
+                        <div>سعر: <input type="number" class="inline-num" style="width:52px; display:inline-block;" value="${num(x.stripPrice)}" min="0" onchange="editArchiveRow('${x.id}', 'stripPrice', this.value)"></div>
+                        <div style="color:var(--blue); font-weight:700;">م: ${stTot.toLocaleString()}</div>
+                    </td>
+                    <td>
+                        <button class="btn btn-blue" style="padding:2px 4px; margin-bottom:2px; width:100%;" onclick="openItemInEditor('${x.id}')">تعديل</button>
+                        <button class="btn btn-bad" style="padding:2px 4px; width:100%;" onclick="deleteArchiveItem('${x.id}')">✕</button>
+                    </td>
                 </tr>
             `;
         }).join('');
     }
 
-    /* 4. خانة خاصة بسعر البيع مرتبطة مباشرة بقسم البيع */
-    function onSellPriceBarcode(val) {
-        const found = app.items.find(x => cleanText(x.barcode) === cleanText(val));
-        if (found) {
-            document.getElementById('spName').value = found.name;
-            document.getElementById('spPrice').value = num(found.sellPrice);
+    /* 4. قسم التعديل الكامل وربط سعر البيع */
+    function populateEditorSelect(filterText = '') {
+        const q = cleanText(filterText).toLowerCase();
+        const filtered = app.items.filter(x => !q || x.name.toLowerCase().includes(q) || String(x.company).toLowerCase().includes(q));
+        const sel = document.getElementById('editSelectItem');
+        sel.innerHTML = filtered.map(x => `<option value="${x.id}">${x.name} (${x.store || '—'})</option>`).join('');
+        if (filtered.length) {
+            const target = filtered.find(x => String(x.id) === String(currentEditingId)) || filtered[0];
+            sel.value = String(target.id);
+            loadSelectedItemIntoEditor(target.id);
         }
     }
 
-    function onSellPriceName(val) {
-        const found = app.items.find(x => cleanText(x.name).toLowerCase() === cleanText(val).toLowerCase());
-        if (found) {
-            document.getElementById('spBarcode').value = found.barcode || '';
-            document.getElementById('spPrice').value = num(found.sellPrice);
-        }
+    function filterEditorSelect(val) {
+        populateEditorSelect(val);
     }
 
-    function saveSellPriceLink() {
-        const barcode = cleanText(document.getElementById('spBarcode').value);
-        const name = cleanText(document.getElementById('spName').value);
-        const sellPrice = num(document.getElementById('spPrice').value);
-        if (!name && !barcode) {
-            toast('اكتب اسم العلاج أو الباركود');
-            return;
-        }
-        upsertLinkedDrug({ name: name || barcode, barcode, sellPrice });
+    function loadSelectedItemIntoEditor(id) {
+        const item = app.items.find(x => String(x.id) === String(id));
+        if (!item) return;
+        currentEditingId = item.id;
+        document.getElementById('edName').value = item.name || '';
+        document.getElementById('edBarcode').value = item.barcode || '';
+        document.getElementById('edCompany').value = item.company || '';
+        document.getElementById('edStore').value = item.store || '';
+        document.getElementById('edMfgDate').value = item.mfgDate || '';
+        document.getElementById('edExpDate').value = item.expDate || '';
+        document.getElementById('edUnitCost').value = num(item.unitCost);
+        document.getElementById('edQty').value = num(item.qty);
+        document.getElementById('edSellPrice').value = num(item.sellPrice);
+        document.getElementById('edStripsCount').value = num(item.stripsCount);
+        document.getElementById('edStripPrice').value = num(item.stripPrice);
+        syncEditorCalc();
+    }
+
+    function syncEditorCalc() {
+        const u = num(document.getElementById('edUnitCost').value);
+        const q = num(document.getElementById('edQty').value);
+        const stCount = num(document.getElementById('edStripsCount').value);
+        const stPrice = num(document.getElementById('edStripPrice').value);
+        document.getElementById('edTotalCost').value = u * q;
+        document.getElementById('edStripsTotal').value = stCount * stPrice;
+    }
+
+    function saveEditorChanges() {
+        const item = app.items.find(x => String(x.id) === String(currentEditingId));
+        if (!item) return;
+        item.name = cleanText(document.getElementById('edName').value) || item.name;
+        item.barcode = cleanText(document.getElementById('edBarcode').value);
+        item.company = cleanText(document.getElementById('edCompany').value);
+        item.store = cleanText(document.getElementById('edStore').value);
+        item.mfgDate = cleanText(document.getElementById('edMfgDate').value);
+        item.expDate = cleanText(document.getElementById('edExpDate').value);
+        item.unitCost = num(document.getElementById('edUnitCost').value);
+        item.qty = num(document.getElementById('edQty').value);
+        item.totalCost = item.unitCost * item.qty;
+        item.sellPrice = num(document.getElementById('edSellPrice').value);
+        item.stripsCount = num(document.getElementById('edStripsCount').value);
+        item.stripPrice = num(document.getElementById('edStripPrice').value);
+        item.stripsTotal = item.stripsCount * item.stripPrice;
         persist();
-        toast('تم حفظ سعر البيع وربطه مع قسم البيع');
+        toast('تم حفظ التعديلات وربط سعر البيع');
     }
 
     function updateDirectSellPrice(id, val) {
@@ -1591,16 +1872,15 @@
 
     function renderSellPricesTable() {
         const q = (document.getElementById('spFilter').value || '').trim().toLowerCase();
-        const rows = app.items.filter(x => !q || x.name.toLowerCase().includes(q) || String(x.barcode).toLowerCase().includes(q));
+        const rows = app.items.filter(x => !q || x.name.toLowerCase().includes(q));
         const body = document.getElementById('sellPricesBody');
         if (!rows.length) {
-            body.innerHTML = '<tr><td colspan="5" style="text-align:center; color:var(--muted);">لا توجد أسعار بيع مسجلة</td></tr>';
+            body.innerHTML = '<tr><td colspan="4" style="text-align:center; color:var(--muted);">لا توجد مواد</td></tr>';
             return;
         }
         body.innerHTML = rows.map((x, i) => `
             <tr>
                 <td>${i + 1}</td>
-                <td>${x.barcode || '—'}</td>
                 <td><strong>${x.name}</strong></td>
                 <td><strong style="color:var(--ok);">${num(x.sellPrice).toLocaleString()} د.ع</strong></td>
                 <td><input type="number" class="inline-num" value="${num(x.sellPrice)}" min="0" onchange="updateDirectSellPrice('${x.id}', this.value)"></td>
@@ -1690,7 +1970,7 @@
         });
 
         if (!list.length) {
-            area.innerHTML = '<p style="text-align:center; color:var(--muted); padding:12px;">لا توجد أسماء مديونين أو قروبات ضمن هذا الحرف</p>';
+            area.innerHTML = '<p style="text-align:center; color:var(--muted); padding:10px;">لا توجد أسماء ضمن هذا الحرف</p>';
             return;
         }
 
@@ -1701,15 +1981,15 @@
                     <div class="debt-top">
                         <div>
                             <strong>${d.name}</strong>
-                            <span class="pill pill-green" style="margin-right:6px;">حرف: ${d.letter || guessLetter(d.name)}</span>
+                            <span class="pill pill-green" style="margin-right:4px;">حرف: ${d.letter || guessLetter(d.name)}</span>
                         </div>
-                        <div style="display:flex; gap:6px; align-items:center;">
+                        <div style="display:flex; gap:5px; align-items:center;">
                             <span class="pill ${bal > 0 ? 'pill-red' : 'pill-green'}">المطلوب: ${bal.toLocaleString()} د.ع</span>
-                            <button class="btn btn-ok" style="padding:3px 8px;" onclick="payDebt('${d.id}')">تسديد</button>
+                            <button class="btn btn-ok" style="padding:2px 6px;" onclick="payDebt('${d.id}')">تسديد</button>
                         </div>
                     </div>
                     ${d.logs.map(l => `
-                        <div style="font-size:0.8rem; display:flex; justify-content:space-between; padding:4px 0; border-top:1px solid var(--border);">
+                        <div style="font-size:0.72rem; display:flex; justify-content:space-between; padding:3px 0; border-top:1px solid var(--border);">
                             <span>${l.date} — ${l.note}</span>
                             <strong style="color:${num(l.amount) < 0 ? 'var(--ok)' : 'var(--bad)'};">${Math.abs(num(l.amount)).toLocaleString()} د.ع</strong>
                         </div>
@@ -1719,7 +1999,7 @@
         }).join('');
     }
 
-    /* 6. ربط الإيميل ومزامنة السجلات والنسخ الاحتياطي */
+    /* 6. الإيميل والنسخ الاحتياطي */
     function linkEmailAndSave() {
         const em = cleanText(document.getElementById('linkedEmailInput').value).toLowerCase();
         if (!em || !em.includes('@')) {
@@ -1796,6 +2076,7 @@
         document.getElementById('drugDatalist').innerHTML = app.items.map(x => `<option value="${x.name}">${x.barcode || ''}</option>`).join('');
         document.getElementById('linkedEmailInput').value = app.linkedEmail || '';
         document.getElementById('currentLinkedEmailText').textContent = app.linkedEmail || 'غير مرتبط';
+        populateEditorSelect(document.getElementById('editQuickSearch')?.value || '');
         renderArchive();
         renderSellPricesTable();
         renderSales();
