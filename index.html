@@ -1,1683 +1,1287 @@
 ```html
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="sage">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>iPharma Web — نظام إدارة الصيدلية المتكامل</title>
-  <!-- Google Fonts: Cairo -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>iPharma Web — صنع من قبل إبراهيم إسماعيل</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sageBg: '#9bb29e',
-            sagePanel: '#b3c8b5',
-            sageInput: '#c9dbc9',
-            sageBorder: '#849c87',
-            sageHover: '#a6bea8',
-            charcoal: '#1a221d',
-            charcoalHover: '#2b3830',
-            textDark: '#152019',
-            badgeYellow: '#f4dc3a',
-          },
-          fontFamily: {
-            cairo: ['Cairo', 'sans-serif'],
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
+    :root, [data-theme="sage"] {
+      --bg: #edf3ee;
+      --surface: #ffffff;
+      --surface-2: #e3ece5;
+      --border: #cbd8ce;
+      --text: #132218;
+      --text-muted: #4b6152;
+      --primary: #145338;
+      --primary-hover: #0f3e2a;
+      --primary-soft: #dcf0e4;
+      --accent: #10b981;
+      --yellow-bg: #fef08a;
+      --yellow-border: #eab308;
+      --yellow-text: #422006;
+      --shadow: 0 4px 18px -2px rgba(20, 83, 56, 0.07);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1110;
+      --surface: #131c1a;
+      --surface-2: #1b2824;
+      --border: #273833;
+      --text: #eef6f2;
+      --text-muted: #8ea99d;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-soft: #133126;
+      --accent: #34d399;
+      --yellow-bg: #422006;
+      --yellow-border: #ca8a04;
+      --yellow-text: #fef08a;
+      --shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+    }
+    [data-theme="emerald"] {
+      --bg: #ecfdf5;
+      --surface: #ffffff;
+      --surface-2: #d1fae5;
+      --border: #a7f3d0;
+      --text: #064e3b;
+      --text-muted: #047857;
+      --primary: #059669;
+      --primary-hover: #047857;
+      --primary-soft: #d1fae5;
+      --accent: #10b981;
+      --yellow-bg: #fef08a;
+      --yellow-border: #eab308;
+      --yellow-text: #422006;
+      --shadow: 0 4px 18px -2px rgba(5, 150, 105, 0.08);
+    }
+    [data-theme="ocean"] {
+      --bg: #f0f7ff;
+      --surface: #ffffff;
+      --surface-2: #e0f2fe;
+      --border: #bae6fd;
+      --text: #0c2340;
+      --text-muted: #4b6584;
+      --primary: #0284c7;
+      --primary-hover: #0369a1;
+      --primary-soft: #e0f2fe;
+      --accent: #38bdf8;
+      --yellow-bg: #fef08a;
+      --yellow-border: #eab308;
+      --yellow-text: #422006;
+      --shadow: 0 4px 18px -2px rgba(2, 132, 199, 0.08);
+    }
+    [data-theme="amber"] {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-2: #f3ebdf;
+      --border: #e5d6c1;
+      --text: #2c1d10;
+      --text-muted: #705740;
+      --primary: #b45309;
+      --primary-hover: #92400e;
+      --primary-soft: #fef3c7;
+      --accent: #d97706;
+      --yellow-bg: #fef08a;
+      --yellow-border: #ca8a04;
+      --yellow-text: #422006;
+      --shadow: 0 4px 18px -2px rgba(180, 83, 9, 0.08);
+    }
+
+    * { box-sizing: border-box; }
     body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #9bb29e;
-      color: #152019;
+      font-family: 'Tajawal', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    /* Custom scrollbar matching sage palette */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #9bb29e; }
-    ::-webkit-scrollbar-thumb { background: #6f8872; border-radius: 6px; }
-    ::-webkit-scrollbar-thumb:hover { background: #1a221d; }
-    .sage-card {
-      background-color: #b3c8b5;
-      border: 1px solid #849c87;
-      border-radius: 8px;
+    .bento {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
     }
-    .sage-input {
-      background-color: #c9dbc9;
-      border: 1px solid #7f9782;
-      color: #152019;
-      border-radius: 6px;
-      outline: none;
+    .yellow-box {
+      background: var(--yellow-bg);
+      border: 2px solid var(--yellow-border);
+      color: var(--yellow-text);
+      border-radius: 14px;
+      box-shadow: 0 4px 14px -2px rgba(234, 179, 8, 0.25);
     }
-    .sage-input:focus {
-      border-color: #1a221d;
-      background-color: #d6e5d6;
-    }
-    .btn-dark {
-      background-color: #1a221d;
-      color: #f3f7f3;
-      border-radius: 6px;
-      transition: background-color 0.15s ease;
-    }
-    .btn-dark:hover { background-color: #2b3830; }
-    .btn-outline {
-      background-color: #b3c8b5;
-      color: #152019;
-      border: 1px solid #6e8671;
-      border-radius: 6px;
-      transition: all 0.15s ease;
-    }
-    .btn-outline:hover { background-color: #c9dbc9; border-color: #1a221d; }
-    .nav-btn {
-      padding: 6px 10px;
-      border-radius: 6px;
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 9999px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--text-muted);
       white-space: nowrap;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
-    .nav-btn:hover { background-color: rgba(26, 34, 29, 0.12); }
-    .nav-btn.active {
-      background-color: #1a221d;
-      color: #ffffff;
-    }
-    table.ipharma-table {
+    .nav-pill:hover { background: var(--surface-2); color: var(--text); }
+    .nav-pill.active { background: var(--primary); color: #fff; box-shadow: 0 3px 10px -2px rgba(20,83,56,0.35); }
+    .inp {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 13px;
+      outline: none;
       width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
     }
-    table.ipharma-table th {
-      background-color: #a3baa5;
-      border: 1px solid #7f9782;
-      padding: 6px 8px;
+    .inp:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: #152019;
+      cursor: pointer;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
-    table.ipharma-table td {
-      background-color: #c9dbc9;
-      border: 1px solid #8fa792;
-      padding: 5px 6px;
-      color: #152019;
-    }
-    table.ipharma-table tr:hover td {
-      background-color: #d6e5d6;
-    }
-    table.ipharma-table tr.selected-row td {
-      background-color: #93b096 !important;
-      font-weight: 700;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-soft:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger { background: #dc2626; color: #fff; }
+    .btn-danger:hover { background: #b91c1c; }
+
+    body.landscape-wide { min-width: 1260px; overflow-x: auto; }
+
+    /* Print Engine */
+    #printArea { display: none; }
     @media print {
-      body * { visibility: hidden; }
-      #printArea, #printArea * { visibility: visible; }
+      body * { visibility: hidden !important; }
+      #printArea, #printArea * { visibility: visible !important; }
       #printArea {
-        position: absolute;
-        left: 0; top: 0; width: 100%;
-        background: white !important;
-        color: black !important;
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 12px;
+        z-index: 99999;
       }
     }
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body>
 
-  <!-- ======================= TOP NAVIGATION BAR ======================= -->
-  <header class="bg-[#a6bea8] border-b border-[#79917c] sticky top-0 z-40 shadow-sm">
-    <div class="flex flex-wrap items-center justify-between px-3 py-1.5 gap-2">
-      <!-- Right side: Exact RTL Navigation Links -->
-      <nav id="mainNav" class="flex flex-wrap items-center gap-1 overflow-x-auto">
-        <button data-page="home" class="nav-btn active flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1v-9.5z"/></svg>
-          الرئيسية
-        </button>
-        <button data-page="smart" class="nav-btn flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19h16M7 16V9m5 7V5m5 11v-4"/></svg>
-          لوحة المعلومات الذكية
-        </button>
-        <button data-page="kardex" class="nav-btn flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/></svg>
-          تتبع الصنف
-        </button>
-        <button data-page="basic" class="nav-btn flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          المعلومات الأساسية
-        </button>
-        <div class="relative group">
-          <button data-page="sales" class="nav-btn flex items-center gap-1">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
-            العمليات الأساسية 1
-          </button>
-          <div class="hidden group-hover:block absolute right-0 top-full bg-[#b3c8b5] border border-[#6e8671] rounded-md shadow-lg min-w-[160px] z-50 py-1">
-            <button onclick="navigate('sales')" class="w-full text-right px-3 py-1.5 text-sm hover:bg-[#1a221d] hover:text-white">قائمة المبيعات</button>
-            <button onclick="navigate('purchases')" class="w-full text-right px-3 py-1.5 text-sm hover:bg-[#1a221d] hover:text-white">قائمة المشتريات</button>
-            <button onclick="navigate('salesReturn')" class="w-full text-right px-3 py-1.5 text-sm hover:bg-[#1a221d] hover:text-white">استرجاع المبيعات</button>
-            <button onclick="navigate('purchaseReturn')" class="w-full text-right px-3 py-1.5 text-sm hover:bg-[#1a221d] hover:text-white">استرجاع المشتريات</button>
-          </div>
+  <!-- Top Pill Navbar -->
+  <header class="sticky top-0 z-40 px-3 py-2.5 backdrop-blur-md" style="background: color-mix(in srgb, var(--surface) 92%, transparent); border-bottom: 1px solid var(--border);">
+    <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigate('home')">
+        <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white shadow" style="background: linear-gradient(135deg, var(--primary), var(--accent));">
+          <i data-lucide="pill" class="w-5 h-5"></i>
         </div>
-        <div class="relative group">
-          <button data-page="cashbox" class="nav-btn flex items-center gap-1">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            العمليات الأساسية 2
-          </button>
-          <div class="hidden group-hover:block absolute right-0 top-full bg-[#b3c8b5] border border-[#6e8671] rounded-md shadow-lg min-w-[160px] z-50 py-1">
-            <button onclick="navigate('cashbox')" class="w-full text-right px-3 py-1.5 text-sm hover:bg-[#1a221d] hover:text-white">الصندوق</button>
-            <button onclick="navigate('ledger')" class="w-full text-right px-3 py-1.5 text-sm hover:bg-[#1a221d] hover:text-white">حسابات الشركات والمشترين</button>
-            <button onclick="navigate('medications')" class="w-full text-right px-3 py-1.5 text-sm hover:bg-[#1a221d] hover:text-white">معلومات الدواء</button>
-          </div>
+        <div>
+          <div class="font-black text-sm leading-tight">iPharma Web</div>
+          <div class="text-[10px] font-bold" style="color:var(--text-muted);" id="currentUserBadge">مدير النظام</div>
         </div>
-        <button data-page="reports1" class="nav-btn flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"/></svg>
-          تقرير 1
-        </button>
-        <button data-page="reports2" class="nav-btn flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-          تقرير 2
-        </button>
-        <button data-page="tools" class="nav-btn flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
-          الأدوات
-        </button>
-        <button data-page="users" class="nav-btn flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197"/></svg>
-          المستخدمين
-        </button>
-        <button onclick="openExitOptions()" class="nav-btn flex items-center gap-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-          خيارات الخروج
-        </button>
+      </div>
+
+      <!-- Nav Tabs -->
+      <nav class="flex items-center gap-1 overflow-x-auto max-w-full py-0.5" id="navTabs">
+        <button class="nav-pill active" data-page="home" onclick="navigate('home')"><i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i><span data-i18n="home">الرئيسية</span></button>
+        <button class="nav-pill" data-page="sales" onclick="navigate('sales')"><i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i><span data-i18n="sales">المبيعات</span></button>
+        <button class="nav-pill" data-page="purchases" onclick="navigate('purchases')"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i><span data-i18n="purchases">المشتريات</span></button>
+        <button class="nav-pill" data-page="medications" onclick="navigate('medications')"><i data-lucide="database" class="w-3.5 h-3.5"></i><span data-i18n="meds">معلومات الدواء</span></button>
+        <button class="nav-pill" data-page="cashbox" onclick="navigate('cashbox')"><i data-lucide="wallet" class="w-3.5 h-3.5"></i><span data-i18n="cashbox">الصندوق</span></button>
+        <button class="nav-pill" data-page="accounts" onclick="navigate('accounts')"><i data-lucide="users" class="w-3.5 h-3.5"></i><span data-i18n="accounts">الحسابات والديون</span></button>
+        <button class="nav-pill" data-page="analytics" onclick="navigate('analytics')"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span data-i18n="analytics">التقارير والذكاء</span></button>
+        <button class="nav-pill" data-page="printer" onclick="navigate('printer')"><i data-lucide="printer" class="w-3.5 h-3.5"></i><span data-i18n="printer">الطابعة والإعدادات</span></button>
       </nav>
-      <!-- Left side: Current User -->
-      <div class="flex items-center gap-2 text-xs font-bold bg-[#9bb29e] px-2.5 py-1 rounded border border-[#79917c]">
-        <span class="w-2 h-2 rounded-full bg-[#1a221d]"></span>
-        <span id="currentUserLabel">المستخدم الحالي: مدير النظام</span>
+
+      <!-- Quick Controls -->
+      <div class="flex items-center gap-1.5">
+        <button onclick="toggleLandscape()" class="btn btn-soft !py-1.5 !px-2.5 !text-xs" title="وضع العرض الكامل">
+          <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i><span class="hidden md:inline" data-i18n="landscape">عرض بالعرض</span>
+        </button>
+        <select id="themeSel" onchange="setTheme(this.value)" class="inp !w-auto !py-1.5 !px-2 !text-xs font-bold cursor-pointer">
+          <option value="sage">Sage Modern</option>
+          <option value="dark">Dark Obsidian</option>
+          <option value="emerald">Emerald Pro</option>
+          <option value="ocean">Ocean Blue</option>
+          <option value="amber">Warm Amber</option>
+        </select>
+        <select id="langSel" onchange="setLang(this.value)" class="inp !w-auto !py-1.5 !px-2 !text-xs font-bold cursor-pointer">
+          <option value="ar">العربية</option>
+          <option value="ckb">کوردی سۆرانی</option>
+          <option value="kmr">Kurdî Badînî</option>
+          <option value="tk">Türkmençe</option>
+          <option value="en">English</option>
+        </select>
       </div>
     </div>
   </header>
 
-  <!-- ======================= MAIN CONTENT ======================= -->
-  <main id="appContent" class="flex-1 p-3 max-w-[1600px] w-full mx-auto">
-    <!-- Dynamic Pages Rendered Here -->
-  </main>
+  <!-- Main Workspace -->
+  <main id="app" class="flex-1 max-w-[1680px] w-full mx-auto px-3 py-4"></main>
 
-  <!-- ======================= FOOTER ======================= -->
-  <footer class="bg-[#8ea691] border-t border-[#718a74] px-4 py-1.5 text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
-    <div>iPharma Web — <span class="font-bold">صنع من قبل إبراهيم إسماعيل</span></div>
-    <div id="footerClock" dir="ltr" class="font-mono"></div>
+  <!-- Footer -->
+  <footer class="mt-auto px-4 py-2.5 text-xs font-bold" style="background:var(--surface);border-top:1px solid var(--border);color:var(--text-muted);">
+    <div class="max-w-[1680px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span>iPharma Web — <strong style="color:var(--text);">صنع من قبل إبراهيم إسماعيل</strong></span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="saveStatus" class="text-emerald-600 font-bold">● حفظ تلقائي نشط</span>
+        <span id="liveClock" dir="ltr" class="font-mono"></span>
+      </div>
+    </div>
   </footer>
 
-  <!-- ======================= GLOBAL MODAL / TOAST ======================= -->
-  <div id="modalOverlay" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-    <div id="modalBox" class="bg-[#b3c8b5] border-2 border-[#1a221d] rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between bg-[#1a221d] text-white px-4 py-2.5">
-        <h3 id="modalTitle" class="font-bold text-sm">عنوان</h3>
-        <button onclick="closeModal()" class="text-white hover:text-[#f4dc3a] font-bold text-lg leading-none">&times;</button>
+  <!-- Modal -->
+  <div id="modalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-3 bg-black/50 backdrop-blur-sm">
+    <div id="modalCard" class="bento w-full max-w-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between px-4 py-3" style="border-bottom:1px solid var(--border);">
+        <h3 id="modalTitle" class="text-sm font-black"></h3>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full hover:bg-black/10 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <div id="modalBody" class="p-4"></div>
     </div>
   </div>
 
-  <!-- Toast Container -->
-  <div id="toastBox" class="fixed bottom-12 left-4 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+  <!-- Toast -->
+  <div id="toasts" class="fixed bottom-12 left-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Hidden Print Area -->
-  <div id="printArea" class="hidden"></div>
+  <!-- Print Area -->
+  <div id="printArea"></div>
 
-  <!-- ======================= APPLICATION LOGIC ======================= -->
   <script>
-    const STORAGE_KEY = 'ipharma_web_v1_data';
-    const MONTHS_AR = [
-      'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
-      'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'
-    ];
+    /* ======================= I18N ======================= */
+    const I18N = {
+      ar: { dir:'rtl', home:'الرئيسية', sales:'المبيعات', purchases:'المشتريات', meds:'معلومات الدواء', cashbox:'الصندوق', accounts:'الحسابات والديون', analytics:'التقارير والذكاء', printer:'الطابعة والإعدادات', landscape:'عرض بالعرض', confirm:'تأكيد نهائي', cancel:'إلغاء', yes:'نعم، تأكيد' },
+      ckb: { dir:'rtl', home:'سەرەکی', sales:'فرۆشتن', purchases:'کڕین', meds:'زانیاری دەرمان', cashbox:'سندوق', accounts:'هەژمار و قەرز', analytics:'شیکاری زیرەک', printer:'پرینتەر و ڕێکخستن', landscape:'شاشەی پان', confirm:'دڵنیاکردنەوەی کۆتایی', cancel:'پاشگەزبوونەوە', yes:'بەڵێ' },
+      kmr: { dir:'rtl', home:'Sereke', sales:'Firotin', purchases:'Kirîn', meds:'Agahîya Derman', cashbox:'Sindûq', accounts:'Hesab û Deyn', analytics:'Şîroveya Zîrek', printer:'Çapker', landscape:'Dîmena Pan', confirm:'Piştrastkirin', cancel:'Betal', yes:'Erê' },
+      tk: { dir:'ltr', home:'Ana Sayfa', sales:'Satış', purchases:'Alış', meds:'İlaç Bilgisi', cashbox:'Kasa', accounts:'Hesap ve Borç', analytics:'Akıllı Analiz', printer:'Yazıcı', landscape:'Yatay', confirm:'Son Onay', cancel:'İptal', yes:'Evet' },
+      en: { dir:'ltr', home:'Home', sales:'Sales POS', purchases:'Purchases', meds:'Drug Info', cashbox:'Cashbox', accounts:'Accounts & Debts', analytics:'Smart Analytics', printer:'Printer & Settings', landscape:'Landscape', confirm:'Final Confirmation', cancel:'Cancel', yes:'Confirm' }
+    };
 
-    function getDefaultDate(daysOffset = 0) {
-      const d = new Date('2026-12-18');
-      d.setDate(d.getDate() + daysOffset);
-      return d.toISOString().split('T')[0];
-    }
+    const STORE_KEY = 'ipharma_full_saas_v4';
+    const TODAY = '2026-12-18';
 
-    function createInitialState() {
-      const meds = [
-        { id: 1, name: 'NOGRIPPIN', scientific: 'Paracetamol + Chlorpheniramine', company: 'BIOFARMA', category: 'Tab', barcode: '869954601201', qty: 45, packSize: 2, strips: 90, buyCarton: 3000, buyStrip: 1500, sellCarton: 4500, sellStrip: 2250, expiry: '2027-08-15', batch: 'BG-2026-01', supplier: 'مذخر الرافدين' },
-        { id: 2, name: 'brilinta90', scientific: 'ticagrelor', company: 'astellas', category: 'Tab', barcode: '500045602345', qty: 18, packSize: 4, strips: 72, buyCarton: 42000, buyStrip: 10500, sellCarton: 52000, sellStrip: 13000, expiry: '2027-02-10', batch: 'AS-9912', supplier: 'مذخر بغداد الطبي' },
-        { id: 3, name: 'labset-100 (labetalol hydrochloride 100 mg) 30 tab', scientific: 'labetalol hydrochloride 100 mg', company: 'SAMA', category: 'Tab', barcode: '732183752317', qty: 12, packSize: 3, strips: 36, buyCarton: 9000, buyStrip: 3000, sellCarton: 12000, sellStrip: 4000, expiry: '2026-12-30', batch: 'LB-440', supplier: 'مذخر الرافدين' },
-        { id: 4, name: 'CRESTOR (Rosuvastatin 10mg) 28 tablet', scientific: 'ROSUVASTATIN 10 MG', company: 'ASTRAZENECA', category: 'Tab', barcode: '500045608812', qty: 30, packSize: 2, strips: 60, buyCarton: 16000, buyStrip: 8000, sellCarton: 21000, sellStrip: 10500, expiry: '2027-05-20', batch: 'AZ-7741', supplier: 'مذخر دجلة' },
-        { id: 5, name: 'Amlodipine 5 mg (28 tab) n', scientific: 'Amlodipine', company: 'ACCORD', category: 'Tab', barcode: '505556571011', qty: 55, packSize: 2, strips: 110, buyCarton: 4000, buyStrip: 2000, sellCarton: 6000, sellStrip: 3000, expiry: '2027-11-01', batch: 'AC-512', supplier: 'مذخر دجلة' },
-        { id: 6, name: 'Captopril 25 mg (20tab)', scientific: 'captopril', company: 'EIPICO', category: 'Tab', barcode: '622104501122', qty: 6, packSize: 2, strips: 12, buyCarton: 2500, buyStrip: 1250, sellCarton: 4000, sellStrip: 2000, expiry: '2026-12-10', batch: 'EP-2501', supplier: 'مذخر بغداد الطبي' },
-        { id: 7, name: 'captopril 50 mg (20TAB)', scientific: 'captopril', company: 'EIPICO', category: 'Tab', barcode: '622104501133', qty: 24, packSize: 2, strips: 48, buyCarton: 3000, buyStrip: 1500, sellCarton: 5000, sellStrip: 2500, expiry: '2027-04-12', batch: 'EP-5008', supplier: 'مذخر بغداد الطبي' },
-        { id: 8, name: 'Amlodipine 10 mg (28 tab) kl', scientific: 'Amlodipine', company: 'ACCORD', category: 'Tab', barcode: '505556571022', qty: 35, packSize: 2, strips: 70, buyCarton: 5000, buyStrip: 2500, sellCarton: 7500, sellStrip: 3750, expiry: '2027-09-18', batch: 'AC-102', supplier: 'مذخر دجلة' },
-        { id: 9, name: 'AS-ALDAMEN 250MG', scientific: 'Methyldopa 250', company: 'SDI', category: 'Tab', barcode: '629100200301', qty: 8, packSize: 3, strips: 24, buyCarton: 4500, buyStrip: 1500, sellCarton: 6750, sellStrip: 2250, expiry: '2027-01-25', batch: 'SD-250', supplier: 'مذخر الرافدين' },
-        { id: 10, name: 'ALCTONE (Spironolactone 50mg) 10 tab', scientific: 'Spironolactone', company: 'KAHIRA', category: 'Tab', barcode: '622111200901', qty: 20, packSize: 1, strips: 20, buyCarton: 3500, buyStrip: 3500, sellCarton: 5000, sellStrip: 5000, expiry: '2027-06-30', batch: 'KH-50', supplier: 'مذخر الرافدين' },
-        { id: 11, name: 'bizocand 5mg', scientific: 'bisoprolol fumarate', company: 'ULTRA MEDICA', category: 'Tab', barcode: '621100405511', qty: 40, packSize: 3, strips: 120, buyCarton: 6000, buyStrip: 2000, sellCarton: 9000, sellStrip: 3000, expiry: '2027-10-15', batch: 'UM-05', supplier: 'مذخر بغداد الطبي' },
-        { id: 12, name: 'Lisinopril 5 mg (28 tab)', scientific: 'lisinopril', company: 'ACCORD', category: 'Tab', barcode: '505556571099', qty: 4, packSize: 2, strips: 8, buyCarton: 3800, buyStrip: 1900, sellCarton: 5500, sellStrip: 2750, expiry: '2027-03-05', batch: 'AC-005', supplier: 'مذخر دجلة' },
-      ];
-
+    function defaultState() {
       return {
-        settings: {
-          pharmacyName: 'صيدلية iPharma النموذجية',
-          currency: 'IQD', // IQD | USD
-          exchangeRate: 1500,
-          currentUser: 'مدير النظام'
+        theme: 'sage',
+        lang: 'ar',
+        user: 'مدير النظام',
+        yellowNote: 'تنبيه: متابعة صلاحية Captopril 25mg وتأمين طلبية عاجلة لمادة Lisinopril 5mg.',
+        printer: {
+          mode: '80mm',
+          pharmacyName: 'صيدلية الشفاء النموذجية — iPharma',
+          phone: '0770 123 4567',
+          address: 'العراق — شارع الأطباء',
+          footer: 'شكراً لزيارتكم ونتمنى لكم الشفاء العاجل',
+          showBarcode: true,
+          showLogo: true
         },
-        medications: meds,
+        medications: [
+          { id: 1, barcode: '500045602345', name: 'brilinta90', scientific: 'Ticagrelor 90mg', company: 'ASTELLAS', category: 'Tab', pack: 4, strips: 96, qty: 24, bonus: 0, buyCarton: 42000, sellCarton: 52000, expiry: '2027-04-15', batch: 'AS-9912', notes: 'قلبية' },
+          { id: 2, barcode: '500045608812', name: 'CRESTOR 10mg', scientific: 'Rosuvastatin 10mg', company: 'ASTRAZENECA', category: 'Tab', pack: 2, strips: 64, qty: 32, bonus: 0, buyCarton: 16000, sellCarton: 21000, expiry: '2027-08-20', batch: 'AZ-7741', notes: 'كولسترول' },
+          { id: 3, barcode: '622104501122', name: 'Captopril 25mg', scientific: 'Captopril', company: 'EIPICO', category: 'Tab', pack: 2, strips: 12, qty: 6, bonus: 0, buyCarton: 2500, sellCarton: 4000, expiry: '2026-12-28', batch: 'EP-2501', notes: 'قريب الانتهاء' },
+          { id: 4, barcode: '622104501150', name: 'Captopril 50mg', scientific: 'Captopril', company: 'EIPICO', category: 'Tab', pack: 2, strips: 30, qty: 15, bonus: 0, buyCarton: 3200, sellCarton: 5000, expiry: '2027-05-12', batch: 'EP-5002', notes: '' },
+          { id: 5, barcode: '505556571011', name: 'Amlodipine 5mg', scientific: 'Amlodipine Besylate', company: 'ACCORD', category: 'Tab', pack: 2, strips: 100, qty: 50, bonus: 0, buyCarton: 4000, sellCarton: 6000, expiry: '2027-11-01', batch: 'AC-512', notes: 'ضغط' },
+          { id: 6, barcode: '869954601201', name: 'NOGRIPPIN', scientific: 'Paracetamol + Chlorpheniramine', company: 'BIOFARMA', category: 'Tab', pack: 2, strips: 90, qty: 45, bonus: 0, buyCarton: 3000, sellCarton: 4500, expiry: '2027-09-10', batch: 'BG-2601', notes: 'انفلونزا' },
+          { id: 7, barcode: '505556571099', name: 'Lisinopril 5mg', scientific: 'Lisinopril', company: 'ACCORD', category: 'Tab', pack: 2, strips: 8, qty: 4, bonus: 0, buyCarton: 3800, sellCarton: 5500, expiry: '2027-03-05', batch: 'AC-005', notes: 'كمية قليلة' },
+          { id: 8, barcode: '622111200901', name: 'ALCTONE 50mg', scientific: 'Spironolactone', company: 'KAHIRA', category: 'Tab', pack: 1, strips: 22, qty: 22, bonus: 0, buyCarton: 3500, sellCarton: 5000, expiry: '2027-06-30', batch: 'KH-50', notes: '' },
+          { id: 9, barcode: '621100405511', name: 'bizocand 5mg', scientific: 'Bisoprolol fumarate', company: 'ULTRA MEDICA', category: 'Tab', pack: 3, strips: 114, qty: 38, bonus: 0, buyCarton: 6000, sellCarton: 9000, expiry: '2027-10-15', batch: 'UM-05', notes: '' }
+        ],
+        trash: [],
         customers: [
           { id: 1, name: 'بيع نقدي', phone: '-', balance: 0 },
-          { id: 2, name: 'أحمد كريم علي', phone: '07701234567', balance: 45000 },
-          { id: 3, name: 'فاطمة حسن', phone: '07809876543', balance: 18500 },
+          { id: 2, name: 'أحمد العراقي', phone: '07701112233', balance: 45000 },
+          { id: 3, name: 'سارة حسن', phone: '07804445566', balance: 0 }
         ],
         suppliers: [
-          { id: 1, name: 'مذخر الرافدين', phone: '07710001122', balance: 250000 },
-          { id: 2, name: 'مذخر بغداد الطبي', phone: '07810002233', balance: 180000 },
-          { id: 3, name: 'مذخر دجلة', phone: '07500003344', balance: 0 },
+          { id: 1, name: 'مذخر الرافدين', phone: '07709998877', balance: 250000 },
+          { id: 2, name: 'مذخر بغداد الطبي', phone: '07802223344', balance: 0 }
         ],
-        doctors: [
-          { id: 1, name: 'د. محمد العزاوي', specialty: 'باطنية وقلبية' },
-          { id: 2, name: 'د. سارة العبيدي', specialty: 'أطفال' },
-        ],
-        reps: [
-          { id: 1, name: 'حسين جاسم', company: 'مذخر الرافدين' },
-          { id: 2, name: 'زينب علي', company: 'ASTRAZENECA' },
-        ],
-        users: [
-          { id: 1, name: 'مدير النظام', role: 'مدير كامل الصلاحيات', status: 'نشط' },
-          { id: 2, name: 'صيدلي مناوب', role: 'مبيعات ومخزون', status: 'نشط' },
-        ],
-        favorites: [2, 4, 1, 5, 11],
+        doctors: ['عام / بدون طبيب', 'د. علي الكاظمي', 'د. نور الهدى'],
+        reps: ['بدون مندوب', 'مندوب الشركة الأول', 'كريم محمد'],
         salesInvoices: [],
         purchaseInvoices: [],
-        salesReturns: [],
-        purchaseReturns: [],
-        kardex: meds.map(m => ({
-          id: Date.now() + m.id,
-          date: '2026-12-01',
-          medId: m.id,
-          medName: m.name,
-          type: 'رصيد افتتاحي',
-          qtyIn: m.qty,
-          qtyOut: 0,
-          balance: m.qty,
-          note: 'إدخال أولي للنظام'
-        })),
         cashbox: [
-          { id: 1, date: '2026-12-18', type: 'إيداع افتتاحي', inAmount: 500000, outAmount: 0, note: 'رصيد الصندوق الافتتاحي' }
+          { id: 1, date: TODAY, desc: 'رصيد الصندوق الافتتاحي', type: 'in', amount: 1000000 }
         ],
-        // 4 Parked Sales & Purchase Invoices
+        showBuyPrice: false,
         activeSalesTab: 1,
-        salesDrafts: {
-          1: { customerId: 1, doctorId: '', repId: '', currency: 'IQD', rate: 1500, date: '2026-12-18', cash: true, showBuy: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: [] },
-          2: { customerId: 1, doctorId: '', repId: '', currency: 'IQD', rate: 1500, date: '2026-12-18', cash: true, showBuy: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: [] },
-          3: { customerId: 1, doctorId: '', repId: '', currency: 'IQD', rate: 1500, date: '2026-12-18', cash: true, showBuy: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: [] },
-          4: { customerId: 1, doctorId: '', repId: '', currency: 'IQD', rate: 1500, date: '2026-12-18', cash: true, showBuy: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: [] },
+        salesTabs: {
+          1: { customerId: 1, currency: 'دينار عراقي', rate: 1, date: TODAY, doctor: 'عام / بدون طبيب', rep: 'بدون مندوب', notes: '', useDiscount: false, discountVal: 0, discountPct: 0, isCash: true, items: [] },
+          2: { customerId: 1, currency: 'دينار عراقي', rate: 1, date: TODAY, doctor: 'عام / بدون طبيب', rep: 'بدون مندوب', notes: '', useDiscount: false, discountVal: 0, discountPct: 0, isCash: true, items: [] },
+          3: { customerId: 1, currency: 'دينار عراقي', rate: 1, date: TODAY, doctor: 'عام / بدون طبيب', rep: 'بدون مندوب', notes: '', useDiscount: false, discountVal: 0, discountPct: 0, isCash: true, items: [] },
+          4: { customerId: 1, currency: 'دينار عراقي', rate: 1, date: TODAY, doctor: 'عام / بدون طبيب', rep: 'بدون مندوب', notes: '', useDiscount: false, discountVal: 0, discountPct: 0, isCash: true, items: [] }
         },
-        activePurchaseTab: 1,
-        purchaseDrafts: {
-          1: { supplierId: 1, supplierInvNo: '', repId: '', currency: 'IQD', rate: 1500, date: '2026-12-18', cash: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: [] },
-          2: { supplierId: 1, supplierInvNo: '', repId: '', currency: 'IQD', rate: 1500, date: '2026-12-18', cash: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: [] },
-          3: { supplierId: 1, supplierInvNo: '', repId: '', currency: 'IQD', rate: 1500, date: '2026-12-18', cash: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: [] },
-          4: { supplierId: 1, supplierInvNo: '', repId: '', currency: 'IQD', rate: 1500, date: '2026-12-18', cash: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: [] },
-        },
-        selectedMedId: 1,
-        reportFilter: 'all'
+        purchDraft: { supplierId: 1, invNo: 'SUP-1001', currency: 'دينار عراقي', rate: 1, date: TODAY, isCash: true, discountVal: 0, items: [] }
       };
     }
 
     let state = loadState();
     let currentPage = 'home';
-    let homeChartInstance = null;
-    let smartChartInstance = null;
+    let medQuery = '';
+    let selectedMedId = null;
+    let charts = [];
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createInitialState();
-        return Object.assign(createInitialState(), JSON.parse(raw));
-      } catch (e) {
-        return createInitialState();
-      }
+        const raw = localStorage.getItem(STORE_KEY);
+        return raw ? Object.assign(defaultState(), JSON.parse(raw)) : defaultState();
+      } catch { return defaultState(); }
     }
-
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('Failed to save state:', e);
-      }
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+        const el = document.getElementById('saveStatus');
+        if (el) el.textContent = '● تم الحفظ ' + new Date().toLocaleTimeString('en-GB');
+      } catch {}
     }
 
-    function formatMoney(amount, forceCurrency = null) {
-      const curr = forceCurrency || state.settings.currency;
-      const num = Number(amount) || 0;
-      if (curr === 'USD') {
-        const usd = num / (state.settings.exchangeRate || 1500);
-        return '$' + usd.toFixed(2);
-      }
-      return Math.round(num).toLocaleString('en-US') + ' د.ع';
+    function t(k) { return (I18N[state.lang] || I18N.ar)[k] || I18N.ar[k] || k; }
+    function fmt(n, cur = 'د.ع') { return Math.round(Number(n) || 0).toLocaleString('en-US') + ' ' + cur; }
+
+    function toast(msg, kind = 'ok') {
+      const box = document.getElementById('toasts');
+      const d = document.createElement('div');
+      const cls = kind === 'danger' ? 'bg-rose-600' : kind === 'warn' ? 'bg-amber-600' : 'bg-emerald-700';
+      d.className = `${cls} text-white px-4 py-2 rounded-xl text-xs font-bold shadow-lg`;
+      d.textContent = msg;
+      box.appendChild(d);
+      setTimeout(() => d.remove(), 3000);
     }
 
-    function formatNum(n) {
-      return (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-US');
-    }
-
-    function showToast(msg, type = 'success') {
-      const box = document.getElementById('toastBox');
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-lg shadow-lg text-sm font-bold border ${
-        type === 'error' ? 'bg-red-800 text-white border-red-950' :
-        type === 'warn' ? 'bg-[#f4dc3a] text-[#152019] border-[#a89412]' :
-        'bg-[#1a221d] text-white border-[#4c6150]'
-      }`;
-      el.textContent = msg;
-      box.appendChild(el);
-      setTimeout(() => el.remove(), 3200);
-    }
-
-    function openModal(title, htmlContent, maxWidthClass = 'max-w-2xl') {
+    function openModal(title, html, maxW = 'max-w-2xl') {
+      document.getElementById('modalCard').className = `bento w-full ${maxW} max-h-[92vh] overflow-y-auto`;
       document.getElementById('modalTitle').textContent = title;
-      document.getElementById('modalBody').innerHTML = htmlContent;
-      const box = document.getElementById('modalBox');
-      box.className = `bg-[#b3c8b5] border-2 border-[#1a221d] rounded-lg shadow-2xl w-full ${maxWidthClass} max-h-[90vh] overflow-y-auto`;
-      document.getElementById('modalOverlay').classList.remove('hidden');
+      document.getElementById('modalBody').innerHTML = html;
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.remove('hidden'); ov.classList.add('flex');
+      lucide.createIcons();
     }
-
     function closeModal() {
-      document.getElementById('modalOverlay').classList.add('hidden');
+      const ov = document.getElementById('modalOverlay');
+      ov.classList.add('hidden'); ov.classList.remove('flex');
+    }
+    function askConfirm(msg, onYes) {
+      window._cbYes = onYes;
+      openModal(t('confirm'), `
+        <div class="space-y-4">
+          <div class="text-sm font-bold leading-relaxed">${msg}</div>
+          <div class="yellow-box p-2.5 text-xs font-bold flex items-center gap-2">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+            <span>تأكيد نهائي لمنع أي حذف أو تعديل بالخطأ.</span>
+          </div>
+          <div class="flex justify-end gap-2">
+            <button onclick="closeModal()" class="btn btn-soft">${t('cancel')}</button>
+            <button onclick="closeModal(); if(window._cbYes) window._cbYes();" class="btn btn-primary">${t('yes')}</button>
+          </div>
+        </div>
+      `, 'max-w-md');
     }
 
-    function getExpiryStats() {
-      const today = new Date('2026-12-18');
-      const stats = { expired: 0, m1: 0, m3: 0, m6: 0, y1: 0 };
-      state.medications.forEach(m => {
-        if (!m.expiry) return;
-        const exp = new Date(m.expiry);
-        const diffDays = Math.ceil((exp - today) / (1000 * 60 * 60 * 24));
-        if (diffDays <= 0) stats.expired++;
-        else if (diffDays <= 30) stats.m1++;
-        else if (diffDays <= 90) stats.m3++;
-        else if (diffDays <= 180) stats.m6++;
-        else if (diffDays <= 365) stats.y1++;
-      });
-      return stats;
+    function copyText(txt) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); toast('تم النسخ إلى الحافظة'); } catch { toast('تعذر النسخ', 'danger'); }
+      ta.remove();
     }
 
-    function navigate(page, extra = null) {
+    function setTheme(th) {
+      state.theme = th;
+      document.documentElement.setAttribute('data-theme', th);
+      document.getElementById('themeSel').value = th;
+      saveState(); renderPage();
+    }
+    function setLang(lg) {
+      state.lang = lg;
+      const d = I18N[lg] || I18N.ar;
+      document.documentElement.lang = lg;
+      document.documentElement.dir = d.dir;
+      document.getElementById('langSel').value = lg;
+      document.querySelectorAll('[data-i18n]').forEach(el => el.textContent = t(el.dataset.i18n));
+      saveState(); renderPage();
+    }
+    async function toggleLandscape() {
+      document.body.classList.toggle('landscape-wide');
+      try {
+        if (!document.fullscreenElement && document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen();
+        if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape');
+      } catch {}
+      toast('تم تبديل وضع العرض الواسع');
+    }
+
+    function destroyCharts() { charts.forEach(c => { try { c.destroy(); } catch {} }); charts = []; }
+    function navigate(page) {
       currentPage = page;
-      if (page === 'reports1' && extra) state.reportFilter = extra;
-      if (page === 'kardex' && extra) state.selectedMedId = extra;
-      document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.page === page);
-      });
+      document.querySelectorAll('#navTabs .nav-pill').forEach(b => b.classList.toggle('active', b.dataset.page === page));
       renderPage();
     }
-
-    document.querySelectorAll('#mainNav .nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        if (btn.dataset.page) navigate(btn.dataset.page);
-      });
-    });
-
     function renderPage() {
-      const container = document.getElementById('appContent');
-      document.getElementById('currentUserLabel').textContent = `المستخدم الحالي: ${state.settings.currentUser}`;
-      switch (currentPage) {
-        case 'home': renderHome(container); break;
-        case 'smart': renderSmartDashboard(container); break;
-        case 'medications': renderMedications(container); break;
-        case 'sales': renderSales(container); break;
-        case 'purchases': renderPurchases(container); break;
-        case 'salesReturn': renderReturnPage(container, 'sales'); break;
-        case 'purchaseReturn': renderReturnPage(container, 'purchase'); break;
-        case 'cashbox': renderCashbox(container); break;
-        case 'ledger': renderLedger(container); break;
-        case 'kardex': renderKardex(container); break;
-        case 'basic': renderBasicInfo(container); break;
-        case 'reports1': renderReports1(container); break;
-        case 'reports2': renderReports2(container); break;
-        case 'tools': renderTools(container); break;
-        case 'users': renderUsers(container); break;
-        default: renderHome(container);
-      }
+      destroyCharts();
+      const root = document.getElementById('app');
+      if (currentPage === 'home') renderHome(root);
+      else if (currentPage === 'sales') renderSalesPOS(root);
+      else if (currentPage === 'purchases') renderPurchases(root);
+      else if (currentPage === 'medications') renderMeds(root);
+      else if (currentPage === 'cashbox') renderCashbox(root);
+      else if (currentPage === 'accounts') renderAccounts(root);
+      else if (currentPage === 'analytics') renderAnalytics(root);
+      else if (currentPage === 'printer') renderPrinter(root);
+      lucide.createIcons();
     }
 
-    /* ==================== 1. HOME SCREEN ==================== */
-    function renderHome(el) {
-      const exp = getExpiryStats();
-      const todayStr = '2026-12-18';
-      const todaySales = state.salesInvoices.filter(i => i.date === todayStr);
-      const todayPurch = state.purchaseInvoices.filter(i => i.date === todayStr);
-      const todaySR = state.salesReturns.filter(i => i.date === todayStr);
-      const todayPR = state.purchaseReturns.filter(i => i.date === todayStr);
+    /* ======================= CALCULATIONS ======================= */
+    function calcSalesTotals(tab) {
+      let sub = 0, cost = 0, totalQty = 0, totalStrips = 0;
+      tab.items.forEach(it => {
+        const line = (it.qty * it.sellCarton) + (it.strips * it.sellStrip);
+        const lineCost = (it.qty * it.buyCarton) + (it.strips * (it.buyCarton / Math.max(1, it.pack)));
+        sub += line; cost += lineCost;
+        totalQty += Number(it.qty) || 0;
+        totalStrips += Number(it.strips) || 0;
+      });
+      let disc = 0;
+      if (tab.useDiscount) {
+        disc = Number(tab.discountVal) || 0;
+        if (Number(tab.discountPct) > 0) disc += sub * (Number(tab.discountPct) / 100);
+      }
+      const net = Math.max(0, sub - disc);
+      const profit = net - cost;
+      return { sub, disc, net, cost, profit, totalQty, totalStrips };
+    }
 
-      const shortcuts = [
-        { label: 'المبيعات', page: 'sales', icon: '$' },
-        { label: 'المشتريات', page: 'purchases', icon: '🛒' },
-        { label: 'استرجاع المبيعات', page: 'salesReturn', icon: '↩️' },
-        { label: 'استرجاع المشتريات', page: 'purchaseReturn', icon: '↪️' },
-        { label: 'حساب الشركة', page: 'ledger', icon: '🏢' },
-        { label: 'حساب المشتري', page: 'ledger', icon: '👥' },
-        { label: 'الصندوق', page: 'cashbox', icon: '💵' },
-        { label: 'معلومات الدواء', page: 'medications', icon: '💊' },
-        { label: 'تقرير الأدوية المتبقية', page: 'reports1', filter: 'remaining', icon: '📋' },
-        { label: 'الشركة المصنعة', page: 'basic', icon: '🏭' },
-        { label: 'تاريخ انتهاء الصلاحية', page: 'reports1', filter: 'expiry', icon: '📅' },
-        { label: 'كمية قليلة من الدواء', page: 'reports1', filter: 'low', icon: '⚠️' },
+    /* ======================= 1. HOME DASHBOARD ======================= */
+    function renderHome(el) {
+      const sToday = state.salesInvoices.filter(x => x.date === TODAY);
+      const pToday = state.purchaseInvoices.filter(x => x.date === TODAY);
+      const cashBal = state.cashbox.reduce((a,c)=>a+(c.type==='in'?c.amount:-c.amount), 0);
+      const lowCount = state.medications.filter(m => m.qty <= 10).length;
+      const expSoon = state.medications.filter(m => (new Date(m.expiry)-new Date(TODAY))/86400000 <= 90).length;
+
+      const cards = [
+        { title:'المبيعات', icon:'shopping-bag', clr:'bg-emerald-100 text-emerald-700', go:'sales' },
+        { title:'المشتريات', icon:'shopping-cart', clr:'bg-teal-100 text-teal-700', go:'purchases' },
+        { title:'استرجاع المبيعات', icon:'rotate-ccw', clr:'bg-amber-100 text-amber-700', go:'sales' },
+        { title:'استرجاع المشتريات', icon:'rotate-cw', clr:'bg-orange-100 text-orange-700', go:'purchases' },
+        { title:'حساب الشركة', icon:'building-2', clr:'bg-sky-100 text-sky-700', go:'accounts' },
+        { title:'حساب المشتري', icon:'users', clr:'bg-indigo-100 text-indigo-700', go:'accounts' },
+        { title:'الصندوق', icon:'wallet', clr:'bg-green-100 text-green-700', go:'cashbox' },
+        { title:'معلومات الدواء', icon:'pill', clr:'bg-purple-100 text-purple-700', go:'medications' },
+        { title:'الأدوية المتبقية', icon:'package-check', clr:'bg-cyan-100 text-cyan-700', go:'medications' },
+        { title:'الشركة المصنعة', icon:'factory', clr:'bg-slate-100 text-slate-700', go:'medications' },
+        { title:'تاريخ انتهاء الصلاحية', icon:'calendar-clock', clr:'bg-rose-100 text-rose-700', go:'analytics' },
+        { title:'كمية قليلة', icon:'alert-triangle', clr:'bg-yellow-100 text-yellow-700', go:'analytics' }
       ];
 
       el.innerHTML = `
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-3">
-          ${shortcuts.map(s => `
-            <button onclick="navigate('${s.page}'${s.filter ? `, '${s.filter}'` : ''})"
-              class="sage-card hover:bg-[#c9dbc9] hover:border-[#1a221d] py-3.5 px-2 flex flex-col items-center justify-center gap-1.5 shadow-sm transition cursor-pointer">
-              <span class="text-2xl leading-none">${s.icon}</span>
-              <span class="text-xs sm:text-sm font-bold text-center">${s.label}</span>
-            </button>
-          `).join('')}
-        </div>
+        <div class="space-y-4">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="bento p-4 flex items-center justify-between">
+              <div><div class="text-xs font-bold" style="color:var(--text-muted);">رصيد الصندوق</div><div class="text-xl font-black mt-1">${fmt(cashBal)}</div></div>
+              <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center"><i data-lucide="wallet" class="w-5 h-5"></i></div>
+            </div>
+            <div class="bento p-4 flex items-center justify-between">
+              <div><div class="text-xs font-bold" style="color:var(--text-muted);">فواتير مبيعات اليوم</div><div class="text-xl font-black mt-1">${sToday.length} (${fmt(sToday.reduce((a,b)=>a+b.total,0))})</div></div>
+              <div class="w-11 h-11 rounded-2xl bg-sky-500/15 text-sky-600 flex items-center justify-center"><i data-lucide="receipt" class="w-5 h-5"></i></div>
+            </div>
+            <div class="bento p-4 flex items-center justify-between">
+              <div><div class="text-xs font-bold" style="color:var(--text-muted);">فواتير مشتريات اليوم</div><div class="text-xl font-black mt-1">${pToday.length} (${fmt(pToday.reduce((a,b)=>a+b.total,0))})</div></div>
+              <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-amber-600 flex items-center justify-center"><i data-lucide="shopping-cart" class="w-5 h-5"></i></div>
+            </div>
+            <div class="bento p-4 flex items-center justify-between">
+              <div><div class="text-xs font-bold" style="color:var(--text-muted);">تنبيهات (نواقص / صلاحية)</div><div class="text-xl font-black mt-1 text-rose-600">${lowCount} / ${expSoon}</div></div>
+              <div class="w-11 h-11 rounded-2xl bg-rose-500/15 text-rose-600 flex items-center justify-center"><i data-lucide="alert-circle" class="w-5 h-5"></i></div>
+            </div>
+          </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <!-- Right Sidebar: Expiry & Today's Invoices -->
-          <div class="lg:col-span-3 flex flex-col gap-3">
-            <div class="sage-card p-3">
-              <h3 class="font-bold text-sm border-b border-[#849c87] pb-1.5 mb-2">تاريخ انتهاء الصلاحية</h3>
-              <div class="flex flex-col gap-1.5 text-sm">
-                ${[
-                  { label: 'منتهي', count: exp.expired, filter: 'expired', cls: 'text-red-900 font-bold' },
-                  { label: 'شهر', count: exp.m1, filter: 'expiry', cls: 'text-orange-900' },
-                  { label: 'ثلاثة اشهر', count: exp.m3, filter: 'expiry', cls: '' },
-                  { label: 'ستة اشهر', count: exp.m6, filter: 'expiry', cls: '' },
-                  { label: 'سنة', count: exp.y1, filter: 'expiry', cls: '' },
-                ].map(r => `
-                  <button onclick="navigate('reports1', '${r.filter}')" class="flex items-center justify-between px-2 py-1 rounded bg-[#a7bfa9] hover:bg-[#c9dbc9] border border-[#849c87]">
-                    <span class="${r.cls}">${r.label}</span>
-                    <span class="font-bold px-2 py-0.5 rounded bg-[#c9dbc9]">${r.count}</span>
+          <div class="bento p-4">
+            <h2 class="text-sm font-black mb-3 flex items-center gap-2"><i data-lucide="grid" class="w-4 h-4" style="color:var(--primary);"></i> الاختصارات الرئيسية</h2>
+            <div class="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-2.5">
+              ${cards.map(c => `
+                <button onclick="navigate('${c.go}')" class="bento p-3.5 flex flex-col items-center gap-2 hover:border-[var(--primary)] hover:-translate-y-0.5 transition cursor-pointer !shadow-none">
+                  <div class="w-10 h-10 rounded-full ${c.clr} flex items-center justify-center"><i data-lucide="${c.icon}" class="w-5 h-5"></i></div>
+                  <span class="text-xs font-extrabold text-center">${c.title}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bento p-4">
+            <h2 class="text-sm font-black mb-3">إجمالي الفواتير للسنة — 2026</h2>
+            <div class="h-64"><canvas id="homeChart"></canvas></div>
+          </div>
+        </div>
+      `;
+      charts.push(new Chart(document.getElementById('homeChart'), {
+        type: 'bar',
+        data: {
+          labels: ['ك2','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','ت1','ت2','ك1'],
+          datasets: [
+            { label:'المبيعات', data:[420,510,480,620,590,740,690,810,760,890,840, Math.max(200, Math.round(sToday.reduce((a,b)=>a+b.total,0)/1000))], backgroundColor:'#145338', borderRadius:6 },
+            { label:'المشتريات', data:[300,340,310,420,390,500,450,520,480,600,550, Math.max(150, Math.round(pToday.reduce((a,b)=>a+b.total,0)/1000))], backgroundColor:'#eab308', borderRadius:6 }
+          ]
+        },
+        options: { responsive:true, maintainAspectRatio:false }
+      }));
+    }
+
+    /* ======================= 2. SALES POS (ALL 14 COLS & DETAILS) ======================= */
+    function renderSalesPOS(el) {
+      const idx = state.activeSalesTab;
+      const tab = state.salesTabs[idx];
+      const tot = calcSalesTotals(tab);
+      const cust = state.customers.find(c => c.id === Number(tab.customerId)) || state.customers[0];
+
+      el.innerHTML = `
+        <div class="space-y-3">
+          <!-- 4 Suspended Invoice Tabs -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              ${[1,2,3,4].map(n => {
+                const tn = calcSalesTotals(state.salesTabs[n]);
+                return `<button onclick="state.activeSalesTab=${n}; renderSalesPOS(document.getElementById('app')); lucide.createIcons();" class="btn ${idx===n?'btn-primary':'btn-soft'} !rounded-full !px-4 !py-1.5">
+                  <span class="w-5 h-5 rounded-full bg-white/25 inline-flex items-center justify-center text-[11px]">${n}</span>
+                  <span>${fmt(tn.net)}</span>
+                </button>`;
+              }).join('')}
+            </div>
+            <div class="text-xs font-bold" style="color:var(--text-muted);">المستخدم الحالي: ${state.user} | أنشأها: ${state.user}</div>
+          </div>
+
+          <!-- Header & Total Bar -->
+          <div class="bento p-3.5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-2" style="border-bottom:1px solid var(--border);">
+              <div class="flex items-center gap-3">
+                <h2 class="text-base font-black flex items-center gap-2"><i data-lucide="dollar-sign" class="w-5 h-5" style="color:var(--primary);"></i> قائمة مبيعات رقم : ${idx}</h2>
+                <label class="inline-flex items-center gap-1.5 text-xs font-bold cursor-pointer px-2.5 py-1 rounded-lg" style="background:var(--surface-2);">
+                  <input type="checkbox" ${state.showBuyPrice?'checked':''} onchange="state.showBuyPrice=this.checked; saveState(); renderSalesPOS(document.getElementById('app')); lucide.createIcons();" />
+                  عرض سعر الشراء
+                </label>
+              </div>
+              <div class="text-xl font-black" style="color:var(--primary);">مجموع الفاتورة : ${fmt(tot.net)}</div>
+            </div>
+
+            <!-- Metadata Row -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 text-xs font-bold">
+              <div>
+                <label class="block mb-1 opacity-75">المشتري</label>
+                <div class="flex gap-1">
+                  <select class="inp !py-1.5" onchange="state.salesTabs[${idx}].customerId=Number(this.value); saveState(); renderSalesPOS(document.getElementById('app')); lucide.createIcons();">
+                    ${state.customers.map(c=>`<option value="${c.id}" ${c.id===cust.id?'selected':''}>${c.name}</option>`).join('')}
+                  </select>
+                  <button onclick="openQuickAdd('customer')" class="btn btn-primary !px-2">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="block mb-1 opacity-75">رصيد الحساب</label>
+                <input class="inp !py-1.5 text-center font-black ${cust.balance>0?'text-rose-600':''}" readonly value="${cust.balance.toLocaleString()}" />
+              </div>
+              <div>
+                <label class="block mb-1 opacity-75">العملة</label>
+                <select class="inp !py-1.5" onchange="state.salesTabs[${idx}].currency=this.value; state.salesTabs[${idx}].rate=this.value==='دولار'?1500:1; saveState(); renderSalesPOS(document.getElementById('app')); lucide.createIcons();">
+                  <option ${tab.currency==='دينار عراقي'?'selected':''}>دينار عراقي</option>
+                  <option ${tab.currency==='دولار'?'selected':''}>دولار</option>
+                </select>
+              </div>
+              <div>
+                <label class="block mb-1 opacity-75">سعر الصرف</label>
+                <input type="number" class="inp !py-1.5 text-center" value="${tab.rate}" onchange="state.salesTabs[${idx}].rate=Number(this.value)||1; saveState();" />
+              </div>
+              <div>
+                <label class="block mb-1 opacity-75">التاريخ</label>
+                <input type="date" class="inp !py-1.5" value="${tab.date}" onchange="state.salesTabs[${idx}].date=this.value; saveState();" />
+              </div>
+              <div>
+                <label class="block mb-1 opacity-75">الأطباء</label>
+                <div class="flex gap-1">
+                  <select class="inp !py-1.5" onchange="state.salesTabs[${idx}].doctor=this.value; saveState();">
+                    ${state.doctors.map(d=>`<option ${d===tab.doctor?'selected':''}>${d}</option>`).join('')}
+                  </select>
+                  <button onclick="openQuickAdd('doctor')" class="btn btn-primary !px-2">+</button>
+                </div>
+              </div>
+              <div>
+                <label class="block mb-1 opacity-75">المندوبين</label>
+                <div class="flex gap-1">
+                  <select class="inp !py-1.5" onchange="state.salesTabs[${idx}].rep=this.value; saveState();">
+                    ${state.reps.map(r=>`<option ${r===tab.rep?'selected':''}>${r}</option>`).join('')}
+                  </select>
+                  <button onclick="openQuickAdd('rep')" class="btn btn-primary !px-2">+</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Search & Barcode Row -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-2 text-xs font-bold">
+              <div class="lg:col-span-6 relative">
+                <div class="flex gap-1.5">
+                  <button onclick="openBarcodePrompt()" class="btn btn-soft !px-3" title="مسح الباركود"><i data-lucide="scan-barcode" class="w-4 h-4"></i></button>
+                  <input id="salesSearchInp" class="inp" placeholder="بحث عن دواء في الجدول (الاسم أو الباركود)..." oninput="filterSalesDropdown(this.value)" autocomplete="off" />
+                </div>
+                <div id="salesDropdown" class="hidden absolute z-30 left-0 right-0 mt-1 bento max-h-60 overflow-y-auto p-1"></div>
+              </div>
+              <div class="lg:col-span-4">
+                <input class="inp" placeholder="معلومات اضافية للفاتورة..." value="${tab.notes}" onchange="state.salesTabs[${idx}].notes=this.value; saveState();" />
+              </div>
+              <div class="lg:col-span-2 flex items-center justify-between px-3 rounded-xl" style="background:var(--surface-2);">
+                <span>ارباح الدواء %</span>
+                <span class="font-black text-emerald-700">${tot.cost>0?((tot.profit/tot.cost)*100).toFixed(1):0}%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Favorites Sidebar + 14-Column Table -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+            <!-- Favorites -->
+            <div class="lg:col-span-2 bento p-3 space-y-2">
+              <div class="text-xs font-black pb-1.5 flex items-center gap-1.5" style="border-bottom:1px solid var(--border);">
+                <i data-lucide="star" class="w-3.5 h-3.5 text-amber-500 fill-amber-500"></i> المفضلة
+              </div>
+              <div class="flex lg:flex-col gap-1.5 overflow-x-auto">
+                ${state.medications.slice(0, 8).map(m => `
+                  <button onclick="addDrugToSales(${m.id})" class="btn btn-soft !justify-between !text-[11px] !py-1.5 !px-2.5">
+                    <span class="truncate font-bold">${m.name}</span>
+                    <span class="text-[10px] opacity-70">+</span>
                   </button>
                 `).join('')}
               </div>
             </div>
 
-            <div class="sage-card p-3">
-              <h3 class="font-bold text-sm border-b border-[#849c87] pb-1.5 mb-2">عدد فواتير اليوم</h3>
-              <div class="grid grid-cols-2 gap-2 text-center text-xs">
-                <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2">
-                  <div class="font-bold">المبيعات</div>
-                  <div class="text-lg font-extrabold my-0.5">${todaySales.length}</div>
-                  <div>${formatMoney(todaySales.reduce((a, b) => a + b.total, 0))}</div>
-                </div>
-                <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2">
-                  <div class="font-bold">المشتريات</div>
-                  <div class="text-lg font-extrabold my-0.5">${todayPurch.length}</div>
-                  <div>${formatMoney(todayPurch.reduce((a, b) => a + b.total, 0))}</div>
-                </div>
-                <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2">
-                  <div class="font-bold">استرجاع المبيعات</div>
-                  <div class="text-lg font-extrabold my-0.5">${todaySR.length}</div>
-                  <div>${formatMoney(todaySR.reduce((a, b) => a + b.total, 0))}</div>
-                </div>
-                <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2">
-                  <div class="font-bold">استرجاع المشتريات</div>
-                  <div class="text-lg font-extrabold my-0.5">${todayPR.length}</div>
-                  <div>${formatMoney(todayPR.reduce((a, b) => a + b.total, 0))}</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Main Area: Annual Chart -->
-          <div class="lg:col-span-9 sage-card p-3 flex flex-col">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-              <h3 class="font-bold text-sm">اجمالي الفواتير للسنة - 2026</h3>
-              <div class="flex items-center gap-2 text-xs font-bold">
-                <span>دينار</span>
-                <label class="relative inline-flex items-center cursor-pointer">
-                  <input type="checkbox" ${state.settings.currency === 'USD' ? 'checked' : ''} onchange="toggleGlobalCurrency(this.checked)" class="sr-only peer">
-                  <div class="w-9 h-5 bg-[#1a221d] rounded-full peer peer-checked:after:translate-x-[-16px] after:content-[''] after:absolute after:top-0.5 after:right-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all"></div>
-                </label>
-                <span>دولار</span>
-              </div>
-            </div>
-            <div class="relative flex-1 min-h-[300px]">
-              <canvas id="homeYearChart"></canvas>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const monthlySales = new Array(12).fill(0);
-      const monthlyPurch = new Array(12).fill(0);
-      const monthlySR = new Array(12).fill(0);
-      const monthlyPR = new Array(12).fill(0);
-
-      state.salesInvoices.forEach(i => { const m = new Date(i.date).getMonth(); if (!isNaN(m)) monthlySales[m] += i.total; });
-      state.purchaseInvoices.forEach(i => { const m = new Date(i.date).getMonth(); if (!isNaN(m)) monthlyPurch[m] += i.total; });
-      state.salesReturns.forEach(i => { const m = new Date(i.date).getMonth(); if (!isNaN(m)) monthlySR[m] += i.total; });
-      state.purchaseReturns.forEach(i => { const m = new Date(i.date).getMonth(); if (!isNaN(m)) monthlyPR[m] += i.total; });
-
-      const factor = state.settings.currency === 'USD' ? (1 / state.settings.exchangeRate) : 1;
-      const ctx = document.getElementById('homeYearChart').getContext('2d');
-      if (homeChartInstance) homeChartInstance.destroy();
-      homeChartInstance = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels: MONTHS_AR,
-          datasets: [
-            { label: 'المبيعات', data: monthlySales.map(v => +(v * factor).toFixed(2)), backgroundColor: '#1f6f5b' },
-            { label: 'المشتريات', data: monthlyPurch.map(v => +(v * factor).toFixed(2)), backgroundColor: '#d4a017' },
-            { label: 'استرجاع المبيعات', data: monthlySR.map(v => +(v * factor).toFixed(2)), backgroundColor: '#26332a' },
-            { label: 'استرجاع المشتريات', data: monthlyPR.map(v => +(v * factor).toFixed(2)), backgroundColor: '#7f9782' },
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo' }, color: '#152019' } } },
-          scales: {
-            y: { beginAtZero: true, ticks: { color: '#152019' }, grid: { color: 'rgba(21,32,25,0.12)' } },
-            x: { ticks: { color: '#152019', font: { family: 'Cairo', size: 11 } }, grid: { display: false } }
-          }
-        }
-      });
-    }
-
-    function toggleGlobalCurrency(isUsd) {
-      state.settings.currency = isUsd ? 'USD' : 'IQD';
-      saveState();
-      renderPage();
-    }
-
-    /* ==================== 2. SMART DASHBOARD ==================== */
-    function renderSmartDashboard(el) {
-      const totalSales = state.salesInvoices.reduce((a, b) => a + b.total, 0);
-      const totalProfit = state.salesInvoices.reduce((a, b) => a + (b.profit || 0), 0);
-      const profitPct = totalSales > 0 ? ((totalProfit / totalSales) * 100).toFixed(1) : '0';
-      const unitsSold = state.salesInvoices.reduce((a, b) => a + b.items.reduce((s, it) => s + Number(it.qty || 0), 0), 0);
-      const debtBalance = state.customers.reduce((a, c) => a + Number(c.balance || 0), 0);
-      const exp = getExpiryStats();
-      const lowStock = state.medications.filter(m => m.qty <= 10);
-      const nearExpiryMeds = state.medications.filter(m => {
-        const diff = (new Date(m.expiry) - new Date('2026-12-18')) / (1000 * 60 * 60 * 24);
-        return diff > 0 && diff <= 90;
-      });
-      const nearExpValue = nearExpiryMeds.reduce((a, m) => a + m.qty * m.buyCarton, 0);
-      const lowValue = lowStock.reduce((a, m) => a + (15 - m.qty) * m.buyCarton, 0);
-
-      // AI Smart Insights dynamically generated from live data
-      const bestMargin = [...state.medications].sort((a, b) =>
-        ((b.sellCarton - b.buyCarton) / (b.buyCarton || 1)) - ((a.sellCarton - a.buyCarton) / (a.buyCarton || 1))
-      )[0];
-
-      const insights = [
-        nearExpiryMeds.length > 0
-          ? `⚠️ يوجد ${nearExpiryMeds.length} أصناف قريبة الانتهاء (خلال 90 يوم) بقيمة ${formatMoney(nearExpValue)}. يُنصح بعمل خصم ترويجي 15% لتصريفها سريعاً.`
-          : `✅ مخزونك آمن حالياً من حيث تواريخ الصلاحية.`,
-        lowStock.length > 0
-          ? `📦 هناك ${lowStock.length} أصناف وصلت للحد الأدنى (أقل من 10 كارتون) مثل: ${lowStock.slice(0, 2).map(m => m.name).join(' ، ')}.`
-          : `✅ جميع الأصناف بكميات كافية.`,
-        bestMargin
-          ? `💡 أعلى هامش ربح حالياً في الصيدلية هو صنف "${bestMargin.name}" بنسبة ربح ${Math.round(((bestMargin.sellCarton - bestMargin.buyCarton) / (bestMargin.buyCarton || 1)) * 100)}%.`
-          : ''
-      ].filter(Boolean);
-
-      el.innerHTML = `
-        <div class="sage-card p-3 mb-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3 border-b border-[#849c87] pb-2">
-            <h2 class="font-extrabold text-lg">التحليل الذكي</h2>
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <select class="sage-input px-2 py-1">
-                <option>اليوم</option><option>هذا الأسبوع</option><option selected>هذا الشهر</option><option>هذا العام</option>
-              </select>
-              <input type="date" value="2026-12-18" class="sage-input px-2 py-1" />
-              <input type="date" value="2026-12-19" class="sage-input px-2 py-1" />
-              <button onclick="renderPage()" class="btn-dark px-3 py-1">تحديث</button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center">
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs font-semibold">إجمالي المبيعات</div>
-              <div class="font-extrabold text-base mt-1">${formatMoney(totalSales)}</div>
-            </div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs font-semibold">الربح الإجمالي</div>
-              <div class="font-extrabold text-base mt-1">${formatMoney(totalProfit)}</div>
-            </div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs font-semibold">نسبة الربح</div>
-              <div class="font-extrabold text-base mt-1">${profitPct}%</div>
-            </div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs font-semibold">الوحدات المباعة</div>
-              <div class="font-extrabold text-base mt-1">${unitsSold}</div>
-            </div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs font-semibold">رصيد الدين</div>
-              <div class="font-extrabold text-base mt-1">${formatMoney(debtBalance)}</div>
-            </div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs font-semibold">قريب الانتهاء</div>
-              <div class="font-extrabold text-base mt-1">${exp.expired + exp.m1 + exp.m3}</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-3">
-          <!-- Stock Actions -->
-          <div class="lg:col-span-5 sage-card p-3">
-            <h3 class="font-bold text-sm mb-2">إجراءات المخزون</h3>
-            <div class="flex flex-col gap-2">
-              <button onclick="navigate('reports1', 'remaining')" class="flex items-center justify-between bg-[#a7bfa9] hover:bg-[#c9dbc9] border border-[#849c87] rounded p-2.5">
-                <div class="text-right">
-                  <div class="font-bold text-sm">مواد راكدة</div>
-                  <div class="text-xs">${formatMoney(0)} (تقديري)</div>
-                </div>
-                <span class="font-extrabold text-lg">0</span>
-              </button>
-              <button onclick="navigate('reports1', 'expiry')" class="flex items-center justify-between bg-[#a7bfa9] hover:bg-[#c9dbc9] border border-[#849c87] rounded p-2.5">
-                <div class="text-right">
-                  <div class="font-bold text-sm">قرب الصلاحية</div>
-                  <div class="text-xs">${formatMoney(nearExpValue)} (تقديري)</div>
-                </div>
-                <span class="font-extrabold text-lg">${nearExpiryMeds.length}</span>
-              </button>
-              <button onclick="navigate('reports1', 'low')" class="flex items-center justify-between bg-[#a7bfa9] hover:bg-[#c9dbc9] border border-[#849c87] rounded p-2.5">
-                <div class="text-right">
-                  <div class="font-bold text-sm">تحتاج طلبية</div>
-                  <div class="text-xs">${formatMoney(lowValue)} (تقديري)</div>
-                </div>
-                <span class="font-extrabold text-lg">${lowStock.length}</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Sales Trend Chart -->
-          <div class="lg:col-span-7 sage-card p-3 flex flex-col">
-            <h3 class="font-bold text-sm mb-2">اتجاه المبيعات</h3>
-            <div class="relative flex-1 min-h-[210px]">
-              <canvas id="smartTrendChart"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-          <div class="lg:col-span-5 sage-card p-3">
-            <h3 class="font-bold text-sm mb-2">الرؤى الذكية (AI Smart Insights)</h3>
-            <ul class="space-y-2 text-xs leading-relaxed">
-              ${insights.map(txt => `<li class="bg-[#c9dbc9] border border-[#849c87] rounded p-2 font-semibold">${txt}</li>`).join('')}
-            </ul>
-          </div>
-          <div class="lg:col-span-7 sage-card p-3 grid grid-cols-2 sm:grid-cols-4 gap-2 text-center items-center">
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs">عدد الطلبات</div>
-              <div class="font-extrabold text-lg">${state.salesInvoices.length}</div>
-            </div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs">متوسط قيمة الطلب</div>
-              <div class="font-extrabold text-sm">${formatMoney(state.salesInvoices.length ? totalSales / state.salesInvoices.length : 0)}</div>
-            </div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs">نمو الإيرادات</div>
-              <div class="font-extrabold text-lg">+12%</div>
-            </div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-2.5">
-              <div class="text-xs">التنبؤ الشهري</div>
-              <div class="font-extrabold text-sm">${formatMoney(totalSales * 1.25 + 350000)}</div>
-            </div>
-          </div>
-        </div>
-      `;
-
-      const ctx = document.getElementById('smartTrendChart').getContext('2d');
-      if (smartChartInstance) smartChartInstance.destroy();
-      smartChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: ['12/12', '12/13', '12/14', '12/15', '12/16', '12/17', '12/18'],
-          datasets: [
-            { label: 'المبيعات', data: [45000, 62000, 58000, 91000, 74000, 88000, totalSales || 52000], borderColor: '#1f6f5b', backgroundColor: 'rgba(31,111,91,0.2)', fill: true, tension: 0.35 },
-            { label: 'الفترة السابقة', data: [40000, 50000, 55000, 72000, 68000, 79000, 65000], borderColor: '#1a221d', borderDash: [5, 5], tension: 0.35 }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { position: 'bottom', labels: { font: { family: 'Cairo' }, color: '#152019' } } },
-          scales: {
-            y: { beginAtZero: true, ticks: { color: '#152019' } },
-            x: { ticks: { color: '#152019' } }
-          }
-        }
-      });
-    }
-
-    /* ==================== 3. MEDICATIONS SCREEN ==================== */
-    let medSearch = '';
-    function renderMedications(el) {
-      const selected = state.medications.find(m => m.id === state.selectedMedId) || state.medications[0];
-      const filtered = state.medications.filter(m =>
-        !medSearch ||
-        m.name.toLowerCase().includes(medSearch.toLowerCase()) ||
-        (m.scientific || '').toLowerCase().includes(medSearch.toLowerCase()) ||
-        (m.barcode || '').includes(medSearch)
-      );
-
-      el.innerHTML = `
-        <div class="sage-card p-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="font-extrabold text-base flex items-center gap-2">💊 الأدوية</h2>
-            <button onclick="openAddMedModal()" class="btn-dark px-4 py-1.5 text-sm font-bold">إضافة دواء</button>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-            <!-- Table Area -->
-            <div class="lg:col-span-9 flex flex-col">
-              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 mb-2 text-xs">
-                <input type="text" placeholder="بحث باسم الدواء / العلمي / الباركود..." value="${medSearch}" oninput="medSearch=this.value; renderMedications(document.getElementById('appContent'))" class="sage-input px-2 py-1.5 col-span-2 sm:col-span-3" />
-                <div class="bg-[#a7bfa9] border border-[#849c87] rounded px-2 py-1.5 text-center font-bold">الإجمالي: ${filtered.length}</div>
-                <button onclick="medSearch=''; renderMedications(document.getElementById('appContent'))" class="btn-outline px-2 py-1.5 font-bold">مسح البحث</button>
-              </div>
-              <div class="overflow-x-auto border border-[#7f9782] rounded max-h-[520px] overflow-y-auto">
-                <table class="ipharma-table">
+            <!-- 14-Column Sales Table -->
+            <div class="lg:col-span-10 bento overflow-hidden">
+              <div class="overflow-x-auto min-h-[260px]">
+                <table class="w-full text-[11.5px] text-center border-collapse whitespace-nowrap">
                   <thead>
-                    <tr>
-                      <th>اسم الدواء</th>
-                      <th>الاسم العلمي</th>
-                      <th>الشركة المصنعة</th>
-                      <th>الصنف</th>
-                      <th>إجراءات</th>
+                    <tr style="background:var(--surface-2);color:var(--text-muted);" class="font-black">
+                      <th class="p-2 text-right">اسم الدواء</th>
+                      <th class="p-2">الصنف</th>
+                      <th class="p-2">الشركة المصنعة</th>
+                      <th class="p-2">تاريخ انتهاء الصلاحية</th>
+                      <th class="p-2">باج نمبر</th>
+                      <th class="p-2">العدد</th>
+                      <th class="p-2">التعبئة</th>
+                      <th class="p-2">عدد الشرائط</th>
+                      <th class="p-2">بونص</th>
+                      ${state.showBuyPrice ? '<th class="p-2 text-rose-600">سعر الشراء</th>' : ''}
+                      <th class="p-2">سعر بيع الشريط</th>
+                      <th class="p-2">سعر بيع الكارتون</th>
+                      <th class="p-2">الإجمالي</th>
+                      <th class="p-2">الأرباح %</th>
+                      <th class="p-2">معلومات اضافية</th>
+                      <th class="p-2">حذف</th>
                     </tr>
                   </thead>
-                  <tbody>
-                    ${filtered.map(m => `
-                      <tr class="${selected && m.id === selected.id ? 'selected-row' : ''} cursor-pointer" onclick="state.selectedMedId=${m.id}; renderMedications(document.getElementById('appContent'))">
-                        <td class="font-semibold">${m.name}</td>
-                        <td>${m.scientific || '-'}</td>
-                        <td>${m.company || '-'}</td>
-                        <td class="text-center">${m.category || 'Tab'}</td>
-                        <td class="text-center whitespace-nowrap">
-                          <button onclick="event.stopPropagation(); openAddMedModal(${m.id})" class="px-1.5 py-0.5 rounded bg-[#a3baa5] hover:bg-[#1a221d] hover:text-white text-xs">✏️</button>
-                          <button onclick="event.stopPropagation(); deleteMed(${m.id})" class="px-1.5 py-0.5 rounded bg-red-200 hover:bg-red-700 hover:text-white text-xs">🗑️</button>
-                        </td>
-                      </tr>
-                    `).join('')}
+                  <tbody class="divide-y" style="border-color:var(--border);">
+                    ${tab.items.length === 0
+                      ? `<tr><td colspan="16" class="p-12 font-bold opacity-55">القائمة فارغة — اختر دواء من البحث أو المفضلة أو الباركود</td></tr>`
+                      : tab.items.map((it, i) => {
+                          const line = (it.qty * it.sellCarton) + (it.strips * it.sellStrip);
+                          const cost = (it.qty * it.buyCarton) + (it.strips * (it.buyCarton / Math.max(1, it.pack)));
+                          const pct = cost > 0 ? (((line - cost) / cost) * 100).toFixed(1) : 0;
+                          return `
+                          <tr class="hover:bg-black/5">
+                            <td class="p-2 text-right font-black">${it.name}</td>
+                            <td class="p-2">${it.category}</td>
+                            <td class="p-2">${it.company}</td>
+                            <td class="p-2">${it.expiry}</td>
+                            <td class="p-2 font-mono text-[10px]">${it.batch}</td>
+                            <td class="p-1.5"><input type="number" min="0" class="inp !w-14 !py-1 text-center font-bold" value="${it.qty}" onchange="updSaleRow(${i},'qty',this.value)" /></td>
+                            <td class="p-2">${it.pack}</td>
+                            <td class="p-1.5"><input type="number" min="0" class="inp !w-14 !py-1 text-center font-bold" value="${it.strips}" onchange="updSaleRow(${i},'strips',this.value)" /></td>
+                            <td class="p-1.5"><input type="number" min="0" class="inp !w-12 !py-1 text-center" value="${it.bonus}" onchange="updSaleRow(${i},'bonus',this.value)" /></td>
+                            ${state.showBuyPrice ? `<td class="p-2 text-rose-600 font-bold">${it.buyCarton.toLocaleString()}</td>` : ''}
+                            <td class="p-2">${Math.round(it.sellStrip).toLocaleString()}</td>
+                            <td class="p-2 font-bold">${it.sellCarton.toLocaleString()}</td>
+                            <td class="p-2 font-black text-emerald-700">${Math.round(line).toLocaleString()}</td>
+                            <td class="p-2 font-bold">${pct}%</td>
+                            <td class="p-1.5"><input class="inp !w-24 !py-1 text-[11px]" value="${it.notes||''}" onchange="updSaleRow(${i},'notes',this.value)" /></td>
+                            <td class="p-2"><button onclick="rmSaleRow(${i})" class="text-rose-600 hover:scale-110 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button></td>
+                          </tr>`;
+                        }).join('')
+                    }
                   </tbody>
                 </table>
               </div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs">
-                <div class="font-bold">صفحة 1 / 1</div>
-                <div class="flex gap-2">
-                  <button onclick="navigate('sales')" class="btn-dark px-3 py-1">المبيعات</button>
-                  <button onclick="navigate('purchases')" class="btn-outline px-3 py-1">المشتريات</button>
-                  <button onclick="navigate('kardex', ${selected ? selected.id : 1})" class="btn-outline px-3 py-1">كاردكس</button>
-                </div>
+
+              <!-- Quick Stats Strip -->
+              <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 p-2.5 text-center text-[11px] font-bold" style="background:var(--surface-2);border-top:1px solid var(--border);">
+                <div>العدد الكلي: <strong class="block text-sm">${tot.totalQty}</strong></div>
+                <div>عدد الشرائط: <strong class="block text-sm">${tot.totalStrips}</strong></div>
+                <div>سعر شراء الكارتون: <strong class="block text-sm">${tab.items[0]?tab.items[0].buyCarton.toLocaleString():0} د.ع</strong></div>
+                <div>سعر بيع الكارتون: <strong class="block text-sm">${tab.items[0]?tab.items[0].sellCarton.toLocaleString():0} د.ع</strong></div>
+                <div>عدد المشتريات: <strong class="block text-sm">${tab.items.length}</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Final Total Bar + Action Buttons -->
+          <div class="bento p-3 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+                <span>إجمالي الفاتورة: <strong class="text-sm">${fmt(tot.sub)}</strong></span>
+                <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg" style="background:var(--surface-2);">
+                  <input type="checkbox" ${tab.useDiscount?'checked':''} onchange="state.salesTabs[${idx}].useDiscount=this.checked; renderSalesPOS(document.getElementById('app')); lucide.createIcons();" />
+                  الخصم:
+                  <input type="number" class="inp !w-20 !py-0.5 text-center" value="${tab.discountVal}" placeholder="د.ع" onchange="state.salesTabs[${idx}].discountVal=Number(this.value)||0; renderSalesPOS(document.getElementById('app')); lucide.createIcons();" />
+                  <input type="number" class="inp !w-14 !py-0.5 text-center" value="${tab.discountPct}" placeholder="%" onchange="state.salesTabs[${idx}].discountPct=Number(this.value)||0; renderSalesPOS(document.getElementById('app')); lucide.createIcons();" /> %
+                </label>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="yellow-box px-5 py-2 text-lg font-black">مجموع الفاتورة : ${fmt(tot.net)}</div>
+                <label class="inline-flex items-center gap-1.5 text-sm font-black cursor-pointer">
+                  <input type="checkbox" ${tab.isCash?'checked':''} onchange="state.salesTabs[${idx}].isCash=this.checked; saveState();" />
+                  نقداً
+                </label>
               </div>
             </div>
 
-            <!-- Left Details Panel -->
-            <div class="lg:col-span-3 sage-card p-3 bg-[#a9c0ab]">
-              <div class="bg-[#1a221d] text-white font-bold text-sm px-3 py-2 rounded mb-3 text-center">تفاصيل الدواء المحدد</div>
-              ${selected ? `
-                <div class="space-y-2 text-xs">
-                  <div class="font-extrabold text-sm text-center pb-1 border-b border-[#849c87]">${selected.name}</div>
-                  <div class="flex justify-between"><span>العدد:</span><span class="font-bold">${selected.qty}</span></div>
-                  <div class="flex justify-between"><span>التعبئة:</span><span class="font-bold">${selected.packSize}</span></div>
-                  <div class="flex justify-between"><span>عدد الشرائط:</span><span class="font-bold">${selected.strips}</span></div>
-                  <hr class="border-[#849c87]" />
-                  <div class="flex justify-between"><span>سعر شراء الكارتون:</span><span class="font-bold">${formatMoney(selected.buyCarton)}</span></div>
-                  <div class="flex justify-between"><span>سعر شراء الشريط:</span><span class="font-bold">${formatMoney(selected.buyStrip)}</span></div>
-                  <div class="flex justify-between"><span>سعر بيع الكارتون:</span><span class="font-bold">${formatMoney(selected.sellCarton)}</span></div>
-                  <div class="flex items-center gap-1.5 py-1">
-                    <input id="quickPriceInput" type="number" value="${selected.sellCarton}" class="sage-input px-2 py-1 w-full text-xs" />
-                    <button onclick="updateMedPrice(${selected.id})" class="btn-dark px-2.5 py-1 whitespace-nowrap">تحديث السعر</button>
-                  </div>
-                  <div class="flex justify-between"><span>سعر بيع الشريط:</span><span class="font-bold">${formatMoney(selected.sellStrip)}</span></div>
-                  <hr class="border-[#849c87]" />
-                  <div><div class="font-bold">تاريخ انتهاء الصلاحية:</div><div class="text-[#152019]">${selected.expiry || 'لا توجد تواريخ مسجلة'}</div></div>
-                  <div><div class="font-bold">الشركات:</div><div>${selected.supplier || 'لا توجد شركات مسجلة'}</div></div>
-                  <div><div class="font-bold">باج نمبر:</div><div>${selected.batch || 'لا توجد أرقام دفعات'}</div></div>
-                </div>
-              ` : '<div class="text-xs text-center py-6">اختر دواء لعرض تفاصيله</div>'}
+            <!-- 11 Action Buttons -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-2" style="border-top:1px solid var(--border);">
+              <button onclick="saveAndNewSale()" class="btn btn-primary"><i data-lucide="save" class="w-3.5 h-3.5"></i> جديد F5</button>
+              <button onclick="printReceipt('sales','80mm')" class="btn btn-soft"><i data-lucide="printer" class="w-3.5 h-3.5"></i> طباعة 80MM F8</button>
+              <button onclick="printReceipt('sales','A4')" class="btn btn-soft"><i data-lucide="file-text" class="w-3.5 h-3.5"></i> طباعة A4 F9</button>
+              <button onclick="showInvoiceProfit()" class="btn btn-soft"><i data-lucide="trending-up" class="w-3.5 h-3.5"></i> الربح</button>
+              <button onclick="navigate('medications')" class="btn btn-soft"><i data-lucide="pill" class="w-3.5 h-3.5"></i> معلومات الدواء</button>
+              <button onclick="navigate('purchases')" class="btn btn-soft"><i data-lucide="shopping-cart" class="w-3.5 h-3.5"></i> شراء جديد</button>
+              <button onclick="previewReceipt('80mm')" class="btn btn-soft"><i data-lucide="eye" class="w-3.5 h-3.5"></i> معاينة 80MM F10</button>
+              <button onclick="previewReceipt('A4')" class="btn btn-soft"><i data-lucide="file-search" class="w-3.5 h-3.5"></i> معاينة A4 F11</button>
+              <button onclick="navigate('accounts')" class="btn btn-soft"><i data-lucide="user-check" class="w-3.5 h-3.5"></i> حساب المشتري</button>
+              <button onclick="openTransferCustomer()" class="btn btn-soft"><i data-lucide="arrow-left-right" class="w-3.5 h-3.5"></i> تحويل إلى زبون آخر</button>
+              <button onclick="navigate('home')" class="btn btn-soft mr-auto"><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i> رجوع</button>
             </div>
           </div>
         </div>
       `;
     }
 
-    function updateMedPrice(id) {
-      const val = Number(document.getElementById('quickPriceInput').value);
-      const med = state.medications.find(m => m.id === id);
-      if (!med || val <= 0) return showToast('أدخل سعراً صحيحاً', 'error');
-      med.sellCarton = val;
-      med.sellStrip = Math.round(val / (med.packSize || 1));
-      saveState();
-      showToast('تم تحديث سعر البيع بنجاح');
-      renderMedications(document.getElementById('appContent'));
+    function filterSalesDropdown(q) {
+      const box = document.getElementById('salesDropdown');
+      const s = q.trim().toLowerCase();
+      if (!s) { box.classList.add('hidden'); return; }
+      const hits = state.medications.filter(m => m.name.toLowerCase().includes(s) || m.barcode.includes(s) || m.scientific.toLowerCase().includes(s)).slice(0, 8);
+      box.innerHTML = hits.length === 0
+        ? '<div class="p-3 text-xs font-bold opacity-60">لا توجد نتائج</div>'
+        : hits.map(m => `<button onclick="addDrugToSales(${m.id}); document.getElementById('salesSearchInp').value=''; document.getElementById('salesDropdown').classList.add('hidden');" class="w-full text-right p-2 rounded-lg hover:bg-[var(--surface-2)] flex justify-between text-xs font-bold">
+            <span>${m.name} <small class="opacity-65">(${m.company})</small></span>
+            <span class="text-emerald-700">${m.sellCarton.toLocaleString()} د.ع | متوفر: ${m.qty}</span>
+          </button>`).join('');
+      box.classList.remove('hidden');
     }
 
-    function deleteMed(id) {
-      state.medications = state.medications.filter(m => m.id !== id);
-      saveState();
-      showToast('تم حذف الدواء');
-      renderMedications(document.getElementById('appContent'));
-    }
-
-    function openAddMedModal(editId = null) {
-      const m = editId ? state.medications.find(x => x.id === editId) : {};
-      openModal(editId ? 'تعديل دواء' : 'إضافة دواء جديد', `
-        <form onsubmit="saveMedForm(event, ${editId || 'null'})" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div><label class="font-bold">اسم الدواء *</label><input name="name" required value="${m.name || ''}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">الاسم العلمي</label><input name="scientific" value="${m.scientific || ''}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">الشركة المصنعة</label><input name="company" value="${m.company || ''}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">الصنف</label>
-            <select name="category" class="sage-input w-full p-2 mt-1">
-              ${['Tab', 'Cap', 'Syrup', 'Inj', 'Cream', 'Drops'].map(c => `<option ${m.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-            </select>
-          </div>
-          <div><label class="font-bold">الباركود</label><input name="barcode" value="${m.barcode || ''}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">الكمية (كارتون)</label><input type="number" name="qty" value="${m.qty || 10}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">التعبئة (شرائط بالكارتون)</label><input type="number" name="packSize" value="${m.packSize || 2}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">تاريخ الانتهاء</label><input type="date" name="expiry" value="${m.expiry || '2027-12-01'}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">سعر شراء الكارتون</label><input type="number" name="buyCarton" value="${m.buyCarton || 5000}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">سعر بيع الكارتون</label><input type="number" name="sellCarton" value="${m.sellCarton || 7500}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">باج نمبر</label><input name="batch" value="${m.batch || 'B-101'}" class="sage-input w-full p-2 mt-1" /></div>
-          <div><label class="font-bold">المذخر / الشركة</label><input name="supplier" value="${m.supplier || 'مذخر الرافدين'}" class="sage-input w-full p-2 mt-1" /></div>
-          <div class="sm:col-span-2 flex justify-end gap-2 mt-2">
-            <button type="button" onclick="closeModal()" class="btn-outline px-4 py-2 font-bold">إلغاء</button>
-            <button type="submit" class="btn-dark px-5 py-2 font-bold">حفظ الدواء</button>
-          </div>
-        </form>
-      `);
-    }
-
-    function saveMedForm(e, editId) {
-      e.preventDefault();
-      const fd = new FormData(e.target);
-      const packSize = Math.max(1, Number(fd.get('packSize')));
-      const qty = Number(fd.get('qty'));
-      const buyCarton = Number(fd.get('buyCarton'));
-      const sellCarton = Number(fd.get('sellCarton'));
-      const obj = {
-        id: editId || Date.now(),
-        name: fd.get('name'),
-        scientific: fd.get('scientific'),
-        company: fd.get('company'),
-        category: fd.get('category'),
-        barcode: fd.get('barcode') || String(Math.floor(100000000000 + Math.random() * 900000000000)),
-        qty,
-        packSize,
-        strips: qty * packSize,
-        buyCarton,
-        buyStrip: Math.round(buyCarton / packSize),
-        sellCarton,
-        sellStrip: Math.round(sellCarton / packSize),
-        expiry: fd.get('expiry'),
-        batch: fd.get('batch'),
-        supplier: fd.get('supplier'),
-      };
-      if (editId) {
-        const idx = state.medications.findIndex(x => x.id === editId);
-        if (idx >= 0) state.medications[idx] = obj;
-      } else {
-        state.medications.unshift(obj);
-      }
-      saveState();
-      closeModal();
-      showToast('تم حفظ بيانات الدواء بنجاح');
-      renderMedications(document.getElementById('appContent'));
-    }
-
-    /* ==================== 4. SALES INVOICE (POS) ==================== */
-    function calcDraftTotals(draft) {
-      let sub = 0;
-      let cost = 0;
-      draft.items.forEach(it => {
-        const lineTotal = (Number(it.qty) || 0) * (Number(it.sellCarton) || 0);
-        const lineCost = (Number(it.qty) || 0) * (Number(it.buyCarton) || 0);
-        sub += lineTotal;
-        cost += lineCost;
+    function addDrugToSales(id) {
+      const m = state.medications.find(x => x.id === id);
+      if (!m) return;
+      const tab = state.salesTabs[state.activeSalesTab];
+      const ex = tab.items.find(it => it.id === id);
+      if (ex) ex.qty++;
+      else tab.items.push({
+        id: m.id, name: m.name, category: m.category, company: m.company, expiry: m.expiry, batch: m.batch,
+        qty: 1, pack: m.pack || 1, strips: 0, bonus: 0, buyCarton: m.buyCarton, sellCarton: m.sellCarton,
+        sellStrip: m.sellCarton / Math.max(1, m.pack || 1), notes: ''
       });
-      let discount = 0;
-      if (draft.discountEnabled) {
-        const dv = Number(draft.discountValue) || 0;
-        discount = draft.discountPercent ? (sub * dv / 100) : dv;
+      saveState(); renderSalesPOS(document.getElementById('app')); lucide.createIcons();
+    }
+    function updSaleRow(i, field, val) {
+      const tab = state.salesTabs[state.activeSalesTab];
+      tab.items[i][field] = field === 'notes' ? val : Math.max(0, Number(val) || 0);
+      saveState(); renderSalesPOS(document.getElementById('app')); lucide.createIcons();
+    }
+    function rmSaleRow(i) {
+      state.salesTabs[state.activeSalesTab].items.splice(i, 1);
+      saveState(); renderSalesPOS(document.getElementById('app')); lucide.createIcons();
+    }
+    function openBarcodePrompt() {
+      openModal('إدخال / مسح الباركود', `
+        <div class="space-y-3">
+          <input id="bcInp" class="inp font-mono" placeholder="امسح أو اكتب رقم الباركود..." autofocus />
+          <button onclick="const v=document.getElementById('bcInp').value.trim(); const m=state.medications.find(x=>x.barcode===v); if(m){addDrugToSales(m.id); closeModal(); toast('تمت إضافة '+m.name);}else toast('الباركود غير موجود','danger');" class="btn btn-primary w-full">بحث وإضافة</button>
+        </div>
+      `, 'max-w-sm');
+    }
+    function openQuickAdd(kind) {
+      const title = kind === 'customer' ? 'إضافة مشتري جديد' : kind === 'doctor' ? 'إضافة طبيب جديد' : 'إضافة مندوب جديد';
+      openModal(title, `
+        <div class="space-y-3 text-xs font-bold">
+          <input id="qaName" class="inp" placeholder="الاسم الكامل..." />
+          ${kind==='customer'?'<input id="qaPhone" class="inp" placeholder="رقم الهاتف..." />':''}
+          <button onclick="saveQuickAdd('${kind}')" class="btn btn-primary w-full">حفظ</button>
+        </div>
+      `, 'max-w-sm');
+    }
+    function saveQuickAdd(kind) {
+      const n = document.getElementById('qaName').value.trim();
+      if (!n) return toast('اكتب الاسم أولاً', 'danger');
+      if (kind === 'customer') {
+        const id = Date.now();
+        state.customers.push({ id, name: n, phone: document.getElementById('qaPhone').value.trim() || '-', balance: 0 });
+        state.salesTabs[state.activeSalesTab].customerId = id;
+      } else if (kind === 'doctor') {
+        state.doctors.push(n);
+        state.salesTabs[state.activeSalesTab].doctor = n;
+      } else {
+        state.reps.push(n);
+        state.salesTabs[state.activeSalesTab].rep = n;
       }
-      const total = Math.max(0, sub - discount);
-      return { sub, discount, total, profit: total - cost };
+      saveState(); closeModal(); toast('تمت الإضافة'); renderSalesPOS(document.getElementById('app')); lucide.createIcons();
+    }
+    function openTransferCustomer() {
+      openModal('تحويل الفاتورة إلى زبون آخر', `
+        <div class="space-y-3">
+          <select id="trCust" class="inp">${state.customers.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}</select>
+          <button onclick="state.salesTabs[state.activeSalesTab].customerId=Number(document.getElementById('trCust').value); saveState(); closeModal(); toast('تم تحويل الفاتورة'); renderSalesPOS(document.getElementById('app')); lucide.createIcons();" class="btn btn-primary w-full">تحويل الآن</button>
+        </div>
+      `, 'max-w-sm');
+    }
+    function showInvoiceProfit() {
+      const tot = calcSalesTotals(state.salesTabs[state.activeSalesTab]);
+      openModal('تقرير ربح الفاتورة الحالية', `
+        <div class="grid grid-cols-2 gap-3 text-center font-bold text-sm">
+          <div class="p-3 rounded-xl" style="background:var(--surface-2);">إجمالي البيع<div class="text-lg font-black">${fmt(tot.net)}</div></div>
+          <div class="p-3 rounded-xl" style="background:var(--surface-2);">إجمالي الكلفة<div class="text-lg font-black">${fmt(tot.cost)}</div></div>
+          <div class="col-span-2 yellow-box p-4">صافي الربح: <strong class="text-xl">${fmt(tot.profit)}</strong></div>
+        </div>
+      `, 'max-w-md');
+    }
+    function saveAndNewSale() {
+      const tab = state.salesTabs[state.activeSalesTab];
+      if (tab.items.length === 0) return toast('الفاتورة فارغة!', 'danger');
+      const tot = calcSalesTotals(tab);
+      const cust = state.customers.find(c => c.id === Number(tab.customerId)) || state.customers[0];
+
+      tab.items.forEach(it => {
+        const m = state.medications.find(x => x.id === it.id);
+        if (m) m.qty = Math.max(0, m.qty - it.qty);
+      });
+      state.salesInvoices.unshift({ id: Date.now(), date: tab.date, customer: cust.name, total: tot.net, profit: tot.profit, isCash: tab.isCash, items: [...tab.items] });
+      if (tab.isCash) {
+        state.cashbox.unshift({ id: Date.now(), date: tab.date, desc: `مبيعات (${cust.name})`, type: 'in', amount: tot.net });
+      } else {
+        cust.balance += tot.net;
+      }
+      tab.items = []; tab.discountVal = 0; tab.discountPct = 0; tab.useDiscount = false; tab.notes = '';
+      saveState(); toast('تم حفظ الفاتورة وتحديث المخزون والصندوق بنجاح');
+      renderSalesPOS(document.getElementById('app')); lucide.createIcons();
     }
 
-    function renderSales(el) {
-      const tab = state.activeSalesTab;
-      const draft = state.salesDrafts[tab];
-      const totals = calcDraftTotals(draft);
-      const cust = state.customers.find(c => c.id == draft.customerId) || state.customers[0];
+    function buildReceiptText(kind) {
+      const tab = state.salesTabs[state.activeSalesTab];
+      const tot = calcSalesTotals(tab);
+      const cust = state.customers.find(c => c.id === Number(tab.customerId)) || state.customers[0];
+      let lines = [
+        state.printer.pharmacyName,
+        `هاتف: ${state.printer.phone}`,
+        `التاريخ: ${tab.date} | المشتري: ${cust.name}`,
+        '--------------------------------'
+      ];
+      tab.items.forEach(it => lines.push(`${it.name} x${it.qty} = ${(it.qty*it.sellCarton).toLocaleString()} د.ع`));
+      lines.push('--------------------------------');
+      lines.push(`المجموع: ${fmt(tot.net)}`);
+      lines.push(state.printer.footer);
+      lines.push('iPharma Web — صنع من قبل إبراهيم إسماعيل');
+      return lines.join('\n');
+    }
+
+    function buildReceiptHTML(size) {
+      const tab = state.salesTabs[state.activeSalesTab];
+      const tot = calcSalesTotals(tab);
+      const cust = state.customers.find(c => c.id === Number(tab.customerId)) || state.customers[0];
+      const is80 = size === '80mm';
+      return `
+        <div style="${is80?'max-width:290px;margin:0 auto;font-size:12px;':'font-size:14px;padding:12px;'}font-family:Tajawal,sans-serif;color:#000;background:#fff;direction:rtl;">
+          <div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:8px;">
+            <div style="font-size:18px;font-weight:900;">${state.printer.pharmacyName}</div>
+            <div>${state.printer.address} | ${state.printer.phone}</div>
+            <div style="font-weight:700;margin-top:4px;">فاتورة مبيعات رقم ${state.activeSalesTab} — ${tab.date}</div>
+            <div>المشتري: ${cust.name} | الطبيب: ${tab.doctor}</div>
+          </div>
+          <table style="width:100%;border-collapse:collapse;margin-bottom:8px;">
+            <thead><tr style="border-bottom:1px solid #000;"><th style="text-align:right;padding:4px;">الدواء</th><th style="padding:4px;">العدد</th><th style="padding:4px;">الإجمالي</th></tr></thead>
+            <tbody>${tab.items.map(it=>`<tr style="border-bottom:1px dashed #999;"><td style="padding:4px;">${it.name}</td><td style="text-align:center;padding:4px;">${it.qty}</td><td style="text-align:center;padding:4px;">${(it.qty*it.sellCarton).toLocaleString()}</td></tr>`).join('')}</tbody>
+          </table>
+          <div style="border-top:2px solid #000;padding-top:6px;font-weight:900;font-size:16px;display:flex;justify-content:space-between;">
+            <span>المجموع النهائي:</span><span>${fmt(tot.net)}</span>
+          </div>
+          <div style="text-align:center;margin-top:12px;font-size:11px;">${state.printer.footer}<br/><strong>iPharma Web — صنع من قبل إبراهيم إسماعيل</strong></div>
+        </div>
+      `;
+    }
+
+    function previewReceipt(size) {
+      openModal(`معاينة فاتورة ${size.toUpperCase()}`, `
+        <div class="space-y-3">
+          <div class="border rounded-xl p-3 bg-white">${buildReceiptHTML(size)}</div>
+          <div class="flex flex-wrap gap-2 justify-end">
+            <button onclick="copyText(buildReceiptText('sales'))" class="btn btn-soft"><i data-lucide="copy" class="w-4 h-4"></i> نسخ كنص</button>
+            <button onclick="printReceipt('sales','${size}')" class="btn btn-primary"><i data-lucide="printer" class="w-4 h-4"></i> طباعة الآن</button>
+          </div>
+        </div>
+      `, size === '80mm' ? 'max-w-md' : 'max-w-2xl');
+    }
+    function printReceipt(kind, size) {
+      document.getElementById('printArea').innerHTML = buildReceiptHTML(size);
+      window.print();
+    }
+
+    /* ======================= 3. PURCHASES ======================= */
+    function renderPurchases(el) {
+      const p = state.purchDraft;
+      const total = Math.max(0, p.items.reduce((a,it)=>a+it.qty*it.buyCarton, 0) - (Number(p.discountVal)||0));
+      el.innerHTML = `
+        <div class="bento p-4 space-y-4">
+          <h2 class="text-base font-black flex items-center gap-2"><i data-lucide="shopping-cart" class="w-5 h-5" style="color:var(--primary);"></i> قائمة مشتريات جديدة</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs font-bold">
+            <div><label class="block mb-1">الشركة / المذخر</label><select class="inp" onchange="state.purchDraft.supplierId=Number(this.value); saveState();">${state.suppliers.map(s=>`<option value="${s.id}" ${s.id===p.supplierId?'selected':''}>${s.name}</option>`).join('')}</select></div>
+            <div><label class="block mb-1">رقم فاتورة الشركة</label><input class="inp" value="${p.invNo}" onchange="state.purchDraft.invNo=this.value; saveState();" /></div>
+            <div><label class="block mb-1">التاريخ</label><input type="date" class="inp" value="${p.date}" onchange="state.purchDraft.date=this.value; saveState();" /></div>
+            <div><label class="block mb-1">إضافة دواء</label><select class="inp" onchange="if(this.value){addPurchItem(Number(this.value)); this.value='';}"><option value="">-- اختر دواء --</option>${state.medications.map(m=>`<option value="${m.id}">${m.name} (${m.buyCarton} د.ع)</option>`).join('')}</select></div>
+          </div>
+          <div class="overflow-x-auto border rounded-xl" style="border-color:var(--border);">
+            <table class="w-full text-xs text-center">
+              <thead><tr style="background:var(--surface-2);" class="font-black"><th class="p-2.5 text-right">الدواء</th><th class="p-2.5">العدد</th><th class="p-2.5">سعر الشراء</th><th class="p-2.5">الإجمالي</th><th class="p-2.5">حذف</th></tr></thead>
+              <tbody class="divide-y" style="border-color:var(--border);">
+                ${p.items.length===0?'<tr><td colspan="5" class="p-8 opacity-60 font-bold">أضف أدوية للفاتورة</td></tr>':
+                p.items.map((it,i)=>`<tr>
+                  <td class="p-2.5 text-right font-bold">${it.name}</td>
+                  <td class="p-2"><input type="number" min="1" class="inp !w-20 text-center" value="${it.qty}" onchange="state.purchDraft.items[${i}].qty=Number(this.value)||1; renderPurchases(document.getElementById('app')); lucide.createIcons();" /></td>
+                  <td class="p-2"><input type="number" class="inp !w-24 text-center" value="${it.buyCarton}" onchange="state.purchDraft.items[${i}].buyCarton=Number(this.value)||0; renderPurchases(document.getElementById('app')); lucide.createIcons();" /></td>
+                  <td class="p-2 font-black">${(it.qty*it.buyCarton).toLocaleString()}</td>
+                  <td class="p-2"><button onclick="state.purchDraft.items.splice(${i},1); renderPurchases(document.getElementById('app')); lucide.createIcons();" class="text-rose-600 font-bold">✕</button></td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="yellow-box px-5 py-2 text-lg font-black">مجموع المشتريات : ${fmt(total)}</div>
+            <button onclick="savePurchase()" class="btn btn-primary"><i data-lucide="check" class="w-4 h-4"></i> حفظ الفاتورة وتزويد المخزون</button>
+          </div>
+        </div>
+      `;
+    }
+    function addPurchItem(id) {
+      const m = state.medications.find(x => x.id === id);
+      if (!m) return;
+      state.purchDraft.items.push({ id: m.id, name: m.name, qty: 1, buyCarton: m.buyCarton });
+      saveState(); renderPurchases(document.getElementById('app')); lucide.createIcons();
+    }
+    function savePurchase() {
+      const p = state.purchDraft;
+      if (p.items.length === 0) return toast('الفاتورة فارغة', 'danger');
+      const total = Math.max(0, p.items.reduce((a,it)=>a+it.qty*it.buyCarton, 0) - (Number(p.discountVal)||0));
+      p.items.forEach(it => {
+        const m = state.medications.find(x => x.id === it.id);
+        if (m) { m.qty += it.qty; m.buyCarton = it.buyCarton; }
+      });
+      state.purchaseInvoices.unshift({ id: Date.now(), date: p.date, invNo: p.invNo, total, items: [...p.items] });
+      state.cashbox.unshift({ id: Date.now(), date: p.date, desc: `مشتريات (${p.invNo})`, type: 'out', amount: total });
+      p.items = [];
+      saveState(); toast('تم حفظ فاتورة المشتريات وتحديث المخزون');
+      renderPurchases(document.getElementById('app')); lucide.createIcons();
+    }
+
+    /* ======================= 4. MEDICINES & YELLOW BOX ======================= */
+    function renderMeds(el) {
+      const q = medQuery.trim().toLowerCase();
+      const list = state.medications.filter(m => !q || m.name.toLowerCase().includes(q) || m.scientific.toLowerCase().includes(q) || m.barcode.includes(q));
+      const totalStock = state.medications.reduce((a,m)=>a+m.qty*m.sellCarton, 0);
 
       el.innerHTML = `
-        <div class="sage-card p-3 flex flex-col gap-2.5">
-          <!-- Multi-Invoice Hold Tabs -->
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-sm">💲 قائمة مبيعات رقم : ${tab}</span>
-              <span class="text-xs">المستخدم الحالي: ${state.settings.currentUser} | أنشأها: ${state.settings.currentUser}</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              ${[1, 2, 3, 4].map(t => {
-                const tt = calcDraftTotals(state.salesDrafts[t]);
-                return `
-                  <button onclick="state.activeSalesTab=${t}; renderSales(document.getElementById('appContent'))"
-                    class="px-3 py-1 rounded border text-xs font-bold flex items-center gap-1.5 ${tab === t ? 'bg-[#1a221d] text-white border-[#1a221d]' : 'bg-[#c9dbc9] border-[#7f9782]'}">
-                    <span class="w-4 h-4 rounded-full bg-[#b3c8b5] text-[#152019] inline-flex items-center justify-center text-[10px]">${t}</span>
-                    <span>${Math.round(tt.total)} د.ع</span>
-                  </button>
-                `;
-              }).join('')}
+        <div class="space-y-3">
+          <div class="bento p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-black flex items-center gap-2"><i data-lucide="pill" class="w-5 h-5" style="color:var(--primary);"></i> الأدوية ومعلومات الدواء</h2>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="openDrugForm()" class="btn btn-primary"><i data-lucide="plus" class="w-4 h-4"></i> إضافة علاج</button>
+              <button onclick="saveState(); toast('تم الحفظ اليدوي')" class="btn btn-soft"><i data-lucide="save" class="w-4 h-4"></i> حفظ</button>
+              <button onclick="openTrash()" class="btn btn-soft"><i data-lucide="trash-2" class="w-4 h-4"></i> سلة الاسترجاع (${state.trash.length})</button>
+              <button onclick="exportJSON()" class="btn btn-soft"><i data-lucide="download" class="w-4 h-4"></i> تصدير JSON</button>
+              <button onclick="document.getElementById('impJson').click()" class="btn btn-soft"><i data-lucide="upload" class="w-4 h-4"></i> استيراد</button>
+              <input id="impJson" type="file" accept=".json" class="hidden" onchange="importJSON(event)" />
             </div>
           </div>
 
-          <!-- Header Fields -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-xs items-end">
-            <div class="col-span-2 sm:col-span-1">
-              <label class="font-bold">المشتري</label>
-              <select onchange="state.salesDrafts[${tab}].customerId=Number(this.value); saveState(); renderSales(document.getElementById('appContent'))" class="sage-input w-full p-1.5">
-                ${state.customers.map(c => `<option value="${c.id}" ${c.id == draft.customerId ? 'selected' : ''}>${c.name}</option>`).join('')}
-              </select>
+          <!-- THE YELLOW BOX -->
+          <div class="yellow-box p-4 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-black text-sm flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4 fill-current"></i> الخانة الصفراء — ملاحظات وتنبيهات الأدوية والمجموع السريع</span>
+              <span class="text-xs font-black px-3 py-1 rounded-full bg-black/10">قيمة المخزون: ${fmt(totalStock)}</span>
             </div>
-            <div>
-              <label class="font-bold">رصيد الحساب</label>
-              <input readonly value="${formatNum(cust ? cust.balance : 0)}" class="sage-input w-full p-1.5 font-bold" />
-            </div>
-            <div>
-              <label class="font-bold">العملة</label>
-              <select onchange="state.salesDrafts[${tab}].currency=this.value; saveState();" class="sage-input w-full p-1.5">
-                <option value="IQD" ${draft.currency === 'IQD' ? 'selected' : ''}>دينار عراقي</option>
-                <option value="USD" ${draft.currency === 'USD' ? 'selected' : ''}>دولار</option>
-              </select>
-            </div>
-            <div>
-              <label class="font-bold">سعر الصرف</label>
-              <input type="number" value="${draft.rate}" onchange="state.salesDrafts[${tab}].rate=Number(this.value); saveState();" class="sage-input w-full p-1.5" />
-            </div>
-            <div>
-              <label class="font-bold">التاريخ</label>
-              <input type="date" value="${draft.date}" onchange="state.salesDrafts[${tab}].date=this.value; saveState();" class="sage-input w-full p-1.5" />
-            </div>
-            <div>
-              <label class="font-bold">الأطباء</label>
-              <select onchange="state.salesDrafts[${tab}].doctorId=this.value; saveState();" class="sage-input w-full p-1.5">
-                <option value="">بدون</option>
-                ${state.doctors.map(d => `<option value="${d.id}" ${draft.doctorId == d.id ? 'selected' : ''}>${d.name}</option>`).join('')}
-              </select>
-            </div>
-            <div class="flex items-center gap-1.5 justify-end pb-1">
-              <label class="flex items-center gap-1 font-bold cursor-pointer">
-                <input type="checkbox" ${draft.showBuy ? 'checked' : ''} onchange="state.salesDrafts[${tab}].showBuy=this.checked; renderSales(document.getElementById('appContent'))" />
-                عرض سعر الشراء
-              </label>
+            <div class="flex gap-2">
+              <input id="ynInp" class="inp !bg-white/90 !text-amber-950 !border-amber-500 font-bold" value="${(state.yellowNote||'').replace(/"/g,'&quot;')}" />
+              <button onclick="state.yellowNote=document.getElementById('ynInp').value; saveState(); toast('تم حفظ الخانة الصفراء','warn');" class="btn btn-primary">حفظ الملاحظة</button>
             </div>
           </div>
 
-          <!-- Search Bar -->
-          <div class="relative">
-            <input id="salesSearchInput" type="text" placeholder="بحث عن دواء في الجدول (الاسم التجاري / العلمي / الباركود)..."
-              oninput="handleSalesAutocomplete(this.value)"
-              class="sage-input w-full px-3 py-2 text-sm font-semibold" />
-            <div id="salesAutocomplete" class="hidden absolute right-0 left-0 top-full bg-[#c9dbc9] border-2 border-[#1a221d] rounded-b shadow-xl z-30 max-h-60 overflow-y-auto"></div>
-          </div>
-
-          <!-- Body: Favorites + Table -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5">
-            <div class="lg:col-span-2 sage-card p-2 bg-[#a7bfa9]">
-              <div class="font-bold text-xs text-center border-b border-[#849c87] pb-1 mb-2">المفضلة</div>
-              <div class="flex flex-wrap lg:flex-col gap-1.5">
-                ${state.favorites.map(fid => {
-                  const fm = state.medications.find(m => m.id === fid);
-                  if (!fm) return '';
-                  return `<button onclick="addMedToSales(${fm.id})" class="text-right text-xs font-bold bg-[#c9dbc9] hover:bg-[#1a221d] hover:text-white border border-[#7f9782] rounded px-2 py-1.5 truncate">${fm.name}</button>`;
-                }).join('')}
-              </div>
-            </div>
-
-            <div class="lg:col-span-10 overflow-x-auto border border-[#7f9782] rounded min-h-[260px] bg-[#c9dbc9]">
-              <table class="ipharma-table">
-                <thead>
-                  <tr>
-                    <th>اسم الدواء</th>
-                    <th>الصنف</th>
-                    <th>الشركة</th>
-                    <th>الانتهاء</th>
-                    <th>باج نمبر</th>
-                    <th>العدد</th>
-                    <th>التعبئة</th>
-                    ${draft.showBuy ? '<th>سعر الشراء</th>' : ''}
-                    <th>سعر بيع الشريط</th>
-                    <th>سعر بيع الكارتون</th>
-                    <th>الاجمالي</th>
-                    <th>الارباح %</th>
-                    <th>حذف</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${draft.items.length === 0 ? `<tr><td colspan="13" class="text-center py-10 text-sm font-semibold text-[#3f5243]">ابحث عن دواء أو اختر من المفضلة لإضافته للفاتورة</td></tr>` :
-                  draft.items.map((it, idx) => {
-                    const lt = (Number(it.qty) || 0) * (Number(it.sellCarton) || 0);
-                    const lc = (Number(it.qty) || 0) * (Number(it.buyCarton) || 0);
-                    const pPct = lc > 0 ? Math.round(((lt - lc) / lc) * 100) : 0;
-                    return `
-                      <tr>
-                        <td class="font-bold">${it.name}</td>
-                        <td class="text-center">${it.category}</td>
-                        <td>${it.company}</td>
-                        <td class="text-center">${it.expiry}</td>
-                        <td class="text-center">${it.batch}</td>
-                        <td class="w-16"><input type="number" min="1" value="${it.qty}" onchange="updateSalesItem(${idx}, 'qty', this.value)" class="sage-input w-14 p-1 text-center font-bold" /></td>
-                        <td class="text-center">${it.packSize}</td>
-                        ${draft.showBuy ? `<td class="text-center">${formatNum(it.buyCarton)}</td>` : ''}
-                        <td class="text-center">${formatNum(Math.round(it.sellCarton / (it.packSize || 1)))}</td>
-                        <td class="w-24"><input type="number" value="${it.sellCarton}" onchange="updateSalesItem(${idx}, 'sellCarton', this.value)" class="sage-input w-20 p-1 text-center font-bold" /></td>
-                        <td class="text-center font-extrabold">${formatNum(lt)}</td>
-                        <td class="text-center font-bold text-green-900">${pPct}%</td>
-                        <td class="text-center"><button onclick="removeSalesItem(${idx})" class="text-red-800 font-bold">✕</button></td>
-                      </tr>
-                    `;
-                  }).join('')}
+          <div class="bento p-3.5 space-y-3">
+            <input class="inp max-w-md" placeholder="بحث بالاسم التجاري، العلمي، أو الباركود..." value="${medQuery}" oninput="medQuery=this.value; renderMeds(document.getElementById('app')); lucide.createIcons();" />
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs text-center border-collapse">
+                <thead><tr style="background:var(--surface-2);" class="font-black">
+                  <th class="p-2.5 text-right">اسم الدواء</th><th class="p-2.5">الاسم العلمي</th><th class="p-2.5">الشركة</th>
+                  <th class="p-2.5">العدد</th><th class="p-2.5">الشراء</th><th class="p-2.5">البيع</th><th class="p-2.5">الانتهاء</th><th class="p-2.5">إجراءات</th>
+                </tr></thead>
+                <tbody class="divide-y" style="border-color:var(--border);">
+                  ${list.map(m => `
+                    <tr class="hover:bg-black/5">
+                      <td class="p-2.5 text-right font-black">${m.name}</td>
+                      <td class="p-2.5 opacity-80">${m.scientific}</td>
+                      <td class="p-2.5">${m.company}</td>
+                      <td class="p-2.5 font-black ${m.qty<=10?'text-rose-600':''}">${m.qty}</td>
+                      <td class="p-2.5">${m.buyCarton.toLocaleString()}</td>
+                      <td class="p-2.5 font-black text-emerald-700">${m.sellCarton.toLocaleString()}</td>
+                      <td class="p-2.5">${m.expiry}</td>
+                      <td class="p-2.5 whitespace-nowrap">
+                        <button onclick="openDrugForm(${m.id})" class="p-1 text-emerald-700"><i data-lucide="edit-3" class="w-4 h-4"></i></button>
+                        <button onclick="delDrug(${m.id})" class="p-1 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                      </td>
+                    </tr>
+                  `).join('')}
                 </tbody>
               </table>
             </div>
           </div>
-
-          <!-- Bottom Totals -->
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#a7bfa9] border border-[#7f9782] rounded p-2">
-            <div class="flex flex-wrap items-center gap-3">
-              <div class="bg-[#f4dc3a] border border-[#a89412] text-[#152019] font-extrabold px-4 py-1.5 rounded text-base shadow-sm">
-                مجموع الفاتورة : ${formatNum(totals.total)}
-              </div>
-              <label class="flex items-center gap-1 font-bold text-sm cursor-pointer">
-                <input type="checkbox" ${draft.cash ? 'checked' : ''} onchange="state.salesDrafts[${tab}].cash=this.checked; saveState();" />
-                نقدا
-              </label>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <label class="flex items-center gap-1 cursor-pointer">
-                <input type="checkbox" ${draft.discountEnabled ? 'checked' : ''} onchange="state.salesDrafts[${tab}].discountEnabled=this.checked; renderSales(document.getElementById('appContent'))" />
-                الخصم :
-              </label>
-              <input type="number" value="${draft.discountValue}" onchange="state.salesDrafts[${tab}].discountValue=Number(this.value); renderSales(document.getElementById('appContent'))" class="sage-input w-20 p-1 text-center" />
-              <label class="flex items-center gap-1 cursor-pointer">
-                <input type="checkbox" ${draft.discountPercent ? 'checked' : ''} onchange="state.salesDrafts[${tab}].discountPercent=this.checked; renderSales(document.getElementById('appContent'))" />
-                %
-              </label>
-              <span class="px-2">اجمالي الفاتورة : ${formatNum(totals.sub)}</span>
-            </div>
-          </div>
-
-          <!-- Action Buttons Row -->
-          <div class="flex flex-wrap items-center justify-between gap-1.5 text-xs font-bold">
-            <button onclick="navigate('home')" class="btn-outline px-4 py-1.5">رجوع</button>
-            <div class="flex flex-wrap gap-1.5">
-              <button onclick="navigate('ledger')" class="btn-outline px-2.5 py-1.5">حساب المشتري</button>
-              <button onclick="previewInvoice('sales', 'A4')" class="btn-outline px-2.5 py-1.5">معاينة A4 F11</button>
-              <button onclick="previewInvoice('sales', '80MM')" class="btn-outline px-2.5 py-1.5">معاينة 80MM F10</button>
-              <button onclick="navigate('purchases')" class="btn-outline px-2.5 py-1.5">شراء جديد</button>
-              <button onclick="navigate('medications')" class="btn-outline px-2.5 py-1.5">معلومات الدواء</button>
-              <button onclick="showToast('ربح هذه الفاتورة: ${formatMoney(totals.profit)}')" class="btn-dark px-3 py-1.5">الربح</button>
-              <button onclick="finalizeSale('A4')" class="btn-dark px-3 py-1.5">طباعة A4 F9</button>
-              <button onclick="finalizeSale('80MM')" class="btn-dark px-3 py-1.5">طباعة 80MM F8</button>
-              <button onclick="clearSalesDraft()" class="btn-dark px-3 py-1.5">جديد F5</button>
-            </div>
-          </div>
         </div>
       `;
     }
 
-    function handleSalesAutocomplete(val) {
-      const box = document.getElementById('salesAutocomplete');
-      const q = val.trim().toLowerCase();
-      if (!q) { box.classList.add('hidden'); return; }
-      const matches = state.medications.filter(m =>
-        m.name.toLowerCase().includes(q) || (m.scientific || '').toLowerCase().includes(q) || (m.barcode || '').includes(q)
-      ).slice(0, 8);
-      if (matches.length === 0) {
-        box.innerHTML = `<div class="p-2 text-xs text-center">لا توجد نتائج مطابقة</div>`;
-      } else {
-        box.innerHTML = matches.map(m => `
-          <div onclick="addMedToSales(${m.id})" class="px-3 py-2 text-xs flex justify-between items-center hover:bg-[#1a221d] hover:text-white cursor-pointer border-b border-[#8fa792]">
-            <span class="font-bold">${m.name}</span>
-            <span>متوفر: ${m.qty} | ${formatMoney(m.sellCarton)}</span>
+    function openDrugForm(id = null) {
+      const m = id ? state.medications.find(x => x.id === id) : {};
+      openModal(id ? 'تعديل دواء' : 'إضافة علاج جديد', `
+        <form onsubmit="saveDrugForm(event, ${id||'null'})" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-bold">
+          <div><label class="block mb-1">اسم الدواء *</label><input name="name" required class="inp" value="${m.name||''}" /></div>
+          <div><label class="block mb-1">الاسم العلمي</label><input name="scientific" class="inp" value="${m.scientific||''}" /></div>
+          <div><label class="block mb-1">الشركة</label><input name="company" class="inp" value="${m.company||''}" /></div>
+          <div><label class="block mb-1">الباركود</label><input name="barcode" class="inp" value="${m.barcode||''}" /></div>
+          <div><label class="block mb-1">الكمية</label><input type="number" name="qty" class="inp" value="${m.qty??10}" /></div>
+          <div><label class="block mb-1">تاريخ الانتهاء</label><input type="date" name="expiry" class="inp" value="${m.expiry||'2027-12-01'}" /></div>
+          <div><label class="block mb-1">سعر شراء الكارتون</label><input type="number" name="buyCarton" class="inp" value="${m.buyCarton??5000}" /></div>
+          <div><label class="block mb-1">سعر بيع الكارتون</label><input type="number" name="sellCarton" class="inp" value="${m.sellCarton??7500}" /></div>
+          <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+            <button type="button" onclick="closeModal()" class="btn btn-soft">إلغاء</button>
+            <button type="submit" class="btn btn-primary">حفظ مع التأكيد النهائي</button>
           </div>
-        `).join('');
-      }
-      box.classList.remove('hidden');
+        </form>
+      `);
     }
-
-    function addMedToSales(medId) {
-      const m = state.medications.find(x => x.id === medId);
-      if (!m) return;
-      const draft = state.salesDrafts[state.activeSalesTab];
-      const existing = draft.items.find(it => it.medId === medId);
-      if (existing) existing.qty += 1;
-      else draft.items.push({
-        medId: m.id, name: m.name, category: m.category, company: m.company,
-        expiry: m.expiry, batch: m.batch, packSize: m.packSize, qty: 1,
-        buyCarton: m.buyCarton, sellCarton: m.sellCarton
-      });
-      saveState();
-      renderSales(document.getElementById('appContent'));
-    }
-
-    function updateSalesItem(idx, field, val) {
-      const draft = state.salesDrafts[state.activeSalesTab];
-      if (!draft.items[idx]) return;
-      draft.items[idx][field] = Math.max(0, Number(val) || 0);
-      saveState();
-      renderSales(document.getElementById('appContent'));
-    }
-
-    function removeSalesItem(idx) {
-      state.salesDrafts[state.activeSalesTab].items.splice(idx, 1);
-      saveState();
-      renderSales(document.getElementById('appContent'));
-    }
-
-    function clearSalesDraft() {
-      state.salesDrafts[state.activeSalesTab] = {
-        customerId: 1, doctorId: '', repId: '', currency: 'IQD', rate: state.settings.exchangeRate,
-        date: '2026-12-18', cash: true, showBuy: false, discountEnabled: false, discountValue: 0, discountPercent: false, items: []
-      };
-      saveState();
-      renderSales(document.getElementById('appContent'));
-    }
-
-    function finalizeSale(mode) {
-      const draft = state.salesDrafts[state.activeSalesTab];
-      if (draft.items.length === 0) return showToast('الفاتورة فارغة!', 'error');
-      const totals = calcDraftTotals(draft);
-      const cust = state.customers.find(c => c.id == draft.customerId) || state.customers[0];
-
-      // Deduct stock & log kardex
-      draft.items.forEach(it => {
-        const med = state.medications.find(m => m.id === it.medId);
-        if (med) {
-          med.qty = Math.max(0, med.qty - it.qty);
-          med.strips = med.qty * (med.packSize || 1);
-          state.kardex.unshift({
-            id: Date.now() + Math.random(), date: draft.date, medId: med.id, medName: med.name,
-            type: 'مبيعات', qtyIn: 0, qtyOut: it.qty, balance: med.qty, note: `فاتورة مبيعات - ${cust.name}`
-          });
-        }
-      });
-
-      const inv = {
-        id: state.salesInvoices.length + 1, date: draft.date, customerName: cust.name,
-        items: JSON.parse(JSON.stringify(draft.items)), total: totals.total, profit: totals.profit, cash: draft.cash
-      };
-      state.salesInvoices.unshift(inv);
-
-      if (draft.cash) {
-        state.cashbox.unshift({ id: Date.now(), date: draft.date, type: 'فاتورة مبيعات نقدية', inAmount: totals.total, outAmount: 0, note: `فاتورة #${inv.id} - ${cust.name}` });
-      } else {
-        cust.balance += totals.total;
-      }
-
-      saveState();
-      showToast('تم حفظ فاتورة المبيعات وخصم المخزون بنجاح');
-      previewInvoice('sales', mode, inv);
-      clearSalesDraft();
-    }
-
-    /* ==================== 5. PURCHASE INVOICE ==================== */
-    function renderPurchases(el) {
-      const tab = state.activePurchaseTab;
-      const draft = state.purchaseDrafts[tab];
-      let sub = 0;
-      draft.items.forEach(it => sub += (Number(it.qty) || 0) * (Number(it.buyCarton) || 0));
-      const sup = state.suppliers.find(s => s.id == draft.supplierId) || state.suppliers[0];
-
-      el.innerHTML = `
-        <div class="sage-card p-3 flex flex-col gap-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="font-extrabold text-sm">🛒 قائمة مشتريات رقم : ${tab}</span>
-            <div class="flex items-center gap-1.5">
-              ${[1, 2, 3, 4].map(t => {
-                let s = 0;
-                state.purchaseDrafts[t].items.forEach(it => s += (it.qty || 0) * (it.buyCarton || 0));
-                return `<button onclick="state.activePurchaseTab=${t}; renderPurchases(document.getElementById('appContent'))"
-                  class="px-3 py-1 rounded border text-xs font-bold ${tab === t ? 'bg-[#1a221d] text-white border-[#1a221d]' : 'bg-[#c9dbc9] border-[#7f9782]'}">${t} | ${Math.round(s)} د.ع</button>`;
-              }).join('')}
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-2 text-xs">
-            <div>
-              <label class="font-bold">الشركة / المذخر</label>
-              <select onchange="state.purchaseDrafts[${tab}].supplierId=Number(this.value); saveState(); renderPurchases(document.getElementById('appContent'))" class="sage-input w-full p-1.5">
-                ${state.suppliers.map(s => `<option value="${s.id}" ${s.id == draft.supplierId ? 'selected' : ''}>${s.name}</option>`).join('')}
-              </select>
-            </div>
-            <div><label class="font-bold">رصيد الحساب</label><input readonly value="${formatNum(sup ? sup.balance : 0)}" class="sage-input w-full p-1.5 font-bold" /></div>
-            <div><label class="font-bold">رقم فاتورة الشركة</label><input value="${draft.supplierInvNo}" onchange="state.purchaseDrafts[${tab}].supplierInvNo=this.value; saveState();" class="sage-input w-full p-1.5" /></div>
-            <div><label class="font-bold">العملة</label><select class="sage-input w-full p-1.5"><option>دينار عراقي</option><option>دولار</option></select></div>
-            <div><label class="font-bold">التاريخ</label><input type="date" value="${draft.date}" class="sage-input w-full p-1.5" /></div>
-            <div class="flex items-end pb-1">
-              <label class="flex items-center gap-1 font-bold cursor-pointer">
-                <input type="checkbox" ${draft.cash ? 'checked' : ''} onchange="state.purchaseDrafts[${tab}].cash=this.checked; saveState();" /> نقدا
-              </label>
-            </div>
-          </div>
-
-          <div class="relative">
-            <input type="text" placeholder="بحث عن دواء لإضافته لفاتورة المشتريات..." oninput="handlePurchaseAutocomplete(this.value)" class="sage-input w-full px-3 py-2 text-sm font-semibold" />
-            <div id="purchaseAutocomplete" class="hidden absolute right-0 left-0 top-full bg-[#c9dbc9] border-2 border-[#1a221d] rounded-b shadow-xl z-30 max-h-60 overflow-y-auto"></div>
-          </div>
-
-          <div class="overflow-x-auto border border-[#7f9782] rounded min-h-[250px] bg-[#c9dbc9]">
-            <table class="ipharma-table">
-              <thead>
-                <tr>
-                  <th>اسم الدواء</th><th>الانتهاء</th><th>باج نمبر</th><th>العدد</th><th>سعر شراء الكارتون</th><th>سعر بيع الكارتون</th><th>الإجمالي</th><th>حذف</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${draft.items.length === 0 ? `<tr><td colspan="8" class="text-center py-10 font-semibold">ابحث عن دواء لإضافته لقائمة المشتريات</td></tr>` :
-                draft.items.map((it, idx) => `
-                  <tr>
-                    <td class="font-bold">${it.name}</td>
-                    <td><input type="date" value="${it.expiry}" onchange="state.purchaseDrafts[${tab}].items[${idx}].expiry=this.value" class="sage-input p-1 text-xs" /></td>
-                    <td><input value="${it.batch}" onchange="state.purchaseDrafts[${tab}].items[${idx}].batch=this.value" class="sage-input w-20 p-1 text-xs" /></td>
-                    <td><input type="number" min="1" value="${it.qty}" onchange="state.purchaseDrafts[${tab}].items[${idx}].qty=Number(this.value); renderPurchases(document.getElementById('appContent'))" class="sage-input w-16 p-1 text-center font-bold" /></td>
-                    <td><input type="number" value="${it.buyCarton}" onchange="state.purchaseDrafts[${tab}].items[${idx}].buyCarton=Number(this.value); renderPurchases(document.getElementById('appContent'))" class="sage-input w-24 p-1 text-center" /></td>
-                    <td><input type="number" value="${it.sellCarton}" onchange="state.purchaseDrafts[${tab}].items[${idx}].sellCarton=Number(this.value)" class="sage-input w-24 p-1 text-center" /></td>
-                    <td class="text-center font-extrabold">${formatNum(it.qty * it.buyCarton)}</td>
-                    <td class="text-center"><button onclick="state.purchaseDrafts[${tab}].items.splice(${idx},1); renderPurchases(document.getElementById('appContent'))" class="text-red-800 font-bold">✕</button></td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#a7bfa9] border border-[#7f9782] rounded p-2">
-            <div class="bg-[#f4dc3a] border border-[#a89412] text-[#152019] font-extrabold px-4 py-1.5 rounded text-base">مجموع الفاتورة : ${formatNum(sub)}</div>
-            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-              <button onclick="navigate('sales')" class="btn-outline px-3 py-1.5">بيع جديد</button>
-              <button onclick="finalizePurchase()" class="btn-dark px-4 py-1.5">حفظ وإدخال للمخزون</button>
-              <button onclick="state.purchaseDrafts[${tab}].items=[]; renderPurchases(document.getElementById('appContent'))" class="btn-outline px-3 py-1.5">جديد F5</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function handlePurchaseAutocomplete(val) {
-      const box = document.getElementById('purchaseAutocomplete');
-      const q = val.trim().toLowerCase();
-      if (!q) { box.classList.add('hidden'); return; }
-      const matches = state.medications.filter(m => m.name.toLowerCase().includes(q) || (m.barcode || '').includes(q)).slice(0, 8);
-      box.innerHTML = matches.map(m => `
-        <div onclick="addMedToPurchase(${m.id})" class="px-3 py-2 text-xs flex justify-between hover:bg-[#1a221d] hover:text-white cursor-pointer border-b border-[#8fa792]">
-          <span class="font-bold">${m.name}</span><span>شراء: ${formatMoney(m.buyCarton)}</span>
-        </div>
-      `).join('');
-      box.classList.remove('hidden');
-    }
-
-    function addMedToPurchase(medId) {
-      const m = state.medications.find(x => x.id === medId);
-      if (!m) return;
-      state.purchaseDrafts[state.activePurchaseTab].items.push({
-        medId: m.id, name: m.name, expiry: m.expiry, batch: m.batch, qty: 10, buyCarton: m.buyCarton, sellCarton: m.sellCarton
-      });
-      saveState();
-      renderPurchases(document.getElementById('appContent'));
-    }
-
-    function finalizePurchase() {
-      const draft = state.purchaseDrafts[state.activePurchaseTab];
-      if (draft.items.length === 0) return showToast('أضف مواد للفاتورة أولاً', 'error');
-      let total = 0;
-      const sup = state.suppliers.find(s => s.id == draft.supplierId) || state.suppliers[0];
-      draft.items.forEach(it => {
-        total += it.qty * it.buyCarton;
-        const med = state.medications.find(m => m.id === it.medId);
-        if (med) {
-          med.qty += it.qty;
-          med.strips = med.qty * (med.packSize || 1);
-          med.buyCarton = it.buyCarton;
-          med.sellCarton = it.sellCarton;
-          med.expiry = it.expiry;
-          med.batch = it.batch;
-          state.kardex.unshift({ id: Date.now() + Math.random(), date: draft.date, medId: med.id, medName: med.name, type: 'مشتريات', qtyIn: it.qty, qtyOut: 0, balance: med.qty, note: sup.name });
-        }
-      });
-      state.purchaseInvoices.unshift({ id: state.purchaseInvoices.length + 1, date: draft.date, supplierName: sup.name, total, items: JSON.parse(JSON.stringify(draft.items)) });
-      if (draft.cash) {
-        state.cashbox.unshift({ id: Date.now(), date: draft.date, type: 'فاتورة مشتريات نقدية', inAmount: 0, outAmount: total, note: sup.name });
-      } else {
-        sup.balance += total;
-      }
-      draft.items = [];
-      saveState();
-      showToast('تم حفظ فاتورة المشتريات وزيادة المخزون بنجاح');
-      renderPurchases(document.getElementById('appContent'));
-    }
-
-    /* ==================== 6. RETURNS, CASHBOX, LEDGER, KARDEX ==================== */
-    function renderReturnPage(el, kind) {
-      const isSales = kind === 'sales';
-      el.innerHTML = `
-        <div class="sage-card p-3 max-w-3xl mx-auto">
-          <h2 class="font-extrabold text-base mb-3">${isSales ? '↩️ استرجاع المبيعات' : '↪️ استرجاع المشتريات'}</h2>
-          <form onsubmit="processReturn(event, '${kind}')" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div>
-              <label class="font-bold">اختر الدواء</label>
-              <select name="medId" class="sage-input w-full p-2 mt-1">
-                ${state.medications.map(m => `<option value="${m.id}">${m.name} (متوفر: ${m.qty})</option>`).join('')}
-              </select>
-            </div>
-            <div><label class="font-bold">الكمية المسترجعة (كارتون)</label><input type="number" min="1" name="qty" value="1" class="sage-input w-full p-2 mt-1" /></div>
-            <div class="sm:col-span-2 flex justify-end gap-2">
-              <button type="submit" class="btn-dark px-5 py-2 font-bold">تنفيذ الاسترجاع وتحديث المخزون</button>
-            </div>
-          </form>
-        </div>
-      `;
-    }
-
-    function processReturn(e, kind) {
+    function saveDrugForm(e, id) {
       e.preventDefault();
       const fd = new FormData(e.target);
-      const med = state.medications.find(m => m.id === Number(fd.get('medId')));
-      const qty = Number(fd.get('qty'));
-      if (!med || qty <= 0) return;
-      if (kind === 'sales') {
-        const amt = qty * med.sellCarton;
-        med.qty += qty;
-        state.salesReturns.unshift({ id: Date.now(), date: '2026-12-18', total: amt, medName: med.name, qty });
-        state.cashbox.unshift({ id: Date.now(), date: '2026-12-18', type: 'استرجاع مبيعات', inAmount: 0, outAmount: amt, note: med.name });
-        state.kardex.unshift({ id: Date.now(), date: '2026-12-18', medId: med.id, medName: med.name, type: 'استرجاع مبيعات', qtyIn: qty, qtyOut: 0, balance: med.qty, note: 'إرجاع من زبون' });
-      } else {
-        const amt = qty * med.buyCarton;
-        med.qty = Math.max(0, med.qty - qty);
-        state.purchaseReturns.unshift({ id: Date.now(), date: '2026-12-18', total: amt, medName: med.name, qty });
-        state.cashbox.unshift({ id: Date.now(), date: '2026-12-18', type: 'استرجاع مشتريات', inAmount: amt, outAmount: 0, note: med.name });
-        state.kardex.unshift({ id: Date.now(), date: '2026-12-18', medId: med.id, medName: med.name, type: 'استرجاع مشتريات', qtyIn: 0, qtyOut: qty, balance: med.qty, note: 'إرجاع إلى مذخر' });
-      }
-      saveState();
-      showToast('تم تنفيذ عملية الاسترجاع بنجاح');
-      renderPage();
-    }
-
-    function renderCashbox(el) {
-      const totalIn = state.cashbox.reduce((a, b) => a + b.inAmount, 0);
-      const totalOut = state.cashbox.reduce((a, b) => a + b.outAmount, 0);
-      el.innerHTML = `
-        <div class="sage-card p-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="font-extrabold text-base">💵 الصندوق</h2>
-            <div class="bg-[#f4dc3a] border border-[#a89412] px-4 py-1.5 rounded font-extrabold text-sm">الرصيد الحالي: ${formatMoney(totalIn - totalOut)}</div>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="ipharma-table">
-              <thead><tr><th>التاريخ</th><th>البيان</th><th>وارد</th><th>صادر</th><th>ملاحظات</th></tr></thead>
-              <tbody>
-                ${state.cashbox.map(c => `
-                  <tr>
-                    <td class="text-center">${c.date}</td>
-                    <td class="font-bold">${c.type}</td>
-                    <td class="text-center font-bold text-green-900">${formatNum(c.inAmount)}</td>
-                    <td class="text-center font-bold text-red-900">${formatNum(c.outAmount)}</td>
-                    <td>${c.note}</td>
-                  </tr>
-                `).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderLedger(el) {
-      el.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <div class="sage-card p-3">
-            <h3 class="font-extrabold text-sm mb-2">👥 حسابات المشترين (الزبائن)</h3>
-            <table class="ipharma-table">
-              <thead><tr><th>الاسم</th><th>الهاتف</th><th>الرصيد (دين)</th></tr></thead>
-              <tbody>
-                ${state.customers.map(c => `<tr><td class="font-bold">${c.name}</td><td>${c.phone}</td><td class="font-bold text-center">${formatMoney(c.balance)}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-          <div class="sage-card p-3">
-            <h3 class="font-extrabold text-sm mb-2">🏢 حسابات الشركات (المذاخر)</h3>
-            <table class="ipharma-table">
-              <thead><tr><th>الاسم</th><th>الهاتف</th><th>الرصيد المطلوب</th></tr></thead>
-              <tbody>
-                ${state.suppliers.map(s => `<tr><td class="font-bold">${s.name}</td><td>${s.phone}</td><td class="font-bold text-center">${formatMoney(s.balance)}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderKardex(el) {
-      const selId = state.selectedMedId || (state.medications[0] && state.medications[0].id);
-      const rows = state.kardex.filter(k => k.medId === Number(selId));
-      el.innerHTML = `
-        <div class="sage-card p-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="font-extrabold text-base">📈 تتبع الصنف (كاردكس)</h2>
-            <select onchange="state.selectedMedId=Number(this.value); renderKardex(document.getElementById('appContent'))" class="sage-input p-1.5 text-xs font-bold">
-              ${state.medications.map(m => `<option value="${m.id}" ${m.id == selId ? 'selected' : ''}>${m.name}</option>`).join('')}
-            </select>
-          </div>
-          <table class="ipharma-table">
-            <thead><tr><th>التاريخ</th><th>العملية</th><th>وارد</th><th>صادر</th><th>الرصيد</th><th>ملاحظات</th></tr></thead>
-            <tbody>
-              ${rows.map(r => `<tr><td class="text-center">${r.date}</td><td class="font-bold">${r.type}</td><td class="text-center">${r.qtyIn}</td><td class="text-center">${r.qtyOut}</td><td class="text-center font-bold">${r.balance}</td><td>${r.note}</td></tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function renderBasicInfo(el) {
-      renderLedger(el);
-    }
-
-    function renderReports1(el) {
-      let list = state.medications;
-      if (state.reportFilter === 'low') list = list.filter(m => m.qty <= 10);
-      if (state.reportFilter === 'expired') list = list.filter(m => new Date(m.expiry) <= new Date('2026-12-18'));
-      if (state.reportFilter === 'expiry') list = list.filter(m => (new Date(m.expiry) - new Date('2026-12-18')) / 86400000 <= 180);
-
-      el.innerHTML = `
-        <div class="sage-card p-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h2 class="font-extrabold text-base">📋 تقرير 1 — المخزون والصلاحية</h2>
-            <div class="flex flex-wrap gap-1.5 text-xs font-bold">
-              <button onclick="navigate('reports1','all')" class="btn-outline px-2.5 py-1">الكل</button>
-              <button onclick="navigate('reports1','low')" class="btn-outline px-2.5 py-1">كمية قليلة</button>
-              <button onclick="navigate('reports1','expiry')" class="btn-outline px-2.5 py-1">قريب الانتهاء</button>
-              <button onclick="navigate('reports1','expired')" class="btn-dark px-2.5 py-1">منتهي</button>
-            </div>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="ipharma-table">
-              <thead><tr><th>اسم الدواء</th><th>الشركة</th><th>الكمية</th><th>تاريخ الانتهاء</th><th>سعر الشراء</th><th>سعر البيع</th></tr></thead>
-              <tbody>
-                ${list.map(m => `<tr><td class="font-bold">${m.name}</td><td>${m.company}</td><td class="text-center font-bold">${m.qty}</td><td class="text-center">${m.expiry}</td><td class="text-center">${formatMoney(m.buyCarton)}</td><td class="text-center">${formatMoney(m.sellCarton)}</td></tr>`).join('')}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderReports2(el) {
-      const totalSales = state.salesInvoices.reduce((a, b) => a + b.total, 0);
-      const totalProfit = state.salesInvoices.reduce((a, b) => a + (b.profit || 0), 0);
-      el.innerHTML = `
-        <div class="sage-card p-3">
-          <h2 class="font-extrabold text-base mb-3">📊 تقرير 2 — الأرباح والمبيعات</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3 text-center">
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-3"><div class="text-xs font-bold">إجمالي المبيعات</div><div class="font-extrabold text-lg">${formatMoney(totalSales)}</div></div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-3"><div class="text-xs font-bold">صافي الأرباح</div><div class="font-extrabold text-lg">${formatMoney(totalProfit)}</div></div>
-            <div class="bg-[#a7bfa9] border border-[#849c87] rounded p-3"><div class="text-xs font-bold">عدد الفواتير</div><div class="font-extrabold text-lg">${state.salesInvoices.length}</div></div>
-          </div>
-          <table class="ipharma-table">
-            <thead><tr><th>#</th><th>التاريخ</th><th>المشتري</th><th>الإجمالي</th><th>الربح</th></tr></thead>
-            <tbody>
-              ${state.salesInvoices.map(i => `<tr><td class="text-center">${i.id}</td><td class="text-center">${i.date}</td><td>${i.customerName}</td><td class="text-center font-bold">${formatMoney(i.total)}</td><td class="text-center font-bold text-green-900">${formatMoney(i.profit)}</td></tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function renderTools(el) {
-      el.innerHTML = `
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <div class="sage-card p-3">
-            <h3 class="font-extrabold text-sm mb-2">🤖 المساعد الذكي للصيدلية (AI Assistant)</h3>
-            <div id="aiChatLog" class="bg-[#c9dbc9] border border-[#849c87] rounded p-2 h-48 overflow-y-auto text-xs space-y-2 mb-2">
-              <div class="font-semibold">مرحباً! اسألني عن الأدوية القليلة، المنتهية الصلاحية، أو أفضل الأرباح في صيدليتك.</div>
-            </div>
-            <div class="flex gap-2">
-              <input id="aiPrompt" placeholder="مثال: شنو الأدوية القليلة؟" class="sage-input flex-1 p-2 text-xs" />
-              <button onclick="askPharmacyAI()" class="btn-dark px-4 py-2 text-xs font-bold">إرسال</button>
-            </div>
-          </div>
-          <div class="sage-card p-3">
-            <h3 class="font-extrabold text-sm mb-2">⚙️ النسخ الاحتياطي وإعدادات النظام</h3>
-            <div class="flex flex-col gap-2 text-xs">
-              <button onclick="exportBackup()" class="btn-dark py-2 font-bold">تصدير نسخة احتياطية (JSON)</button>
-              <button onclick="resetDemoData()" class="btn-outline py-2 font-bold text-red-900">إعادة ضبط البيانات التجريبية</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function askPharmacyAI() {
-      const inp = document.getElementById('aiPrompt');
-      const q = inp.value.trim();
-      if (!q) return;
-      const log = document.getElementById('aiChatLog');
-      let ans = 'تم فحص بيانات صيدليتك: لديك ' + state.medications.length + ' صنفاً دوائياً مسجلاً.';
-      if (q.includes('قليل') || q.includes('نقص') || q.includes('طلب')) {
-        const low = state.medications.filter(m => m.qty <= 10).map(m => `${m.name} (${m.qty})`).join(' ، ');
-        ans = low ? `الأدوية القليلة التي تحتاج طلبية: ${low}` : 'لا توجد أدوية ناقصة حالياً.';
-      } else if (q.includes('انتهاء') || q.includes('منتهي') || q.includes('صلاحي')) {
-        const ex = state.medications.filter(m => (new Date(m.expiry) - new Date('2026-12-18')) / 86400000 <= 90).map(m => `${m.name} (${m.expiry})`).join(' ، ');
-        ans = ex ? `الأدوية المنتهية أو القريبة الانتهاء: ${ex}` : 'جميع التواريخ آمنة.';
-      }
-      log.innerHTML += `<div class="bg-[#a7bfa9] p-1.5 rounded font-bold">أنت: ${q}</div><div class="bg-white/60 p-1.5 rounded">${ans}</div>`;
-      inp.value = '';
-      log.scrollTop = log.scrollHeight;
-    }
-
-    function renderUsers(el) {
-      el.innerHTML = `
-        <div class="sage-card p-3 max-w-2xl mx-auto">
-          <h2 class="font-extrabold text-base mb-3">👤 إدارة المستخدمين</h2>
-          <table class="ipharma-table">
-            <thead><tr><th>الاسم</th><th>الصلاحية</th><th>الحالة</th></tr></thead>
-            <tbody>
-              ${state.users.map(u => `<tr><td class="font-bold">${u.name}</td><td>${u.role}</td><td class="text-center font-bold text-green-900">${u.status}</td></tr>`).join('')}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'ipharma-backup-2026.json';
-      a.click();
-      showToast('تم تصدير النسخة الاحتياطية');
-    }
-
-    function resetDemoData() {
-      localStorage.removeItem(STORAGE_KEY);
-      state = createInitialState();
-      saveState();
-      showToast('تم إعادة ضبط النظام للبيانات الافتراضية');
-      navigate('home');
-    }
-
-    function openExitOptions() {
-      openModal('خيارات الخروج والنسخ الاحتياطي', `
-        <div class="flex flex-col gap-2 text-sm">
-          <button onclick="exportBackup(); closeModal();" class="btn-dark py-2 font-bold">تصدير نسخة احتياطية (JSON)</button>
-          <button onclick="resetDemoData(); closeModal();" class="btn-outline py-2 font-bold">إعادة ضبط البيانات التجريبية</button>
-        </div>
-      `, 'max-w-sm');
-    }
-
-    function previewInvoice(kind, mode, savedInv = null) {
-      const inv = savedInv || {
-        id: 'معاينة',
-        date: '2026-12-18',
-        customerName: 'بيع نقدي',
-        items: state.salesDrafts[state.activeSalesTab].items,
-        total: calcDraftTotals(state.salesDrafts[state.activeSalesTab]).total
+      const item = {
+        id: id || Date.now(), name: fd.get('name').trim(), scientific: fd.get('scientific').trim(),
+        company: fd.get('company').trim(), barcode: fd.get('barcode') || String(Date.now()).slice(-10),
+        category: 'Tab', pack: 2, strips: 0, qty: Number(fd.get('qty'))||0, bonus: 0,
+        buyCarton: Number(fd.get('buyCarton'))||0, sellCarton: Number(fd.get('sellCarton'))||0,
+        expiry: fd.get('expiry'), batch: 'B-26', notes: ''
       };
-      const html = `
-        <div class="bg-white text-black p-4 rounded ${mode === '80MM' ? 'max-w-[300px] mx-auto text-xs' : 'text-sm'}">
-          <div class="text-center border-b pb-2 mb-2">
-            <h2 class="font-extrabold text-base">${state.settings.pharmacyName}</h2>
-            <div>فاتورة مبيعات #${inv.id} | ${inv.date}</div>
-            <div>المشتري: ${inv.customerName}</div>
-          </div>
-          <table class="w-full border-collapse text-xs mb-2">
-            <thead><tr class="border-b"><th class="text-right py-1">الصنف</th><th>العدد</th><th>السعر</th><th>الإجمالي</th></tr></thead>
-            <tbody>
-              ${inv.items.map(it => `<tr class="border-b"><td class="py-1">${it.name}</td><td class="text-center">${it.qty}</td><td class="text-center">${formatNum(it.sellCarton)}</td><td class="text-center font-bold">${formatNum(it.qty * it.sellCarton)}</td></tr>`).join('')}
-            </tbody>
-          </table>
-          <div class="text-left font-extrabold text-sm border-t pt-2">الإجمالي: ${formatMoney(inv.total)}</div>
-          <div class="text-center text-[10px] mt-3">iPharma Web — صنع من قبل إبراهيم إسماعيل</div>
-        </div>
-        <div class="flex justify-end gap-2 mt-3">
-          <button onclick="document.getElementById('printArea').innerHTML=this.parentElement.previousElementSibling.outerHTML; window.print();" class="btn-dark px-4 py-1.5 text-xs font-bold">طباعة</button>
-          <button onclick="closeModal()" class="btn-outline px-4 py-1.5 text-xs font-bold">إغلاق</button>
-        </div>
-      `;
-      openModal(`معاينة الطباعة (${mode})`, html, mode === '80MM' ? 'max-w-sm' : 'max-w-2xl');
+      askConfirm(id ? `تأكيد تعديل "${item.name}"؟` : `تأكيد إضافة "${item.name}"؟`, () => {
+        if (id) {
+          const i = state.medications.findIndex(x => x.id === id);
+          if (i >= 0) { state.trash.unshift({ at: new Date().toLocaleString('ar-IQ'), reason:'نسخة قبل التعديل', item:{...state.medications[i]} }); state.medications[i] = item; }
+        } else state.medications.unshift(item);
+        saveState(); toast('تم الحفظ بنجاح'); renderMeds(document.getElementById('app')); lucide.createIcons();
+      });
+    }
+    function delDrug(id) {
+      const m = state.medications.find(x => x.id === id);
+      if (!m) return;
+      askConfirm(`حذف "${m.name}"؟ سيتم حفظه في سلة الاسترجاع.`, () => {
+        state.trash.unshift({ at: new Date().toLocaleString('ar-IQ'), reason:'محذوف', item: m });
+        state.medications = state.medications.filter(x => x.id !== id);
+        saveState(); toast('تم النقل لسلة الاسترجاع', 'warn'); renderMeds(document.getElementById('app')); lucide.createIcons();
+      });
+    }
+    function openTrash() {
+      openModal('سلة الاسترجاع والمحذوفات', state.trash.length===0 ? '<div class="p-6 text-center opacity-65 font-bold">السلة فارغة</div>' :
+        state.trash.map((r,i)=>`<div class="flex items-center justify-between p-2.5 mb-2 rounded-xl" style="background:var(--surface-2);">
+          <div><div class="font-black text-xs">${r.item.name}</div><div class="text-[11px] opacity-70">${r.reason} — ${r.at}</div></div>
+          <button onclick="const e=state.trash.splice(${i},1)[0]; state.medications.unshift(e.item); saveState(); closeModal(); toast('تم الاسترجاع'); renderMeds(document.getElementById('app')); lucide.createIcons();" class="btn btn-primary !py-1 !px-3 !text-xs">استرجاع</button>
+        </div>`).join(''));
+    }
+    function exportJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state,null,2)], {type:'application/json'}));
+      a.download = `ipharma-backup-${TODAY}.json`; a.click(); toast('تم التصدير');
+    }
+    function importJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const d = JSON.parse(ev.target.result);
+          if (!d.medications) throw new Error();
+          askConfirm('استبدال البيانات الحالية بالملف المستورد؟', () => { state = Object.assign(defaultState(), d); saveState(); renderPage(); toast('تم الاستيراد'); });
+        } catch { toast('ملف غير صالح', 'danger'); }
+      };
+      r.readAsText(f); e.target.value = '';
     }
 
-    // Keyboard shortcuts
-    window.addEventListener('keydown', (e) => {
-      if (currentPage === 'sales') {
-        if (e.key === 'F5') { e.preventDefault(); clearSalesDraft(); }
-        if (e.key === 'F8') { e.preventDefault(); finalizeSale('80MM'); }
-        if (e.key === 'F9') { e.preventDefault(); finalizeSale('A4'); }
-        if (e.key === 'F10') { e.preventDefault(); previewInvoice('sales', '80MM'); }
-        if (e.key === 'F11') { e.preventDefault(); previewInvoice('sales', 'A4'); }
-      }
+    /* ======================= 5. CASHBOX, ACCOUNTS & ANALYTICS ======================= */
+    function renderCashbox(el) {
+      const bal = state.cashbox.reduce((a,c)=>a+(c.type==='in'?c.amount:-c.amount), 0);
+      el.innerHTML = `
+        <div class="bento p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-black">الصندوق والسجل المالي</h2>
+            <div class="yellow-box px-4 py-1.5 font-black text-sm">الرصيد الحالي: ${fmt(bal)}</div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-right">
+              <thead><tr style="background:var(--surface-2);" class="font-black"><th class="p-2.5">التاريخ</th><th class="p-2.5">البيان</th><th class="p-2.5 text-center">النوع</th><th class="p-2.5 text-center">المبلغ</th></tr></thead>
+              <tbody class="divide-y" style="border-color:var(--border);">
+                ${state.cashbox.map(c=>`<tr>
+                  <td class="p-2.5">${c.date}</td><td class="p-2.5 font-bold">${c.desc}</td>
+                  <td class="p-2.5 text-center"><span class="px-2 py-0.5 rounded-full font-bold ${c.type==='in'?'bg-emerald-500/15 text-emerald-700':'bg-rose-500/15 text-rose-600'}">${c.type==='in'?'وارد':'صادر'}</span></td>
+                  <td class="p-2.5 text-center font-black">${fmt(c.amount)}</td>
+                </tr>`).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAccounts(el) {
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bento p-4 space-y-3">
+            <h2 class="text-sm font-black">حسابات المشترين (الديون)</h2>
+            ${state.customers.map(c=>`
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background:var(--surface-2);">
+                <div><div class="font-black text-xs">${c.name}</div><div class="text-[11px] opacity-70">${c.phone}</div></div>
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-xs ${c.balance>0?'text-rose-600':'text-emerald-700'}">${fmt(c.balance)}</span>
+                  ${c.balance>0?`<button onclick="payDebt('customer',${c.id})" class="btn btn-primary !py-1 !px-2 !text-[11px]">تسديد</button>`:''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+          <div class="bento p-4 space-y-3">
+            <h2 class="text-sm font-black">حسابات الشركات والمذاخر</h2>
+            ${state.suppliers.map(s=>`
+              <div class="flex items-center justify-between p-3 rounded-xl" style="background:var(--surface-2);">
+                <div><div class="font-black text-xs">${s.name}</div><div class="text-[11px] opacity-70">${s.phone}</div></div>
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-xs ${s.balance>0?'text-rose-600':'text-emerald-700'}">${fmt(s.balance)}</span>
+                  ${s.balance>0?`<button onclick="payDebt('supplier',${s.id})" class="btn btn-primary !py-1 !px-2 !text-[11px]">تسديد</button>`:''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function payDebt(kind, id) {
+      const list = kind === 'customer' ? state.customers : state.suppliers;
+      const item = list.find(x => x.id === id);
+      if (!item) return;
+      askConfirm(`تأكيد تسديد مبلغ ${fmt(item.balance)} بالكامل لـ "${item.name}"؟`, () => {
+        state.cashbox.unshift({ id: Date.now(), date: TODAY, desc: `تسديد حساب (${item.name})`, type: kind==='customer'?'in':'out', amount: item.balance });
+        item.balance = 0; saveState(); toast('تم التسديد وتحديث الصندوق'); renderAccounts(document.getElementById('app')); lucide.createIcons();
+      });
+    }
+
+    function renderAnalytics(el) {
+      const low = state.medications.filter(m => m.qty <= 10);
+      const exp = state.medications.filter(m => (new Date(m.expiry)-new Date(TODAY))/86400000 <= 90);
+      el.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="bento p-4">
+              <h3 class="text-sm font-black mb-2 text-rose-600">قريبة الانتهاء (≤ 90 يوم)</h3>
+              ${exp.length===0?'<div class="text-xs opacity-70 font-bold">لا توجد مواد قريبة الانتهاء</div>':exp.map(m=>`<div class="p-2 mb-1.5 rounded-lg flex justify-between text-xs font-bold" style="background:var(--surface-2);"><span>${m.name}</span><span class="text-rose-600">${m.expiry}</span></div>`).join('')}
+            </div>
+            <div class="bento p-4">
+              <h3 class="text-sm font-black mb-2 text-amber-600">أدوية كمية قليلة (≤ 10)</h3>
+              ${low.length===0?'<div class="text-xs opacity-70 font-bold">المخزون ممتاز</div>':low.map(m=>`<div class="p-2 mb-1.5 rounded-lg flex justify-between text-xs font-bold" style="background:var(--surface-2);"><span>${m.name}</span><span class="text-amber-600">المتبقي: ${m.qty}</span></div>`).join('')}
+            </div>
+          </div>
+          <div class="bento p-4"><h3 class="text-sm font-black mb-3">تحليل كميات المخزون</h3><div class="h-64"><canvas id="anChart"></canvas></div></div>
+        </div>
+      `;
+      charts.push(new Chart(document.getElementById('anChart'), {
+        type: 'line',
+        data: { labels: state.medications.map(m=>m.name), datasets:[{ label:'الكمية', data:state.medications.map(m=>m.qty), borderColor:'#145338', fill:true, backgroundColor:'rgba(20,83,56,0.15)', tension:0.35 }] },
+        options: { responsive:true, maintainAspectRatio:false }
+      }));
+    }
+
+    /* ======================= 6. PRINTER & SETTINGS HUB ======================= */
+    function renderPrinter(el) {
+      const p = state.printer;
+      const hasBT = !!navigator.bluetooth;
+      const hasUSB = !!navigator.usb;
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bento p-4 space-y-3 text-xs font-bold">
+            <h2 class="text-base font-black flex items-center gap-2"><i data-lucide="printer" class="w-5 h-5" style="color:var(--primary);"></i> إعدادات الطابعة والفاتورة</h2>
+            <div><label class="block mb-1">اسم الصيدلية</label><input class="inp" value="${p.pharmacyName}" onchange="state.printer.pharmacyName=this.value; saveState();" /></div>
+            <div><label class="block mb-1">رقم الهاتف</label><input class="inp" value="${p.phone}" onchange="state.printer.phone=this.value; saveState();" /></div>
+            <div><label class="block mb-1">العنوان</label><input class="inp" value="${p.address}" onchange="state.printer.address=this.value; saveState();" /></div>
+            <div><label class="block mb-1">ملاحظة أسفل الوصل</label><input class="inp" value="${p.footer}" onchange="state.printer.footer=this.value; saveState();" /></div>
+            <div class="flex flex-wrap gap-2 pt-2">
+              <button onclick="printReceipt('sales','80mm')" class="btn btn-primary"><i data-lucide="printer" class="w-4 h-4"></i> اختبار طباعة 80MM</button>
+              <button onclick="printReceipt('sales','A4')" class="btn btn-soft"><i data-lucide="file-text" class="w-4 h-4"></i> اختبار طباعة A4</button>
+              <button onclick="copyText(buildReceiptText('sales'))" class="btn btn-soft"><i data-lucide="copy" class="w-4 h-4"></i> نسخ آخر فاتورة كنص</button>
+            </div>
+          </div>
+          <div class="bento p-4 space-y-3 text-xs font-bold">
+            <h2 class="text-base font-black">فحص الربط المباشر بالطابعات</h2>
+            <div class="p-3 rounded-xl flex justify-between items-center" style="background:var(--surface-2);">
+              <span>دعم طابعات البلوتوث (Web Bluetooth)</span>
+              <span class="px-2 py-0.5 rounded-full ${hasBT?'bg-emerald-500/15 text-emerald-700':'bg-amber-500/15 text-amber-700'}">${hasBT?'مدعوم':'استخدم الطباعة العادية'}</span>
+            </div>
+            <div class="p-3 rounded-xl flex justify-between items-center" style="background:var(--surface-2);">
+              <span>دعم طابعات الكابل (WebUSB)</span>
+              <span class="px-2 py-0.5 rounded-full ${hasUSB?'bg-emerald-500/15 text-emerald-700':'bg-amber-500/15 text-amber-700'}">${hasUSB?'مدعوم':'استخدم الطباعة العادية'}</span>
+            </div>
+            <div class="yellow-box p-3 leading-relaxed">
+              <strong>طريقة الطباعة والربط على الآيفون والكمبيوتر:</strong><br/>
+              عند الضغط على «طباعة 80MM» أو «طباعة A4» ستفتح نافذة الطابعة الرسمية بالمتصفح لتختار طابعة AirPrint أو الطابعة الحرارية المرتبطة بالبلوتوث أو USB مباشرة وبجودة عالية.
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ======================= KEYBOARD SHORTCUTS ======================= */
+    document.addEventListener('keydown', e => {
+      if (currentPage !== 'sales') return;
+      if (e.key === 'F5') { e.preventDefault(); saveAndNewSale(); }
+      else if (e.key === 'F8') { e.preventDefault(); printReceipt('sales', '80mm'); }
+      else if (e.key === 'F9') { e.preventDefault(); printReceipt('sales', 'A4'); }
+      else if (e.key === 'F10') { e.preventDefault(); previewReceipt('80mm'); }
+      else if (e.key === 'F11') { e.preventDefault(); previewReceipt('A4'); }
     });
 
-    // Live clock
-    function updateClock() {
-      const now = new Date();
-      document.getElementById('footerClock').textContent = now.toLocaleString('en-GB');
-    }
-    setInterval(updateClock, 1000);
-    updateClock();
-
-    // Initial render
+    setInterval(() => { document.getElementById('liveClock').textContent = new Date().toLocaleString('en-GB'); }, 1000);
     window.addEventListener('DOMContentLoaded', () => {
-      renderPage();
+      setTheme(state.theme || 'sage');
+      setLang(state.lang || 'ar');
     });
   </script>
 </body>
